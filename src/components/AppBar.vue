@@ -1,0 +1,108 @@
+<template>
+  <v-container>
+    <v-app-bar
+      absolute
+      color="primary"
+      dark
+      app
+      shrink-on-scroll
+      prominent
+      src="../assets/background.png"
+      scroll-target="#main-scroll"
+    >
+      <template v-slot:img="{ props }">
+        <v-img
+          v-bind="props"
+          gradient="to top right, rgba(19,84,122,.5), rgba(128,208,199,.4)"
+        ></v-img>
+      </template>
+
+      <v-app-bar-nav-icon
+        class="hidden-md-and-up"
+        @click="leftDrawer = !leftDrawer"
+      ></v-app-bar-nav-icon>
+
+      <v-toolbar-title>Puru Pool Calculator</v-toolbar-title>
+
+      <v-spacer></v-spacer>
+      <v-btn
+        v-for="link in links"
+        :key="`${link.label}-header-link`"
+        text
+        raised
+        :to="link.url"
+        class="mt-1"
+        >{{ link.label }}</v-btn
+      >
+      <v-btn icon @click="rightDrawer = !rightDrawer">
+        <v-icon>mdi-dots-vertical</v-icon>
+      </v-btn>
+    </v-app-bar>
+
+    <v-navigation-drawer
+      v-model="rightDrawer"
+      absolute
+      temporary
+      mini-variant
+      right
+    >
+      <v-list nav dense>
+        <v-btn @click="toggleTheme" icon>
+          <v-icon>mdi-invert-colors</v-icon>
+        </v-btn>
+      </v-list>
+    </v-navigation-drawer>
+
+    <v-navigation-drawer v-model="leftDrawer" absolute temporary>
+      <v-list nav dense>
+        <v-list-item-group v-model="leftGroup" active-class="secondary">
+          <v-list-item>
+            <v-list-item-icon>
+              <v-icon>mdi-waves</v-icon>
+            </v-list-item-icon>
+            <v-list-item-title>Home</v-list-item-title>
+          </v-list-item>
+
+          <v-list-item>
+            <v-list-item-icon>
+              <v-icon>mdi-chart-areaspline</v-icon>
+            </v-list-item-icon>
+            <v-list-item-title>History</v-list-item-title>
+          </v-list-item>
+
+          <v-list-item>
+            <v-list-item-icon>
+              <v-icon>mdi-contact</v-icon>
+            </v-list-item-icon>
+            <v-list-item-title>About</v-list-item-title>
+          </v-list-item>
+        </v-list-item-group>
+      </v-list>
+    </v-navigation-drawer>
+  </v-container>
+</template>
+
+<script lang="ts">
+import Vue from "vue";
+export default Vue.extend({
+  name: "AppBar",
+  data() {
+    return {
+      links: [
+        { label: "Home", url: "/" },
+        { label: "History", url: { name: "history" } },
+        { label: "About", url: { name: "about" } }
+      ],
+      rightDrawer: false,
+      leftDrawer: false,
+      rightGroup: 1,
+      leftGroup: 1
+    };
+  },
+  methods: {
+    toggleTheme() {
+      this.$vuetify.theme.dark = !this.$vuetify.theme.dark;
+    }
+  }
+});
+</script>

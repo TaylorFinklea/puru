@@ -1,13 +1,35 @@
 <template>
-  <div class="home">
-    <img alt="Vue logo" src="../assets/logo.png" />
-  </div>
+  <v-container>
+    <v-card>
+      <ChemicalsTable :chemicals="lastPoolReading.values" />
+    </v-card>
+    <v-btn
+      class="mx-auto mb-10"
+      color="secondary"
+      dark
+      absolute
+      bottom
+      right
+      fab
+    >
+      <v-icon>mdi-plus</v-icon>
+    </v-btn>
+  </v-container>
 </template>
 
 <script>
 // @ is an alias to /src
+import { mapState } from "vuex";
+import ChemicalsTable from "@/components/ChemicalsTable.vue";
 
 export default {
-  name: "Home"
+  name: "Home",
+  components: {
+    ChemicalsTable
+  },
+  created() {
+    this.$store.dispatch("fetchLastPoolReading");
+  },
+  computed: mapState(["lastPoolReading"])
 };
 </script>
