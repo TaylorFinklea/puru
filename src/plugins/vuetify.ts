@@ -8,7 +8,7 @@ export default new Vuetify({
     themes: {
       light: {
         primary: colors.teal.lighten1,
-        secondary: colors.amber.lighten1,
+        secondary: colors.amber.darken3,
         accent: colors.teal.darken4,
         anchor: colors.teal.darken4
       },

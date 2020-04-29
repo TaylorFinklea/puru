@@ -1,45 +1,26 @@
 <template>
-  <v-data-table
-    :headers="headers"
-    :items="chemicals"
-    :items-per-page="6"
-    :multi-sort="true"
-    class="elevation-1"
-    @click:row="selectRow"
-  ></v-data-table>
+  <v-card>
+    <ChemicalRow
+      v-for="chemical in chemicals"
+      :key="chemical.name"
+      :chemical="chemical"
+    />
+  </v-card>
 </template>
 
 <script>
+import { mapState } from "vuex";
+import ChemicalRow from "@/components/ChemicalRow.vue";
+
 export default {
   name: "ChemicalsTable",
+  components: {
+    ChemicalRow
+  },
   props: {
     chemicals: {
-      type: Array,
+      type: Object,
       required: true
-    }
-  },
-  data: () => ({
-    headers: [
-      {
-        text: "Chemical",
-        align: "start",
-        sortable: true,
-        value: "name"
-      },
-      { text: "Amount (ppm)", value: "value" },
-      { text: "Min (ppm)", value: "min" },
-      { text: "Max (ppm)", value: "max" },
-      { text: "Description", value: "description" }
-    ]
-  }),
-  methods: {
-    selectRow(event) {
-      const chemical = {
-        name: event.name,
-        amount: event.amount
-      };
-
-      this.$emit("select-chemical", chemical);
     }
   }
 };
