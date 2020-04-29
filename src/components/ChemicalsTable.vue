@@ -1,7 +1,7 @@
 <template>
   <v-card>
     <ChemicalRow
-      v-for="chemical in chemicals"
+      v-for="chemical in recordedChemicals"
       :key="chemical.name"
       :chemical="chemical"
     />
@@ -11,6 +11,7 @@
 <script>
 import { mapState } from "vuex";
 import ChemicalRow from "@/components/ChemicalRow.vue";
+import * as _ from "lodash";
 
 export default {
   name: "ChemicalsTable",
@@ -21,6 +22,11 @@ export default {
     chemicals: {
       type: Object,
       required: true
+    }
+  },
+  computed: {
+    recordedChemicals() {
+      return _.pickBy(this.chemicals, "recorded");
     }
   }
 };

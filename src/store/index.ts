@@ -21,49 +21,56 @@ export default new Vuex.Store({
         targetRange: [1, 2],
         name: "Free Available Chlorine",
         abb: "FAC",
-        image: "@/assets/background.png"
+        image: "background",
+        colorPrimary: "yellow lighten-2"
       },
       totalChlorine: {
         dataRange: [0, 4],
         targetRange: [1, 2],
         name: "Total Available Chlorine",
         abb: "TAC",
-        image: "../assets/background.png"
+        image: "background",
+        colorPrimary: "yellow accent-2"
       },
       ph: {
         dataRange: [6, 9],
         targetRange: [7.4, 7.8],
         name: "pH",
         abb: "pH",
-        image: "../assets/background.png"
+        image: "background",
+        colorPrimary: "pink accent-2"
       },
       cyanuric: {
         dataRange: [0, 300],
         targetRange: [30, 60],
         name: "Cyanuric Acid",
         abb: "CYA",
-        image: "../assets/background.png"
+        image: "background",
+        colorPrimary: "grey lighten-1"
       },
       alkalinity: {
         dataRange: [0, 200],
         targetRange: [50, 100],
         name: "Alkalinity",
         abb: "ALK",
-        image: "../assets/background.png"
+        image: "background",
+        colorPrimary: "green lighten-2"
       },
       calciumHardness: {
         dataRange: [0, 200],
         targetRange: [0, 50],
         name: "Calcium Hardness",
         abb: "CA",
-        image: "../assets/background.png"
+        image: "background",
+        colorPrimary: "blue lighten-2"
       },
       sodium: {
         dataRange: [0, 4],
         targetRange: [1, 2],
         name: "Sodium",
         abb: "Na",
-        image: "../assets/background.png"
+        image: "background",
+        colorPrimary: "orange lighten-2"
       }
     }
   },

@@ -1,5 +1,5 @@
 <template>
-  <v-card>
+  <v-card :color="chemical.colorPrimary">
     <v-row>
       <v-col cols="2">
         <v-container>
@@ -7,7 +7,7 @@
         </v-container>
       </v-col>
       <v-col cols="10">
-        <v-img :src="chemical.image" height="50">
+        <v-img :src="require(`../assets/${chemical.image}.png`)" height="50">
           <v-slider
             class="mt-7 ml-2"
             v-model="chemical.value"
