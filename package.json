@@ -10,6 +10,10 @@
     "lint": "vue-cli-service lint"
   },
   "dependencies": {
+    "@syncfusion/ej2-base": "^18.1.44",
+    "@syncfusion/ej2-svg-base": "^18.1.42",
+    "@syncfusion/ej2-vue-base": "^18.1.42",
+    "@syncfusion/ej2-vue-lineargauge": "^18.1.42",
     "@types/vuelidate": "^0.7.13",
     "apexcharts": "^3.19.0",
     "axios": "^0.19.2",

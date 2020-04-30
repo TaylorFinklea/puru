@@ -42,8 +42,8 @@
               :color="chemical.colorPrimary"
               @change="chemical.recorded = true"
             ></v-text-field>
-            <v-btn type="submit" color="primary">Submit</v-btn>
             <v-card-actions>
+              <v-btn type="submit" color="primary">Submit</v-btn>
               <v-spacer></v-spacer>
               <v-btn color="error" @click="toHome">Cancel</v-btn>
             </v-card-actions>

@@ -17,8 +17,8 @@ export default new Vuex.Store({
     totalHistory: 0,
     chemicalConstants: {
       chlorine: {
-        dataRange: [0, 4],
-        targetRange: [1, 2],
+        dataRange: [0, 50],
+        targetRange: [0.5, 2.1],
         name: "Free Available Chlorine",
         abb: "FAC",
         image: "background",
@@ -27,8 +27,8 @@ export default new Vuex.Store({
         step: ".1"
       },
       totalChlorine: {
-        dataRange: [0, 4],
-        targetRange: [1, 2],
+        dataRange: [0, 50],
+        targetRange: [0.5, 4],
         name: "Total Available Chlorine",
         abb: "TAC",
         image: "background",
@@ -57,8 +57,8 @@ export default new Vuex.Store({
         step: "1"
       },
       alkalinity: {
-        dataRange: [0, 200],
-        targetRange: [50, 100],
+        dataRange: [0, 400],
+        targetRange: [50, 200],
         name: "Alkalinity",
         abb: "ALK",
         image: "background",
@@ -67,8 +67,8 @@ export default new Vuex.Store({
         step: "1"
       },
       calciumHardness: {
-        dataRange: [0, 200],
-        targetRange: [0, 50],
+        dataRange: [0, 500],
+        targetRange: [0, 300],
         name: "Calcium Hardness",
         abb: "CA",
         image: "background",
@@ -114,7 +114,7 @@ export default new Vuex.Store({
         console.error(error);
       }
     },
-    async fetchPoolHistory({ commit }, { page }) {
+    async fetchPoolHistory({ commit, state }, { page }) {
       try {
         const response = await PoolService.getPoolHistory(state.perPage, page);
         commit("SET_POOL_HISTORY", response.data);
