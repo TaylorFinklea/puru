@@ -4,7 +4,7 @@
       <v-card-title class="headline">Create New Reading</v-card-title>
       <v-row>
         <v-col cols="12" lg="4" sm="5">
-          <v-form ref="newReadingForm">
+          <v-form ref="newReadingForm" @submit.prevent="createReading">
             <v-menu
               ref="menu"
               v-model="menu"
@@ -42,17 +42,17 @@
               :color="chemical.colorPrimary"
               @change="chemical.recorded = true"
             ></v-text-field>
+            <v-btn type="submit" color="primary">Submit</v-btn>
+            <v-card-actions>
+              <v-spacer></v-spacer>
+              <v-btn color="error" @click="toHome">Cancel</v-btn>
+            </v-card-actions>
           </v-form>
         </v-col>
         <v-col cols="12" lg="8" sm="7">
           <ChemicalsTable :chemicals="chemicals" :readonly="false" />
         </v-col>
       </v-row>
-      <v-card-actions>
-        <v-btn type="submit" color="primary">Submit</v-btn>
-        <v-spacer></v-spacer>
-        <v-btn color="error" @click="toHome">Cancel</v-btn>
-      </v-card-actions>
     </v-card>
   </v-container>
 </template>
@@ -62,7 +62,7 @@
 import { mapState, mapGetters } from "vuex";
 import ChemicalsTable from "@/components/ChemicalsTable.vue";
 import * as moment from "moment";
-import { cloneDeep } from "lodash";
+import * as _ from "lodash";
 
 export default {
   name: "ReadingCreate",
@@ -71,28 +71,22 @@ export default {
   },
   data() {
     return {
-      reading: {
-        id: null,
-        date: null,
-        values: {
-          chlorine: {
-            value: null
-          }
-        }
-      },
+      reading: this.createFreshReadingObject(),
       menu: false,
-      chemicals: {},
-      chlorine: 0
+      chemicals: {}
     };
   },
   created() {
     this.$store.dispatch("fetchLastPoolReading");
     this.reading.date = this.currentDate;
-    this.chemicals = cloneDeep(this.getEmptyReadingObject);
+    this.chemicals = _.cloneDeep(this.getEmptyReadingObject);
   },
   computed: {
     currentDate() {
       return moment().format("YYYY-MM-DD");
+    },
+    recordedChemicals() {
+      return _.pickBy(this.chemicals, "recorded");
     },
     ...mapState(["lastPoolReading"]),
     ...mapGetters(["getEmptyReadingObject"])
@@ -103,6 +97,14 @@ export default {
     }
   },
   methods: {
+    createReading() {
+      this.reading.values = _.cloneDeep(this.recordedChemicals);
+      //this.reading.values = cloneDeep(this.recordedChemicals);
+      this.reading.id = this.$store.state.lastPoolReading.id + 1;
+      this.$store
+        .dispatch("addPoolReading", this.reading)
+        .then(() => this.$router.push({ name: "home" }));
+    },
     save(date) {
       this.$refs.menu.save(date);
     },

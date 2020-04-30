@@ -80,11 +80,15 @@ export default Vue.extend({
       links: [
         { label: "Home", url: "/", icon: "mdi-waves" },
         {
+          label: "Dashboard",
+          url: { name: "dashboard" },
+          icon: "mdi-view-dashboard-variant"
+        },
+        {
           label: "History",
           url: { name: "history" },
           icon: "mdi-chart-areaspline"
-        },
-        { label: "About", url: { name: "about" }, icon: "mdi-account" }
+        }
       ],
       rightDrawer: false,
       leftDrawer: false,

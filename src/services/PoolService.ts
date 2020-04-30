@@ -20,7 +20,7 @@ export default {
     );
   },
   getLastPoolReading() {
-    return apiClient.get("/poolHistory?_sort=date&_order=desc&_start=0&_end=1");
+    return apiClient.get("/poolHistory?_sort=id&_order=desc&_start=0&_end=1");
   },
   postPoolReading(poolReading) {
     return apiClient.post("/poolHistory", poolReading);
