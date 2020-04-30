@@ -5,8 +5,6 @@
       color="primary"
       dark
       app
-      shrink-on-scroll
-      prominent
       src="../assets/background.png"
       scroll-target="#main-scroll"
     >
@@ -21,8 +19,9 @@
         class="hidden-md-and-up"
         @click="leftDrawer = !leftDrawer"
       ></v-app-bar-nav-icon>
-
-      <v-toolbar-title>Puru Pool Calculator</v-toolbar-title>
+      <router-link to="/" class="toolbar-title">
+        <v-toolbar-title>Puru Pool Calculator</v-toolbar-title>
+      </router-link>
 
       <v-spacer></v-spacer>
       <v-btn
@@ -31,7 +30,7 @@
         text
         raised
         :to="link.url"
-        class="mt-1"
+        class="mt-1 hidden-sm-and-down"
         >{{ link.label }}</v-btn
       >
       <v-btn icon @click="rightDrawer = !rightDrawer">
@@ -56,25 +55,15 @@
     <v-navigation-drawer v-model="leftDrawer" absolute temporary>
       <v-list nav dense>
         <v-list-item-group v-model="leftGroup" active-class="secondary">
-          <v-list-item>
+          <v-list-item
+            v-for="link in links"
+            :key="`${link.label}-leftDrawer-link`"
+            :to="link.url"
+          >
             <v-list-item-icon>
-              <v-icon>mdi-waves</v-icon>
+              <v-icon v-text="link.icon"></v-icon>
             </v-list-item-icon>
-            <v-list-item-title>Home</v-list-item-title>
-          </v-list-item>
-
-          <v-list-item>
-            <v-list-item-icon>
-              <v-icon>mdi-chart-areaspline</v-icon>
-            </v-list-item-icon>
-            <v-list-item-title>History</v-list-item-title>
-          </v-list-item>
-
-          <v-list-item>
-            <v-list-item-icon>
-              <v-icon>mdi-contact</v-icon>
-            </v-list-item-icon>
-            <v-list-item-title>About</v-list-item-title>
+            <v-list-item-title v-text="link.label"></v-list-item-title>
           </v-list-item>
         </v-list-item-group>
       </v-list>
@@ -89,9 +78,13 @@ export default Vue.extend({
   data() {
     return {
       links: [
-        { label: "Home", url: "/" },
-        { label: "History", url: { name: "history" } },
-        { label: "About", url: { name: "about" } }
+        { label: "Home", url: "/", icon: "mdi-waves" },
+        {
+          label: "History",
+          url: { name: "history" },
+          icon: "mdi-chart-areaspline"
+        },
+        { label: "About", url: { name: "about" }, icon: "mdi-account" }
       ],
       rightDrawer: false,
       leftDrawer: false,
@@ -106,3 +99,9 @@ export default Vue.extend({
   }
 });
 </script>
+<style scoped>
+.toolbar-title {
+  color: inherit;
+  text-decoration: inherit;
+}
+</style>

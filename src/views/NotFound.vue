@@ -1,0 +1,18 @@
+<template>
+  <v-card>
+    <v-card-title class="headline">This is not the way...</v-card-title>
+    <v-img height="300" src="../assets/notfound.jpg" contain />
+    <v-card-text>{{ resource }} not found</v-card-text>
+    <router-link to="/">Back to the home page</router-link>
+  </v-card>
+</template>
+<script>
+export default {
+  props: {
+    resource: {
+      type: String,
+      required: true
+    }
+  }
+};
+</script>

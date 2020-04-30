@@ -4,6 +4,8 @@
       v-for="chemical in recordedChemicals"
       :key="chemical.name"
       :chemical="chemical"
+      :readonly="readonly"
+      class="mb-1"
     />
   </v-card>
 </template>
@@ -21,6 +23,10 @@ export default {
   props: {
     chemicals: {
       type: Object,
+      required: true
+    },
+    readonly: {
+      type: Boolean,
       required: true
     }
   },

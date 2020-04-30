@@ -1,27 +1,38 @@
 <template>
-  <v-card :color="chemical.colorPrimary">
-    <v-row>
-      <v-col cols="2">
-        <v-container>
+  <v-card :color="chemical.colorSecondary">
+    <v-row class="flex-child">
+      <v-col cols="2" class="d-flex py-0">
+        <v-card
+          :color="chemical.colorPrimary"
+          width="50"
+          class="d-flex align-center"
+        >
           <h3>{{ chemical.abb }}</h3>
-        </v-container>
+        </v-card>
       </v-col>
-      <v-col cols="10">
-        <v-img :src="require(`../assets/${chemical.image}.png`)" height="50">
+      <v-col cols="10" class="py-0">
+        <v-img height="50">
           <v-slider
-            class="mt-7 ml-2"
+            class="mt-7 ml-1"
             v-model="chemical.value"
             :min="chemical.dataRange[0]"
             :max="chemical.dataRange[1]"
             step=".1"
+            :color="chemical.colorPrimary"
+            :track-fill-color="
+              chemicalInRange(chemical.value, chemical.targetRange)
+                ? chemical.colorAccent
+                : 'red accent-4'
+            "
+            track-color="accent"
             thumb-label="always"
             thumb-size="25"
             :thumb-color="
               chemicalInRange(chemical.value, chemical.targetRange)
-                ? 'secondary'
-                : 'red'
+                ? chemical.colorAccent
+                : 'red accent-4'
             "
-            readonly
+            :readonly="readonly"
           ></v-slider>
         </v-img>
       </v-col>
@@ -36,6 +47,10 @@ export default {
   props: {
     chemical: {
       type: Object,
+      required: true
+    },
+    readonly: {
+      type: Boolean,
       required: true
     }
   },

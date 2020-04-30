@@ -22,7 +22,9 @@ export default new Vuex.Store({
         name: "Free Available Chlorine",
         abb: "FAC",
         image: "background",
-        colorPrimary: "yellow lighten-2"
+        colorPrimary: "yellow darken-3",
+        colorSecondary: "yellow accent-1",
+        step: ".1"
       },
       totalChlorine: {
         dataRange: [0, 4],
@@ -30,7 +32,9 @@ export default new Vuex.Store({
         name: "Total Available Chlorine",
         abb: "TAC",
         image: "background",
-        colorPrimary: "yellow accent-2"
+        colorPrimary: "amber darken-3",
+        colorSecondary: "amber accent-1",
+        step: ".1"
       },
       ph: {
         dataRange: [6, 9],
@@ -38,7 +42,9 @@ export default new Vuex.Store({
         name: "pH",
         abb: "pH",
         image: "background",
-        colorPrimary: "pink accent-2"
+        colorPrimary: "pink",
+        colorSecondary: "pink lighten-4",
+        step: ".1"
       },
       cyanuric: {
         dataRange: [0, 300],
@@ -46,7 +52,9 @@ export default new Vuex.Store({
         name: "Cyanuric Acid",
         abb: "CYA",
         image: "background",
-        colorPrimary: "grey lighten-1"
+        colorPrimary: "grey",
+        colorSecondary: "grey lighten-4",
+        step: "1"
       },
       alkalinity: {
         dataRange: [0, 200],
@@ -54,7 +62,9 @@ export default new Vuex.Store({
         name: "Alkalinity",
         abb: "ALK",
         image: "background",
-        colorPrimary: "green lighten-2"
+        colorPrimary: "green",
+        colorSecondary: "green lighten-4",
+        step: "1"
       },
       calciumHardness: {
         dataRange: [0, 200],
@@ -62,7 +72,9 @@ export default new Vuex.Store({
         name: "Calcium Hardness",
         abb: "CA",
         image: "background",
-        colorPrimary: "blue lighten-2"
+        colorPrimary: "blue",
+        colorSecondary: "blue lighten-4",
+        step: "1"
       },
       sodium: {
         dataRange: [0, 4],
@@ -70,7 +82,9 @@ export default new Vuex.Store({
         name: "Sodium",
         abb: "Na",
         image: "background",
-        colorPrimary: "orange lighten-2"
+        colorPrimary: "deep-orange darken-1",
+        colorSecondary: "deep-orange lighten-4",
+        step: ".1"
       }
     }
   },
@@ -121,6 +135,39 @@ export default new Vuex.Store({
   getters: {
     getLatestReading: state => {
       return _.merge(state.lastPoolReading.values, state.chemicalConstants);
+    },
+    getEmptyReadingObject: state => {
+      const emptyChems = {
+        chlorine: {
+          value: null,
+          recorded: false
+        },
+        totalChlorine: {
+          value: null,
+          recorded: false
+        },
+        ph: {
+          value: null,
+          recorded: false
+        },
+        cyanuric: {
+          value: null,
+          recorded: false
+        },
+        alkalinity: {
+          value: null,
+          recorded: false
+        },
+        calciumHardness: {
+          value: null,
+          recorded: false
+        },
+        sodium: {
+          value: null,
+          recorded: false
+        }
+      };
+      return _.merge(emptyChems, state.chemicalConstants);
     }
   },
   modules: {}

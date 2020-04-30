@@ -1,6 +1,8 @@
 import Vue from "vue";
 import VueRouter, { RouteConfig } from "vue-router";
 import Home from "../views/Home.vue";
+import NotFound from "../views/NotFound.vue";
+import NetworkIssue from "../views/NetworkIssue.vue";
 
 Vue.use(VueRouter);
 
@@ -27,6 +29,42 @@ const routes: Array<RouteConfig> = [
     // which is lazy-loaded when the route is visited.
     component: () =>
       import(/* webpackChunkName: "history" */ "../views/History.vue")
+  },
+  // {
+  //   path: "/reading/:id",
+  //   name: "reading-show",
+  //   // route level code-splitting
+  //   // this generates a separate chunk (about.[hash].js) for this route
+  //   // which is lazy-loaded when the route is visited.
+  //   component: () =>
+  //     import(/* webpackChunkName: "reading-show" */ "../views/ReadingShow.vue"),
+  //   props: true,
+  // },
+  {
+    path: "/create",
+    name: "reading-create",
+    // route level code-splitting
+    // this generates a separate chunk (about.[hash].js) for this route
+    // which is lazy-loaded when the route is visited.
+    component: () =>
+      import(
+        /* webpackChunkName: "reading-create" */ "../views/ReadingCreate.vue"
+      )
+  },
+  {
+    path: "/404",
+    name: "404",
+    component: NotFound,
+    props: true
+  },
+  {
+    path: "/network-issue",
+    name: "network-issue",
+    component: NetworkIssue
+  },
+  {
+    path: "*",
+    redirect: { name: "404", params: { resource: "page" } }
   }
 ];
 

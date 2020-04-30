@@ -1,9 +1,13 @@
 <template>
   <v-container>
     <v-card>
-      <ChemicalsTable :chemicals="getLatestReading" />
+      <v-card-title class="headline"
+        >Latest Test Results - {{ lastPoolReading.date }}</v-card-title
+      >
+      <ChemicalsTable :chemicals="getLatestReading" :readonly="true" />
     </v-card>
     <v-btn
+      :to="{ name: 'reading-create' }"
       class="mx-auto mb-10"
       color="secondary"
       dark
@@ -19,7 +23,7 @@
 
 <script>
 // @ is an alias to /src
-import { mapGetters } from "vuex";
+import { mapState, mapGetters } from "vuex";
 import ChemicalsTable from "@/components/ChemicalsTable.vue";
 
 export default {
@@ -31,7 +35,8 @@ export default {
     this.$store.dispatch("fetchLastPoolReading");
   },
   computed: {
-    ...mapGetters(["getLatestReading"])
+    ...mapGetters(["getLatestReading"]),
+    ...mapState(["lastPoolReading"])
   }
 };
 </script>
