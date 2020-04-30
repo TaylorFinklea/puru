@@ -5,10 +5,10 @@ import router from "./router";
 import store from "./store";
 import vuetify from "./plugins/vuetify";
 
-import { LinearGaugePlugin } from "@syncfusion/ej2-vue-lineargauge";
+//import { LinearGaugePlugin } from "@syncfusion/ej2-vue-lineargauge";
 import Vuelidate from "vuelidate";
 
-Vue.use(LinearGaugePlugin);
+//Vue.use(LinearGaugePlugin);
 Vue.use(Vuelidate);
 
 Vue.config.productionTip = false;
