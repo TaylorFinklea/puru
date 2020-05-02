@@ -12,6 +12,7 @@ export default new Vuex.Store({
     lastPoolReading: {
       values: {}
     },
+    lastPoolId: 0,
     pools: [],
     perPage: 3,
     totalHistory: 0,
@@ -98,6 +99,9 @@ export default new Vuex.Store({
     SET_LAST_POOL_READING(state, reading) {
       state.lastPoolReading = reading;
     },
+    SET_LAST_POOL_ID(state, id) {
+      state.lastPoolId = id;
+    },
     SET_TOTAL_POOL_HISTORY(state, total) {
       state.totalHistory = total;
     },
@@ -114,9 +118,9 @@ export default new Vuex.Store({
         console.error(error);
       }
     },
-    async fetchPoolHistory({ commit, state }, { page }) {
+    async fetchPoolHistory({ commit, state }, { perPage, page }) {
       try {
-        const response = await PoolService.getPoolHistory(state.perPage, page);
+        const response = await PoolService.getPoolHistory(perPage, page);
         commit("SET_POOL_HISTORY", response.data);
         commit("SET_TOTAL_POOL_HISTORY", response.headers["x-total-count"]);
       } catch (error) {
@@ -127,6 +131,14 @@ export default new Vuex.Store({
       try {
         const response = await PoolService.getLastPoolReading();
         commit("SET_LAST_POOL_READING", response.data[0]);
+      } catch (error) {
+        console.log(error);
+      }
+    },
+    async fetchLastPoolId({ commit }) {
+      try {
+        const response = await PoolService.getLastPoolId();
+        commit("SET_LAST_POOL_ID", response.data[0]);
       } catch (error) {
         console.log(error);
       }

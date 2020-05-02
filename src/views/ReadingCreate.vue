@@ -100,7 +100,7 @@ export default {
     createReading() {
       this.reading.values = _.cloneDeep(this.recordedChemicals);
       //this.reading.values = cloneDeep(this.recordedChemicals);
-      this.reading.id = this.$store.state.lastPoolReading.id + 1;
+      this.reading.id = this.$store.state.lastPoolId + 1;
       this.$store
         .dispatch("addPoolReading", this.reading)
         .then(() => this.$router.push({ name: "home" }));
