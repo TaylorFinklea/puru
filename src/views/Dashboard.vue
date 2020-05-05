@@ -3,13 +3,8 @@
     <v-card>
       <v-card-title class="headline">Dashboard</v-card-title>
       <v-row>
-        <v-col
-          v-for="chemical in chemicalHistory"
-          :key="`${chemical.name}-const`"
-          cols="6"
-        >
-          <v-card-title>{{ chemical.name }}</v-card-title>
-          <v-sparkline :value="chemical.values"></v-sparkline>
+        <v-col cols="6" v-for="chemical in chemicalHistory" :key="chemical.abb">
+          <GraphLine :chemical="chemical" />
         </v-col>
       </v-row>
     </v-card>
@@ -21,26 +16,33 @@
 import Vue from "vue";
 import { mapState } from "vuex";
 import * as _ from "lodash";
+import GraphLine from "@/components/GraphLine.vue";
 
-export default {
+export default Vue.extend({
   name: "Dashboard",
+  components: {
+    GraphLine
+  },
   data() {
     return {
-      page: 1,
-      perPage: 10
+      page: 1
     };
   },
   created() {
-    this.$store.dispatch("fetchPoolHistory", {
-      perPage: this.perPage,
-      page: this.page
-    });
+    this.$store.dispatch("fetchPoolHistory", { page: this.page });
   },
   computed: {
     chemicalHistory() {
       const chems = {};
       for (const chemical of _.keys(this.chemicalConstants)) {
-        chems[chemical] = this.getChemicalHistory(chemical);
+        // Check if all entries are not null
+        if (
+          !this.getChemicalHistory(chemical).values.every(
+            element => element === null
+          )
+        ) {
+          chems[chemical] = this.getChemicalHistory(chemical);
+        }
       }
       return chems;
     },
@@ -50,9 +52,11 @@ export default {
     getChemicalHistory(chemical) {
       return {
         values: _.map(this.poolHistory, `values.${chemical}.value`),
+        dates: _.map(this.poolHistory, `date`),
+        constants: this.chemicalConstants[chemical],
         name: chemical
       };
     }
   }
-};
+});
 </script>

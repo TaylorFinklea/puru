@@ -22,9 +22,10 @@ export default new Vuex.Store({
         targetRange: [0.5, 2.1],
         name: "Free Available Chlorine",
         abb: "FAC",
-        image: "background",
         colorPrimary: "yellow darken-3",
+        colorPrimaryHex: "#F9A825",
         colorSecondary: "yellow accent-1",
+        colorSecondaryHex: "#FFFF8D",
         step: ".1"
       },
       totalChlorine: {
@@ -32,9 +33,10 @@ export default new Vuex.Store({
         targetRange: [0.5, 4],
         name: "Total Available Chlorine",
         abb: "TAC",
-        image: "background",
         colorPrimary: "amber darken-3",
+        colorPrimaryHex: "#FF8F00",
         colorSecondary: "amber accent-1",
+        colorSecondaryHex: "#FFE57F",
         step: ".1"
       },
       ph: {
@@ -42,9 +44,10 @@ export default new Vuex.Store({
         targetRange: [7.4, 7.8],
         name: "pH",
         abb: "pH",
-        image: "background",
         colorPrimary: "pink",
+        colorPrimaryHex: "#E91E63",
         colorSecondary: "pink lighten-4",
+        colorSecondaryHex: "#F8BBD0",
         step: ".1"
       },
       cyanuric: {
@@ -52,9 +55,10 @@ export default new Vuex.Store({
         targetRange: [30, 60],
         name: "Cyanuric Acid",
         abb: "CYA",
-        image: "background",
         colorPrimary: "grey",
+        colorPrimaryHex: "#9E9E9E",
         colorSecondary: "grey lighten-4",
+        colorSecondaryHex: "#F5F5F5",
         step: "1"
       },
       alkalinity: {
@@ -62,9 +66,10 @@ export default new Vuex.Store({
         targetRange: [50, 200],
         name: "Alkalinity",
         abb: "ALK",
-        image: "background",
         colorPrimary: "green",
+        colorPrimaryHex: "#4CAF50",
         colorSecondary: "green lighten-4",
+        colorSecondaryHex: "#C8E6C9",
         step: "1"
       },
       calciumHardness: {
@@ -72,9 +77,10 @@ export default new Vuex.Store({
         targetRange: [0, 300],
         name: "Calcium Hardness",
         abb: "CA",
-        image: "background",
         colorPrimary: "blue",
+        colorPrimaryHex: "#2196F3",
         colorSecondary: "blue lighten-4",
+        colorSecondaryHex: "#BBDEFB",
         step: "1"
       },
       sodium: {
@@ -82,9 +88,10 @@ export default new Vuex.Store({
         targetRange: [1, 2],
         name: "Sodium",
         abb: "Na",
-        image: "background",
         colorPrimary: "deep-orange darken-1",
+        colorPrimaryHex: "#F4511E",
         colorSecondary: "deep-orange lighten-4",
+        colorSecondaryHex: "#FFCCBC",
         step: ".1"
       }
     }

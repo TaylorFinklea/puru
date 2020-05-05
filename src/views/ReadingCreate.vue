@@ -98,8 +98,16 @@ export default {
   },
   methods: {
     createReading() {
-      this.reading.values = _.cloneDeep(this.recordedChemicals);
-      //this.reading.values = cloneDeep(this.recordedChemicals);
+      //this.reading.values = _.cloneDeep(this.recordedChemicals);
+      const chems = {};
+      _.forOwn(this.chemicals, function(value, key) {
+        chems[key] = {
+          value: value.value,
+          recorded: value.recorded
+        };
+      });
+      this.reading.values = chems;
+
       this.$store
         .dispatch("addPoolReading", this.reading)
         .then(() => this.$router.push({ name: "home" }));

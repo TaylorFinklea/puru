@@ -16,7 +16,7 @@ export default {
   },
   getPoolHistory(perPage: number, page: number) {
     return apiClient.get(
-      "/poolHistory?_sort=date&_order=desc&_limit=" + perPage + "&_page=" + page
+      "/poolHistory?_sort=date&_order=asc&_limit=" + perPage + "&_page=" + page
     );
   },
   getLastPoolReading() {
