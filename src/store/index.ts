@@ -8,7 +8,7 @@ Vue.use(Vuex);
 export default new Vuex.Store({
   state: {
     users: [],
-    poolHistory: [],
+    poolHistory: [{}],
     lastPoolReading: {
       values: {}
     },
@@ -90,7 +90,7 @@ export default new Vuex.Store({
     }
   },
   mutations: {
-    ADD_READING(state, reading) {
+    ADD_READING(state, reading = {}) {
       state.poolHistory.push(reading);
     },
     SET_POOL_HISTORY(state, poolHistory) {
