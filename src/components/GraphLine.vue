@@ -10,6 +10,7 @@
 // @ is an alias to /src
 import Vue from "vue";
 import VueApexCharts from "vue-apexcharts";
+import * as _ from "lodash";
 
 export default Vue.extend({
   name: "GraphLine",
@@ -25,7 +26,11 @@ export default Vue.extend({
   computed: {
     chemicalSeries() {
       return [
-        { name: `${this.chemical.name} Series`, data: this.chemical.values }
+        {
+          name: `${this.chemical.name} Series`,
+          data: this.chemical.series
+          //data: this.chemical.values
+        }
       ];
     },
     chemicalOptions() {
@@ -44,8 +49,8 @@ export default Vue.extend({
           }
         },
         xaxis: {
-          categories: this.chemical.dates
-          //type: "timedate"
+          //categories: this.chemical.dates,
+          type: "timedate"
         },
         yaxis: {
           title: {

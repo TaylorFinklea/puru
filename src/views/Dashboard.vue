@@ -50,10 +50,18 @@ export default Vue.extend({
   },
   methods: {
     getChemicalHistory(chemical) {
+      const values = _.map(this.poolHistory, `values.${chemical}.value`);
+      const dates = _.map(this.poolHistory, `date`);
+      //const series = _.zipWith(dates, values, (x, y) => ({ x, y }));
+      const series = [];
+      for (const i in values) {
+        series.push({ x: dates[i], y: values[i] });
+      }
       return {
-        values: _.map(this.poolHistory, `values.${chemical}.value`),
-        dates: _.map(this.poolHistory, `date`),
+        values: values,
+        dates: dates,
         constants: this.chemicalConstants[chemical],
+        series: series,
         name: chemical
       };
     }
