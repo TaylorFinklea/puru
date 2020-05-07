@@ -41,11 +41,12 @@ export default Vue.extend({
           id: this.chemical.abb,
           zoom: {
             type: "x",
-            enabled: true,
+            enabled: false,
             autoScaleYaxis: true
           },
           toolbar: {
-            autoSelected: "zoom"
+            autoSelected: "zoom",
+            show: false
           }
         },
         xaxis: {

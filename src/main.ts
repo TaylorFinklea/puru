@@ -4,8 +4,12 @@ import "./registerServiceWorker";
 import router from "./router";
 import store from "./store";
 import vuetify from "./plugins/vuetify";
+import Parse from "parse";
 
 import Vuelidate from "vuelidate";
+
+Parse.initialize("purucalc");
+Parse.serverURL = "http://localhost:1337/parse";
 
 Vue.use(Vuelidate);
 

@@ -2,9 +2,7 @@
   <v-app>
     <AppBar />
     <v-content>
-      <v-sheet id="main-scroll" class="overflow-y-auto" max-height="600">
-        <router-view></router-view>
-      </v-sheet>
+      <router-view></router-view>
     </v-content>
   </v-app>
 </template>

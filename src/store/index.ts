@@ -1,6 +1,7 @@
 import Vue from "vue";
 import Vuex from "vuex";
 import PoolService from "@/services/PoolService.ts";
+import ParseService from "@/services/ParseService.ts";
 import * as _ from "lodash";
 
 Vue.use(Vuex);
@@ -120,6 +121,7 @@ export default new Vuex.Store({
     async addPoolReading({ commit }, reading) {
       try {
         await PoolService.postPoolReading(reading);
+        await ParseService.addToPoolHistory(reading);
         commit("ADD_READING", reading);
       } catch (error) {
         console.error(error);
@@ -137,6 +139,8 @@ export default new Vuex.Store({
     async fetchLastPoolReading({ commit }) {
       try {
         const response = await PoolService.getLastPoolReading();
+        const response2 = await ParseService.getLastPoolReading();
+        console.log(response2);
         commit("SET_LAST_POOL_READING", response.data[0]);
       } catch (error) {
         console.log(error);

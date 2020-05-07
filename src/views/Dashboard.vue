@@ -3,8 +3,15 @@
     <v-card>
       <v-card-title class="headline">Dashboard</v-card-title>
       <v-row>
-        <v-col cols="6" v-for="chemical in chemicalHistory" :key="chemical.abb">
-          <GraphLine :chemical="chemical" />
+        <v-col
+          cols="12"
+          md="6"
+          v-for="chemical in chemicalHistory"
+          :key="chemical.abb"
+        >
+          <v-card>
+            <GraphLine :chemical="chemical" />
+          </v-card>
         </v-col>
       </v-row>
     </v-card>

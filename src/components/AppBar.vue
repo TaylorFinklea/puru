@@ -1,13 +1,6 @@
 <template>
   <v-container>
-    <v-app-bar
-      absolute
-      color="primary"
-      dark
-      app
-      src="../assets/background.png"
-      scroll-target="#main-scroll"
-    >
+    <v-app-bar color="primary" dark app src="../assets/background.png">
       <template v-slot:img="{ props }">
         <v-img
           v-bind="props"
