@@ -32,11 +32,11 @@ export default Vue.extend({
   },
   data() {
     return {
-      page: 1
+      limit: 1
     };
   },
   created() {
-    this.$store.dispatch("fetchPoolHistory", { page: this.page });
+    this.$store.dispatch("fetchPoolHistory", { limit: this.limit });
   },
   computed: {
     chemicalHistory() {

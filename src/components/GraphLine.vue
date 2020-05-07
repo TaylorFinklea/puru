@@ -54,6 +54,8 @@ export default Vue.extend({
           type: "timedate"
         },
         yaxis: {
+          min: this.chemical.constants.dataRange[0],
+          //max: this.chemical.constants.dataRange[1],
           title: {
             text: "PPM"
           }

@@ -120,45 +120,76 @@ export default new Vuex.Store({
   actions: {
     async addPoolReading({ commit }, reading) {
       try {
-        await PoolService.postPoolReading(reading);
+        //await PoolService.postPoolReading(reading);
         await ParseService.addToPoolHistory(reading);
         commit("ADD_READING", reading);
       } catch (error) {
         console.error(error);
       }
     },
-    async fetchPoolHistory({ commit, state }, { perPage, page }) {
+    async fetchPoolHistoryPaginate({ commit, state }, { page, perPage }) {
       try {
-        const response = await PoolService.getPoolHistory(perPage, page);
-        commit("SET_POOL_HISTORY", response.data);
-        commit("SET_TOTAL_POOL_HISTORY", response.headers["x-total-count"]);
+        //const response = await PoolService.getPoolHistory(perPage, page);
+        //commit("SET_POOL_HISTORY", response.data);
+        //commit("SET_TOTAL_POOL_HISTORY", response.headers["x-total-count"]);
+        const response = await ParseService.getPoolHistoryPaginate(
+          page,
+          perPage
+        );
+        const poolHistory = [];
+        const length = response.length;
+        for (let i = 0; i < length; i++) {
+          poolHistory.push(response[i].toJSON());
+        }
+
+        commit("SET_POOL_HISTORY", poolHistory);
+        commit("SET_TOTAL_POOL_HISTORY", length);
+      } catch (error) {
+        console.error(error);
+      }
+    },
+    async fetchPoolHistory({ commit }) {
+      try {
+        //const response = await PoolService.getPoolHistory(perPage, page);
+        //commit("SET_POOL_HISTORY", response.data);
+        //commit("SET_TOTAL_POOL_HISTORY", response.headers["x-total-count"]);
+        const response = await ParseService.getPoolHistory();
+        const poolHistory = [];
+        const length = response.length;
+        for (let i = 0; i < length; i++) {
+          poolHistory.push(response[i].toJSON());
+        }
+
+        commit("SET_POOL_HISTORY", poolHistory);
+        commit("SET_TOTAL_POOL_HISTORY", length);
       } catch (error) {
         console.error(error);
       }
     },
     async fetchLastPoolReading({ commit }) {
       try {
-        const response = await PoolService.getLastPoolReading();
-        const response2 = await ParseService.getLastPoolReading();
-        console.log(response2);
-        commit("SET_LAST_POOL_READING", response.data[0]);
-      } catch (error) {
-        console.log(error);
-      }
-    },
-    async fetchLastPoolId({ commit }) {
-      try {
-        const response = await PoolService.getLastPoolId();
-        commit("SET_LAST_POOL_ID", response.data[0]);
+        //const response = await PoolService.getLastPoolReading();
+        //commit("SET_LAST_POOL_READING", response.data[0]);
+        const response = await ParseService.getLastPoolReading();
+        commit("SET_LAST_POOL_READING", response?.toJSON());
       } catch (error) {
         console.log(error);
       }
     }
+    //async fetchLastPool({ commit }) {
+    //  try {
+    //
+    //  } catch (error) {
+    //    console.log(error);
+    //  }
+    //}
   },
   getters: {
     getLatestReading: state => {
       return _.merge(state.lastPoolReading.values, state.chemicalConstants);
     },
+    getReadingById: state => id =>
+      state.poolHistory.find(h => h.objectId === id),
     getEmptyReadingObject: state => {
       const emptyChems = {
         chlorine: {

@@ -1,4 +1,4 @@
-import Parse, { Query } from "parse";
+import Parse from "parse";
 
 export default {
   async addToPoolHistory(poolReading: object) {
@@ -18,8 +18,22 @@ export default {
   async getLastPoolReading() {
     const PoolHistory = Parse.Object.extend("PoolHistory");
     const query = new Parse.Query(PoolHistory);
-    query.ascending("date");
-    const results = await query.first();
-    return results;
+    query.descending("date");
+    return await query.first();
+  },
+  async getPoolHistoryPaginate(page: number, perPage: number) {
+    const PoolHistory = Parse.Object.extend("PoolHistory");
+    const query = new Parse.Query(PoolHistory);
+    query.limit(perPage);
+    query.descending("date");
+    query.skip(page * perPage);
+    //query.withCount()
+    return await query.find();
+  },
+  async getPoolHistory() {
+    const PoolHistory = Parse.Object.extend("PoolHistory");
+    const query = new Parse.Query(PoolHistory);
+    //query.withCount()
+    return await query.find();
   }
 };
