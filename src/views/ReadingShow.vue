@@ -1,9 +1,49 @@
 <template>
   <v-container>
     <v-card>
-      <v-card-title class="headline"
-        >Selected Test Results - {{ reading.date }}</v-card-title
-      >
+      <div class="d-flex justify-space-between">
+        <v-card-title class="d-flex headline"
+          >Selected Results - {{ reading.date }}</v-card-title
+        >
+        <v-card-actions class="d-flex">
+          <v-tooltip bottom>
+            <template v-slot:activator="{ on }">
+              <v-btn v-on="on" class="mr-4" @click.stop="confirmDelete = true">
+                <v-icon>mdi-delete</v-icon>
+              </v-btn>
+            </template>
+            <span>Delete Reading</span>
+          </v-tooltip>
+          <v-dialog v-model="confirmDelete" max-width="300">
+            <v-card>
+              <v-card-title class="headline">Delete Reading?</v-card-title>
+              <v-card-text
+                >Are you sure that you want to delete reading that occured on
+                {{ reading.date }}?</v-card-text
+              >
+              <v-card-actions>
+                <v-btn color="error" @click="deleteReading">YES</v-btn>
+                <v-spacer></v-spacer>
+                <v-btn color="info" @click="confirmDelete = false">NO</v-btn>
+              </v-card-actions>
+            </v-card>
+          </v-dialog>
+          <v-tooltip bottom>
+            <template v-slot:activator="{ on }">
+              <v-btn
+                v-on="on"
+                :to="{
+                  name: 'reading-edit',
+                  params: { objectId: $route.params.objectId }
+                }"
+              >
+                <v-icon>mdi-pencil</v-icon>
+              </v-btn>
+            </template>
+            <span>Edit Reading</span>
+          </v-tooltip>
+        </v-card-actions>
+      </div>
       <ChemicalsTable :chemicals="reading.values" :readonly="true" />
     </v-card>
   </v-container>
@@ -23,16 +63,19 @@ export default {
       required: true
     }
   },
-  created() {
-    //this.$store.dispatch("fetchPoolHistoryPaginate", {page: this.page, perPage: this.itemsPerPage});
-    this.$store.dispatch("fetchPoolHistory");
+  data() {
+    return {
+      confirmDelete: false
+    };
   },
   components: {
     ChemicalsTable
   },
-  computed: {
-    ...mapGetters(["getReading"]),
-    ...mapState(["poolHistory"])
+  methods: {
+    deleteReading() {
+      this.$store.dispatch("deletePoolReading", this.reading);
+      this.$router.push("/");
+    }
   }
 };
 </script>

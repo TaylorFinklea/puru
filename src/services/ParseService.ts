@@ -15,6 +15,28 @@ export default {
     poolHistory.set("values", poolReading.values);
     await poolHistory.save();
   },
+  async updateReading(poolReading: object) {
+    // Switch this out for the ability to select a pool
+    const Pool = Parse.Object.extend("Pool");
+    const pointerToPool = new Pool();
+    pointerToPool.id = "eZBH67r7iZ";
+
+    const PoolHistory = Parse.Object.extend("PoolHistory");
+    const poolHistory = new PoolHistory();
+    poolHistory.set("objectId", poolReading.objectId);
+    poolHistory.set("date", poolReading.date);
+    // this is a hard coded pool for now
+    poolHistory.set("pool", poolReading.pool);
+    poolHistory.set("values", poolReading.values);
+    await poolHistory.save();
+  },
+  async deleteReading(poolReading: object) {
+    // Switch this out for the ability to select a pool
+    const PoolHistory = Parse.Object.extend("PoolHistory");
+    const poolHistory = new PoolHistory();
+    poolHistory.set("objectId", poolReading.objectId);
+    await poolHistory.destroy();
+  },
   async getLastPoolReading() {
     const PoolHistory = Parse.Object.extend("PoolHistory");
     const query = new Parse.Query(PoolHistory);

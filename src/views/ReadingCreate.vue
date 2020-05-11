@@ -1,10 +1,18 @@
 <template>
   <v-container>
     <v-card>
-      <v-card-title class="headline">Create New Reading</v-card-title>
+      <v-card-title v-if="!editMode" class="headline"
+        >Create New Reading</v-card-title
+      >
+      <v-card-title v-if="editMode" class="headline">Edit Reading</v-card-title>
       <v-row>
         <v-col cols="12" lg="4" sm="5">
-          <v-form ref="newReadingForm" @submit.prevent="createReading">
+          <!-- NEW MODE -->
+          <v-form
+            ref="newReadingForm"
+            v-if="!editMode"
+            @submit.prevent="createReading"
+          >
             <v-menu
               ref="menu"
               v-model="menu"
@@ -48,6 +56,64 @@
               <v-btn color="error" @click="toHome">Cancel</v-btn>
             </v-card-actions>
           </v-form>
+          <!-- EDIT MODE -->
+          <v-form
+            ref="newReadingForm"
+            v-if="editMode"
+            @submit.prevent="saveReading"
+          >
+            <v-menu
+              ref="menu"
+              v-model="menu"
+              :close-on-content-click="false"
+              transition="scale-transition"
+              offset-y
+              min-width="290px"
+            >
+              <template v-slot:activator="{ on }">
+                <v-text-field
+                  v-model="reading.date"
+                  label="Reading Date"
+                  prepend-icon="mdi-calendar"
+                  readonly
+                  v-on="on"
+                ></v-text-field>
+              </template>
+              <v-date-picker
+                ref="picker"
+                v-model="reading.date"
+                :max="new Date().toISOString().substr(0, 10)"
+                min="2000-01-01"
+                @change="save"
+              ></v-date-picker>
+            </v-menu>
+            <v-text-field
+              v-for="chemical in chemicals"
+              v-model="chemical.value"
+              :key="chemical.abb"
+              type="number"
+              :step="chemical.step"
+              :label="chemical.abb"
+              prepend-icon="mdi-circle-double"
+              :placeholder="chemical.name"
+              :color="chemical.colorPrimary"
+              @change="chemical.recorded = true"
+            ></v-text-field>
+            <v-card-actions>
+              <v-btn type="submit" color="primary">Submit</v-btn>
+              <v-spacer></v-spacer>
+              <v-btn v-if="!editMode" color="error" to="/">Cancel</v-btn>
+              <v-btn
+                v-if="editMode"
+                color="error"
+                :to="{
+                  name: 'reading-show',
+                  params: { objectId: reading.objectId }
+                }"
+                >Cancel</v-btn
+              >
+            </v-card-actions>
+          </v-form>
         </v-col>
         <v-col cols="12" lg="8" sm="7">
           <ChemicalsTable :chemicals="chemicals" :readonly="false" />
@@ -66,20 +132,38 @@ import * as _ from "lodash";
 
 export default {
   name: "ReadingCreate",
+  props: {
+    editMode: {
+      type: Boolean,
+      default: false
+    },
+    existingReading: {
+      type: Object,
+      required: false
+    }
+  },
   components: {
     ChemicalsTable
   },
   data() {
     return {
-      reading: this.createFreshReadingObject(),
+      reading: {},
       menu: false,
       chemicals: {}
     };
   },
   created() {
     this.$store.dispatch("fetchLastPoolReading");
-    this.reading.date = this.currentDate;
-    this.chemicals = _.cloneDeep(this.getEmptyReadingObject);
+    if (this.editMode) {
+      this.reading = this.$route.params.reading;
+      this.chemicals = this.reading.values;
+      console.log("editmode");
+    } else {
+      this.reading = this.createFreshReadingObject();
+      console.log("newmode");
+      this.reading.date = this.currentDate;
+      this.chemicals = _.cloneDeep(this.getEmptyReadingObject);
+    }
   },
   computed: {
     currentDate() {
@@ -112,6 +196,23 @@ export default {
         .dispatch("addPoolReading", this.reading)
         .then(() => this.$router.push({ name: "home" }));
     },
+    saveReading() {
+      const chems = {};
+      _.forOwn(this.chemicals, function(value, key) {
+        chems[key] = {
+          value: value.value,
+          recorded: value.recorded
+        };
+      });
+      this.reading.values = chems;
+
+      this.$store.dispatch("updatePoolReading", this.reading).then(() =>
+        this.$router.push({
+          name: "reading-show",
+          params: { objectId: String(this.reading.objectId) }
+        })
+      );
+    },
     save(date) {
       this.$refs.menu.save(date);
     },
@@ -123,9 +224,6 @@ export default {
         date: date,
         values: {}
       };
-    },
-    toHome() {
-      this.$router.push("/");
     }
   }
 };

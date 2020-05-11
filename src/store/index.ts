@@ -101,6 +101,17 @@ export default new Vuex.Store({
     ADD_READING(state, reading = {}) {
       state.poolHistory.push(reading);
     },
+    UPDATE_READING(state, reading = {}) {
+      const index = state.poolHistory.findIndex(
+        r => r.objectId === reading.objectId
+      );
+      state.poolHistory.splice(index, 1, reading);
+    },
+    DELETE_READING(state, reading = {}) {
+      state.poolHistory = [
+        ...state.poolHistory.filter(r => r.objectId !== reading.objectId)
+      ];
+    },
     SET_POOL_HISTORY(state, poolHistory) {
       state.poolHistory = poolHistory;
     },
@@ -126,6 +137,24 @@ export default new Vuex.Store({
         //await PoolService.postPoolReading(reading);
         await ParseService.addToPoolHistory(reading);
         commit("ADD_READING", reading);
+      } catch (error) {
+        console.error(error);
+      }
+    },
+    async updatePoolReading({ commit }, reading) {
+      try {
+        //await PoolService.postPoolReading(reading);
+        await ParseService.updateReading(reading);
+        commit("UPDATE_READING", reading);
+      } catch (error) {
+        console.error(error);
+      }
+    },
+    async deletePoolReading({ commit }, reading) {
+      try {
+        //await PoolService.postPoolReading(reading);
+        await ParseService.deleteReading(reading);
+        commit("DELETE_READING", reading);
       } catch (error) {
         console.error(error);
       }
@@ -185,16 +214,17 @@ export default new Vuex.Store({
     //    console.log(error);
     //  }
     //}
-    fetchReading({ commit, getters }, objectId: string) {
+    async fetchReading({ commit, getters, state }, objectId: string) {
       const reading = getters.getReadingById(objectId);
       if (reading) {
         commit("SET_READING", reading);
         return reading;
       } else {
-        return ParseService.getReading(objectId).then(response => {
-          commit("SET_READING", reading);
-          return response.toJSON();
-        });
+        const response = await ParseService.getReading(objectId);
+        const newReading = response.toJSON();
+        newReading.values = _.merge(newReading.values, state.chemicalConstants);
+        commit("SET_READING", newReading);
+        return newReading;
       }
     }
   },
