@@ -1,6 +1,7 @@
 import Vue from "vue";
 import VueRouter, { RouteConfig } from "vue-router";
 import Home from "../views/Home.vue";
+import store from "@/store/index";
 import NotFound from "../views/NotFound.vue";
 import NetworkIssue from "../views/NetworkIssue.vue";
 
@@ -30,16 +31,31 @@ const routes: Array<RouteConfig> = [
     component: () =>
       import(/* webpackChunkName: "history" */ "../views/History.vue")
   },
-  // {
-  //   path: "/reading/:id",
-  //   name: "reading-show",
-  //   // route level code-splitting
-  //   // this generates a separate chunk (about.[hash].js) for this route
-  //   // which is lazy-loaded when the route is visited.
-  //   component: () =>
-  //     import(/* webpackChunkName: "reading-show" */ "../views/ReadingShow.vue"),
-  //   props: true,
-  // },
+  {
+    path: "/reading/:objectId",
+    name: "reading-show",
+    // route level code-splitting
+    // this generates a separate chunk (about.[hash].js) for this route
+    // which is lazy-loaded when the route is visited.
+    component: () =>
+      import(/* webpackChunkName: "reading-show" */ "../views/ReadingShow.vue"),
+    props: true,
+    beforeEnter(routeTo, routeFrom, next) {
+      store
+        .dispatch("fetchReading", routeTo.params.objectId)
+        .then(reading => {
+          routeTo.params.reading = reading;
+          next();
+        })
+        .catch(error => {
+          if (error.response && error.response.status == 404) {
+            next({ name: "404", params: { resource: "reading" } });
+          } else {
+            next({ name: "network-issue" });
+          }
+        });
+    }
+  },
   {
     path: "/create",
     name: "reading-create",
@@ -73,5 +89,17 @@ const router = new VueRouter({
   base: process.env.BASE_URL,
   routes
 });
+
+router.beforeEach((routeTo, routeFrom, next) => {
+  next();
+});
+
+router.beforeResolve((routeTo, routeFrom, next) => {
+  next();
+});
+
+//router.afterEach(() => {
+//
+//})
 
 export default router;

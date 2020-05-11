@@ -7,6 +7,7 @@
       class="elevation-1"
       :sort-by="['date']"
       :sort-desc="[true]"
+      @click:row="clickReading"
     ></v-data-table>
   </v-card>
 </template>
@@ -36,6 +37,14 @@ export default Vue.extend({
   },
   computed: {
     ...mapState(["poolHistory"])
+  },
+  methods: {
+    clickReading(event) {
+      this.$router.push({
+        name: "reading-show",
+        params: { objectId: String(event.objectId) }
+      });
+    }
   }
 });
 </script>

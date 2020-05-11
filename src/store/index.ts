@@ -1,6 +1,5 @@
 import Vue from "vue";
 import Vuex from "vuex";
-import PoolService from "@/services/PoolService.ts";
 import ParseService from "@/services/ParseService.ts";
 import * as _ from "lodash";
 
@@ -13,6 +12,7 @@ export default new Vuex.Store({
     lastPoolReading: {
       values: {}
     },
+    reading: {},
     lastPoolId: 0,
     pools: [],
     perPage: 3,
@@ -115,6 +115,9 @@ export default new Vuex.Store({
     },
     SET_USERS(state, users) {
       state.users = users;
+    },
+    SET_READING(state, reading) {
+      state.reading = reading;
     }
   },
   actions: {
@@ -153,15 +156,15 @@ export default new Vuex.Store({
         //const response = await PoolService.getPoolHistory(perPage, page);
         //commit("SET_POOL_HISTORY", response.data);
         //commit("SET_TOTAL_POOL_HISTORY", response.headers["x-total-count"]);
-        const response = await ParseService.getPoolHistory();
-        const poolHistory = [];
-        const length = response.length;
-        for (let i = 0; i < length; i++) {
-          poolHistory.push(response[i].toJSON());
-        }
-
-        commit("SET_POOL_HISTORY", poolHistory);
-        commit("SET_TOTAL_POOL_HISTORY", length);
+        await ParseService.getPoolHistory().then(response => {
+          const poolHistory = [];
+          const length = response.length;
+          for (let i = 0; i < length; i++) {
+            poolHistory.push(response[i].toJSON());
+          }
+          commit("SET_POOL_HISTORY", poolHistory);
+          commit("SET_TOTAL_POOL_HISTORY", length);
+        });
       } catch (error) {
         console.error(error);
       }
@@ -175,7 +178,7 @@ export default new Vuex.Store({
       } catch (error) {
         console.log(error);
       }
-    }
+    },
     //async fetchLastPool({ commit }) {
     //  try {
     //
@@ -183,13 +186,29 @@ export default new Vuex.Store({
     //    console.log(error);
     //  }
     //}
+    fetchReading({ commit, getters }, objectId: string) {
+      const reading = getters.getReadingById(objectId);
+      if (reading) {
+        commit("SET_READING", reading);
+        return reading;
+      } else {
+        return ParseService.getReading(objectId).then(response => {
+          commit("SET_READING", reading);
+          return response.toJSON();
+        });
+      }
+    }
   },
   getters: {
     getLatestReading: state => {
       return _.merge(state.lastPoolReading.values, state.chemicalConstants);
     },
-    getReadingById: state => id =>
-      state.poolHistory.find(h => h.objectId === id),
+    getReading: state => {
+      return _.merge(state.reading.values, state.chemicalConstants);
+    },
+    getReadingById: state => objectId => {
+      return state.poolHistory.find(reading => reading.objectId === objectId);
+    },
     getEmptyReadingObject: state => {
       const emptyChems = {
         chlorine: {

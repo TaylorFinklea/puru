@@ -11,7 +11,6 @@
 </template>
 
 <script>
-import { mapState } from "vuex";
 import ChemicalRow from "@/components/ChemicalRow.vue";
 import * as _ from "lodash";
 
