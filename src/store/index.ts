@@ -156,15 +156,14 @@ export default new Vuex.Store({
         //const response = await PoolService.getPoolHistory(perPage, page);
         //commit("SET_POOL_HISTORY", response.data);
         //commit("SET_TOTAL_POOL_HISTORY", response.headers["x-total-count"]);
-        await ParseService.getPoolHistory().then(response => {
-          const poolHistory = [];
-          const length = response.length;
-          for (let i = 0; i < length; i++) {
-            poolHistory.push(response[i].toJSON());
-          }
-          commit("SET_POOL_HISTORY", poolHistory);
-          commit("SET_TOTAL_POOL_HISTORY", length);
-        });
+        const response = await ParseService.getPoolHistory();
+        const poolHistory = [];
+        const length = response.length;
+        for (let i = 0; i < length; i++) {
+          poolHistory.push(response[i].toJSON());
+        }
+        commit("SET_POOL_HISTORY", poolHistory);
+        commit("SET_TOTAL_POOL_HISTORY", length);
       } catch (error) {
         console.error(error);
       }
