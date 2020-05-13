@@ -93,6 +93,9 @@ export default Vue.extend({
     toggleTheme(): void {
       this.$vuetify.theme.dark = !this.$vuetify.theme.dark;
     }
+    //setTheme() : void {
+    //  this.$vuetify.theme.dark =
+    //}
   }
 });
 </script>

@@ -1,8 +1,8 @@
 <template>
   <apexchart
     type="area"
-    :options="chemicalOptions"
-    :series="chemicalSeries"
+    :options="temperatureOptions"
+    :series="temperatureSeries"
   ></apexchart>
 </template>
 
@@ -18,27 +18,33 @@ export default Vue.extend({
     apexchart: VueApexCharts
   },
   props: {
-    chemical: {
+    temperature: {
       type: Object,
       required: true
     }
   },
   computed: {
-    chemicalSeries() {
+    theme() {
+      if (this.$vuetify.theme.dark) {
+        return "dark";
+      } else {
+        return "light";
+      }
+    },
+    temperatureSeries() {
       return [
         {
-          name: `${this.chemical.name} Series`,
-          data: this.chemical.series
-          //data: this.chemical.values
+          name: "Temperature Series",
+          data: this.temperature.tempSeries
         }
       ];
     },
-    chemicalOptions() {
+    temperatureOptions() {
       return {
         chart: {
           type: "area",
           stacked: false,
-          id: this.chemical.abb,
+          id: "temperature",
           zoom: {
             type: "x",
             enabled: false,
@@ -50,21 +56,22 @@ export default Vue.extend({
           }
         },
         xaxis: {
-          //categories: this.chemical.dates,
           type: "timedate"
         },
+        theme: {
+          mode: this.theme
+        },
         yaxis: {
-          min: this.chemical.constants.dataRange[0],
           //max: this.chemical.constants.dataRange[1],
           title: {
-            text: "PPM"
+            text: "°F"
           }
         },
         fill: {
-          colors: [this.chemical.constants.colorSecondaryHex]
+          colors: ["#FF0000"]
         },
         stroke: {
-          colors: [this.chemical.constants.colorPrimaryHex]
+          colors: ["#FF0000"]
         },
         dataLabels: {
           enabled: false
@@ -74,10 +81,10 @@ export default Vue.extend({
         },
         markers: {
           size: 6,
-          colors: [this.chemical.constants.colorPrimaryHex]
+          colors: ["#FF0000"]
         },
         title: {
-          text: `${this.chemical.constants.name} (${this.chemical.constants.abb})`,
+          text: "Temperature",
           align: "left"
         }
       };

@@ -1,9 +1,11 @@
 <template>
   <v-container>
     <v-card>
-      <v-card-title class="headline"
-        >Latest Test Results - {{ lastPoolReading.date }}</v-card-title
+      <v-card-title class="headline">Latest Test Results</v-card-title>
+      <v-card-subtitle class="title"
+        >My Pool | {{ formattedDate }}</v-card-subtitle
       >
+      <v-card-text>Temperature {{ lastPoolReading.temperature }}°F</v-card-text>
       <ChemicalsTable :chemicals="getLatestReading" :readonly="true" />
     </v-card>
     <v-btn
@@ -25,6 +27,7 @@
 // @ is an alias to /src
 import { mapState, mapGetters } from "vuex";
 import ChemicalsTable from "@/components/ChemicalsTable.vue";
+import moment from "moment";
 
 export default {
   name: "Home",
@@ -35,6 +38,11 @@ export default {
     this.$store.dispatch("fetchLastPoolReading");
   },
   computed: {
+    formattedDate() {
+      return moment(this.lastPoolReading.date, "ddd, MMM Do YYYY").format(
+        "ddd, MMM Do YYYY"
+      );
+    },
     ...mapGetters(["getLatestReading"]),
     ...mapState(["lastPoolReading"])
   }

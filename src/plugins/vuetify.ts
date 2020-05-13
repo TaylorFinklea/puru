@@ -1,3 +1,5 @@
+// comment out the below line to use the cdn instead
+import "@mdi/font/css/materialdesignicons.css";
 import Vue from "vue";
 import Vuetify, { colors } from "vuetify/lib";
 

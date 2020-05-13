@@ -56,7 +56,7 @@ export default {
   },
   methods: {
     chemicalInRange(value, range) {
-      return value > range[0] && value < range[1];
+      return value >= range[0] && value <= range[1];
     }
   }
 };

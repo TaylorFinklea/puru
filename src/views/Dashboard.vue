@@ -3,6 +3,11 @@
     <v-card>
       <v-card-title class="headline">Dashboard</v-card-title>
       <v-row>
+        <v-col cols="12" md="6">
+          <v-card>
+            <GraphLineTemperature :temperature="temperatureHistory" />
+          </v-card>
+        </v-col>
         <v-col
           cols="12"
           md="6"
@@ -10,7 +15,7 @@
           :key="chemical.abb"
         >
           <v-card>
-            <GraphLine :chemical="chemical" />
+            <GraphLineChemical :chemical="chemical" />
           </v-card>
         </v-col>
       </v-row>
@@ -23,12 +28,14 @@
 import Vue from "vue";
 import { mapState } from "vuex";
 import * as _ from "lodash";
-import GraphLine from "@/components/GraphLine.vue";
+import GraphLineChemical from "@/components/GraphLineChemical.vue";
+import GraphLineTemperature from "@/components/GraphLineTemperature.vue";
 
 export default Vue.extend({
   name: "Dashboard",
   components: {
-    GraphLine
+    GraphLineChemical,
+    GraphLineTemperature
   },
   data() {
     return {
@@ -53,22 +60,43 @@ export default Vue.extend({
       }
       return chems;
     },
+    temperatureHistory() {
+      return this.getTemperatureHistory();
+    },
     ...mapState(["poolHistory", "totalHistory", "perPage", "chemicalConstants"])
   },
   methods: {
+    getTemperatureHistory() {
+      const dates = _.map(this.poolHistory, `date`);
+      const temperatures = _.map(this.poolHistory, `temperature`);
+      const tempSeries = [];
+      for (const t in temperatures) {
+        tempSeries.push({ x: dates[t], y: temperatures[t] });
+      }
+      return {
+        dates: dates,
+        tempSeries: tempSeries
+      };
+    },
     getChemicalHistory(chemical) {
       const values = _.map(this.poolHistory, `values.${chemical}.value`);
       const dates = _.map(this.poolHistory, `date`);
+      const temperatures = _.map(this.poolHistory, `temperature`);
       //const series = _.zipWith(dates, values, (x, y) => ({ x, y }));
       const series = [];
+      const tempSeries = [];
       for (const i in values) {
         series.push({ x: dates[i], y: values[i] });
+      }
+      for (const t in temperatures) {
+        tempSeries.push({ x: dates[t], y: temperatures[t] });
       }
       return {
         values: values,
         dates: dates,
         constants: this.chemicalConstants[chemical],
         series: series,
+        tempSeries: tempSeries,
         name: chemical
       };
     }

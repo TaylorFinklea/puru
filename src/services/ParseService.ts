@@ -12,6 +12,7 @@ export default {
     poolHistory.set("date", poolReading.date);
     // this is a hard coded pool for now
     poolHistory.set("pool", pointerToPool);
+    poolHistory.set("temperature", poolReading.temperature);
     poolHistory.set("values", poolReading.values);
     await poolHistory.save();
   },
@@ -27,6 +28,7 @@ export default {
     poolHistory.set("date", poolReading.date);
     // this is a hard coded pool for now
     poolHistory.set("pool", poolReading.pool);
+    poolHistory.set("temperature", poolReading.temperature);
     poolHistory.set("values", poolReading.values);
     await poolHistory.save();
   },
@@ -55,6 +57,7 @@ export default {
   async getPoolHistory() {
     const PoolHistory = Parse.Object.extend("PoolHistory");
     const query = new Parse.Query(PoolHistory);
+    query.ascending("date");
     //query.withCount()
     return await query.find();
   },

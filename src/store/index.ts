@@ -20,7 +20,7 @@ export default new Vuex.Store({
     chemicalConstants: {
       chlorine: {
         dataRange: [0, 50],
-        targetRange: [0.5, 2.1],
+        targetRange: [0.5, 4],
         name: "Free Available Chlorine",
         abb: "FAC",
         colorPrimary: "yellow darken-3",
@@ -42,7 +42,7 @@ export default new Vuex.Store({
       },
       ph: {
         dataRange: [6, 9],
-        targetRange: [7.4, 7.8],
+        targetRange: [7.4, 7.6],
         name: "pH",
         abb: "pH",
         colorPrimary: "pink",
@@ -64,7 +64,7 @@ export default new Vuex.Store({
       },
       alkalinity: {
         dataRange: [0, 400],
-        targetRange: [50, 200],
+        targetRange: [80, 120],
         name: "Alkalinity",
         abb: "ALK",
         colorPrimary: "green",
@@ -74,8 +74,8 @@ export default new Vuex.Store({
         step: "1"
       },
       calciumHardness: {
-        dataRange: [0, 500],
-        targetRange: [0, 300],
+        dataRange: [0, 600],
+        targetRange: [150, 400],
         name: "Calcium Hardness",
         abb: "CA",
         colorPrimary: "blue",

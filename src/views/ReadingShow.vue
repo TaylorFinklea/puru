@@ -3,7 +3,7 @@
     <v-card>
       <div class="d-flex justify-space-between">
         <v-card-title class="d-flex headline"
-          >Selected Results - {{ reading.date }}</v-card-title
+          >My Pool | {{ reading.date }}</v-card-title
         >
         <v-card-actions class="d-flex">
           <v-tooltip bottom>
@@ -44,6 +44,7 @@
           </v-tooltip>
         </v-card-actions>
       </div>
+      <v-card-subtitle>Temperature {{ reading.temperature }}°F</v-card-subtitle>
       <ChemicalsTable :chemicals="reading.values" :readonly="true" />
     </v-card>
   </v-container>

@@ -39,6 +39,14 @@
               ></v-date-picker>
             </v-menu>
             <v-text-field
+              type="number"
+              step=".1"
+              v-model.number="reading.temperature"
+              label="Temperature °F"
+              prepend-icon="mdi-thermometer"
+              placeholder="Pool Temperature"
+            ></v-text-field>
+            <v-text-field
               v-for="chemical in chemicals"
               v-model="chemical.value"
               :key="chemical.abb"
@@ -53,7 +61,7 @@
             <v-card-actions>
               <v-btn type="submit" color="primary">Submit</v-btn>
               <v-spacer></v-spacer>
-              <v-btn color="error" @click="toHome">Cancel</v-btn>
+              <v-btn color="error" to="/">Cancel</v-btn>
             </v-card-actions>
           </v-form>
           <!-- EDIT MODE -->
@@ -88,6 +96,14 @@
               ></v-date-picker>
             </v-menu>
             <v-text-field
+              type="number"
+              step=".1"
+              v-model.number="reading.temperature"
+              label="Temperature °F"
+              prepend-icon="mdi-thermometer"
+              placeholder="Pool Temperature"
+            ></v-text-field>
+            <v-text-field
               v-for="chemical in chemicals"
               v-model="chemical.value"
               :key="chemical.abb"
@@ -102,9 +118,7 @@
             <v-card-actions>
               <v-btn type="submit" color="primary">Submit</v-btn>
               <v-spacer></v-spacer>
-              <v-btn v-if="!editMode" color="error" to="/">Cancel</v-btn>
               <v-btn
-                v-if="editMode"
                 color="error"
                 :to="{
                   name: 'reading-show',
@@ -157,10 +171,8 @@ export default {
     if (this.editMode) {
       this.reading = this.$route.params.reading;
       this.chemicals = this.reading.values;
-      console.log("editmode");
     } else {
       this.reading = this.createFreshReadingObject();
-      console.log("newmode");
       this.reading.date = this.currentDate;
       this.chemicals = _.cloneDeep(this.getEmptyReadingObject);
     }
@@ -219,9 +231,12 @@ export default {
     createFreshReadingObject() {
       const id = null;
       const date = null;
+      const temperature = null;
+
       return {
         id: id,
         date: date,
+        temperature: temperature,
         values: {}
       };
     }

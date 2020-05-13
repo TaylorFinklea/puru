@@ -20,6 +20,7 @@ export default Vue.extend({
     return {
       headers: [
         { text: "Date", align: "start", value: "date" },
+        { text: "°F", align: "start", value: "temperature" },
         { text: "FAC", value: "values.chlorine.value" },
         { text: "TAC", value: "values.totalChlorine.value" },
         { text: "pH", value: "values.ph.value" },
