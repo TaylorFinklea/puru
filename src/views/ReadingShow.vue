@@ -44,7 +44,9 @@
           </v-tooltip>
         </v-card-actions>
       </div>
-      <v-card-subtitle>Temperature {{ reading.temperature }}°F</v-card-subtitle>
+      <v-card-text class="subtitle-1" v-if="reading.temperature"
+        >Temperature {{ reading.temperature }}°F</v-card-text
+      >
       <ChemicalsTable :chemicals="reading.values" :readonly="true" />
     </v-card>
   </v-container>

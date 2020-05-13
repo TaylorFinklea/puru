@@ -5,7 +5,9 @@
       <v-card-subtitle class="title"
         >My Pool | {{ formattedDate }}</v-card-subtitle
       >
-      <v-card-text>Temperature {{ lastPoolReading.temperature }}°F</v-card-text>
+      <v-card-text class="subtitle-1" v-if="lastPoolReading.temperature"
+        >Temperature {{ lastPoolReading.temperature }}°F</v-card-text
+      >
       <ChemicalsTable :chemicals="getLatestReading" :readonly="true" />
     </v-card>
     <v-btn
