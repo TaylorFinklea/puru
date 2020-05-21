@@ -36,11 +36,27 @@
                   name: 'reading-edit',
                   params: { objectId: $route.params.objectId }
                 }"
+                class="mr-4"
               >
                 <v-icon>mdi-pencil</v-icon>
               </v-btn>
             </template>
             <span>Edit Reading</span>
+          </v-tooltip>
+
+          <v-tooltip bottom>
+            <template v-slot:activator="{ on }">
+              <v-btn
+                v-on="on"
+                :to="{
+                  name: 'reading-report',
+                  params: { reading: reading }
+                }"
+              >
+                <v-icon>mdi-file</v-icon>
+              </v-btn>
+            </template>
+            <span>Report</span>
           </v-tooltip>
         </v-card-actions>
       </div>
@@ -55,8 +71,8 @@
 <script>
 // @ is an alias to /src
 import ChemicalsTable from "@/components/ChemicalsTable.vue";
-import { mapGetters, mapState } from "vuex";
-import * as _ from "lodash";
+//import { mapGetters, mapState } from "vuex";
+//import * as _ from "lodash";
 
 export default {
   name: "ReadingShow",

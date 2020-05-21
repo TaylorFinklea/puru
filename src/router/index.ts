@@ -57,6 +57,33 @@ const routes: Array<RouteConfig> = [
     }
   },
   {
+    path: "/report/:objectId",
+    name: "reading-report",
+    // route level code-splitting
+    // this generates a separate chunk (about.[hash].js) for this route
+    // which is lazy-loaded when the route is visited.
+    component: () =>
+      import(
+        /* webpackChunkName: "reading-report" */ "../views/ReadingReport.vue"
+      ),
+    props: true,
+    beforeEnter(routeTo, routeFrom, next) {
+      store
+        .dispatch("fetchReading", routeTo.params.objectId)
+        .then(reading => {
+          routeTo.params.reading = reading;
+          next();
+        })
+        .catch(error => {
+          if (error.response && error.response.status == 404) {
+            next({ name: "404", params: { resource: "reading" } });
+          } else {
+            next({ name: "network-issue" });
+          }
+        });
+    }
+  },
+  {
     path: "/edit/:objectId",
     name: "reading-edit",
     // route level code-splitting

@@ -66,5 +66,11 @@ export default {
     const query = new Parse.Query(PoolHistory);
     query.equalTo("objectId", objectId);
     return await query.first();
+  },
+  async getPool(objectId: string) {
+    const Pool = Parse.Object.extend("Pool");
+    const query = new Parse.Query(Pool);
+    query.equalTo("objectId", objectId);
+    return await query.first();
   }
 };

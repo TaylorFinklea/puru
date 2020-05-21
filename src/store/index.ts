@@ -15,6 +15,7 @@ export default new Vuex.Store({
     reading: {},
     lastPoolId: 0,
     pools: [],
+    currentPool: {},
     perPage: 3,
     totalHistory: 0,
     chemicalConstants: {
@@ -129,6 +130,9 @@ export default new Vuex.Store({
     },
     SET_READING(state, reading) {
       state.reading = reading;
+    },
+    SET_CURRENT_POOL(state, pool) {
+      state.currentPool = pool;
     }
   },
   actions: {
@@ -189,7 +193,10 @@ export default new Vuex.Store({
         const poolHistory = [];
         const length = response.length;
         for (let i = 0; i < length; i++) {
-          poolHistory.push(response[i].toJSON());
+          const reading = response[i].toJSON();
+          const pool = await ParseService.getPool(reading.pool.objectId);
+          reading.pool = pool?.toJSON();
+          poolHistory.push(reading);
         }
         commit("SET_POOL_HISTORY", poolHistory);
         commit("SET_TOTAL_POOL_HISTORY", length);
@@ -222,8 +229,11 @@ export default new Vuex.Store({
       } else {
         const response = await ParseService.getReading(objectId);
         const newReading = response.toJSON();
+        const pool = await ParseService.getPool(newReading.pool.objectId);
+        newReading.pool = pool?.toJSON();
         newReading.values = _.merge(newReading.values, state.chemicalConstants);
         commit("SET_READING", newReading);
+        commit("SET_CURRENT_POOL", pool?.toJSON());
         return newReading;
       }
     }

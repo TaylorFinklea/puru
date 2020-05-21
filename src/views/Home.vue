@@ -41,9 +41,7 @@ export default {
   },
   computed: {
     formattedDate() {
-      return moment(this.lastPoolReading.date, "ddd, MMM Do YYYY").format(
-        "ddd, MMM Do YYYY"
-      );
+      return moment(this.lastPoolReading.date).format("ddd, MMM Do YYYY");
     },
     ...mapGetters(["getLatestReading"]),
     ...mapState(["lastPoolReading"])

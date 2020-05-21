@@ -19,6 +19,7 @@ export default Vue.extend({
   data() {
     return {
       headers: [
+        { text: "Pool", align: "start", value: "pool.name" },
         { text: "Date", align: "start", value: "date" },
         { text: "°F", align: "start", value: "temperature" },
         { text: "FAC", value: "values.chlorine.value" },

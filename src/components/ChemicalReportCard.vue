@@ -1,0 +1,70 @@
+<template>
+  <v-card :color="reading.colorSecondary" class="mb-5">
+    <v-row>
+      <v-col cols="10">
+        <v-card-title>{{ reading.name }}</v-card-title>
+        <v-card-subtitle class="py-0">{{ reading.abb }}</v-card-subtitle>
+        <v-card-text class="subtitle-1 py-0">
+          <b>{{ reading.value }}</b>
+          (Min: {{ reading.targetRange[0] }} Max: {{ reading.targetRange[1] }})
+        </v-card-text>
+      </v-col>
+      <v-col cols="2" class="pt-0 mt-0">
+        <v-card
+          tile
+          :color="
+            chemicalInRange(reading.value, reading.targetRange)
+              ? 'light-green accent-2'
+              : 'red lighten-1'
+          "
+        >
+          <v-card-title
+            class="title justify-center"
+            v-if="chemicalInRange(reading.value, reading.targetRange)"
+            >GOOD</v-card-title
+          >
+          <v-card-title
+            class="title justify-center"
+            v-if="!chemicalInRange(reading.value, reading.targetRange)"
+            >{{
+              chemicalLowOrHigh(reading.value, reading.targetRange)
+                ? "LOW"
+                : "HIGH"
+            }}</v-card-title
+          >
+        </v-card>
+      </v-col>
+    </v-row>
+    <v-container
+      class="pa-0"
+      v-if="!chemicalInRange(reading.value, reading.targetRange)"
+    >
+      <v-card-text class="title">Recommendation</v-card-text>
+    </v-container>
+  </v-card>
+</template>
+
+<script lang="ts">
+import Vue from "vue";
+export default Vue.extend({
+  props: {
+    reading: {
+      type: Object,
+      required: true
+    },
+    pool: {
+      type: Object,
+      required: true
+    }
+  },
+
+  methods: {
+    chemicalInRange(value, range) {
+      return value >= range[0] && value <= range[1];
+    },
+    chemicalLowOrHigh(value, range) {
+      return value <= range[1];
+    }
+  }
+});
+</script>
