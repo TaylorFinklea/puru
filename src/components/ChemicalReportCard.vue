@@ -39,14 +39,18 @@
       class="pa-0"
       v-if="!chemicalInRange(reading.value, reading.targetRange)"
     >
-      <v-card-text class="title">Recommendation</v-card-text>
+      <RecommendChemical :reading="reading" :pool="pool" />
     </v-container>
   </v-card>
 </template>
 
 <script lang="ts">
 import Vue from "vue";
+import RecommendChemical from "@/components/RecommendChemical.vue";
 export default Vue.extend({
+  components: {
+    RecommendChemical
+  },
   props: {
     reading: {
       type: Object,

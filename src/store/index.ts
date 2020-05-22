@@ -21,8 +21,9 @@ export default new Vuex.Store({
     chemicalConstants: {
       chlorine: {
         dataRange: [0, 50],
-        targetRange: [0.5, 4],
+        targetRange: [2, 4],
         name: "Free Available Chlorine",
+        label: "chlorine",
         abb: "FAC",
         colorPrimary: "yellow darken-3",
         colorPrimaryHex: "#F9A825",
@@ -32,8 +33,9 @@ export default new Vuex.Store({
       },
       totalChlorine: {
         dataRange: [0, 50],
-        targetRange: [0.5, 4],
+        targetRange: [2, 4],
         name: "Total Available Chlorine",
+        label: "totalChlorine",
         abb: "TAC",
         colorPrimary: "amber darken-3",
         colorPrimaryHex: "#FF8F00",
@@ -45,6 +47,7 @@ export default new Vuex.Store({
         dataRange: [6, 9],
         targetRange: [7.4, 7.6],
         name: "pH",
+        label: "ph",
         abb: "pH",
         colorPrimary: "pink",
         colorPrimaryHex: "#E91E63",
@@ -56,6 +59,7 @@ export default new Vuex.Store({
         dataRange: [0, 300],
         targetRange: [30, 60],
         name: "Cyanuric Acid",
+        label: "cyanuric",
         abb: "CYA",
         colorPrimary: "grey",
         colorPrimaryHex: "#9E9E9E",
@@ -67,6 +71,7 @@ export default new Vuex.Store({
         dataRange: [0, 400],
         targetRange: [80, 120],
         name: "Alkalinity",
+        label: "alkalinity",
         abb: "ALK",
         colorPrimary: "green",
         colorPrimaryHex: "#4CAF50",
@@ -78,6 +83,7 @@ export default new Vuex.Store({
         dataRange: [0, 600],
         targetRange: [150, 400],
         name: "Calcium Hardness",
+        label: "calciumHardness",
         abb: "CA",
         colorPrimary: "blue",
         colorPrimaryHex: "#2196F3",
@@ -89,6 +95,7 @@ export default new Vuex.Store({
         dataRange: [0, 4],
         targetRange: [1, 2],
         name: "Sodium",
+        label: "sodium",
         abb: "Na",
         colorPrimary: "deep-orange darken-1",
         colorPrimaryHex: "#F4511E",
@@ -214,13 +221,15 @@ export default new Vuex.Store({
         console.log(error);
       }
     },
-    //async fetchLastPool({ commit }) {
-    //  try {
-    //
-    //  } catch (error) {
-    //    console.log(error);
-    //  }
-    //}
+    async fetchPool({ commit }) {
+      try {
+        const pool = await ParseService.getPool(newReading.pool.objectId);
+        commit("SET_CURRENT_POOL", pool?.toJSON());
+        return pool?.toJSON;
+      } catch (error) {
+        console.log(error);
+      }
+    },
     async fetchReading({ commit, getters, state }, objectId: string) {
       const reading = getters.getReadingById(objectId);
       if (reading) {

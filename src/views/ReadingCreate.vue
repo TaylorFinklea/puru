@@ -47,6 +47,14 @@
               placeholder="Pool Temperature"
             ></v-text-field>
             <v-text-field
+              type="number"
+              step="1"
+              v-model.number="phReagent"
+              label="pH Reagent"
+              prepend-icon="mdi-water"
+              placeholder="Drops of pH Reagent"
+            ></v-text-field>
+            <v-text-field
               v-for="chemical in chemicals"
               v-model="chemical.value"
               :key="chemical.abb"
@@ -102,6 +110,14 @@
               label="Temperature °F"
               prepend-icon="mdi-thermometer"
               placeholder="Pool Temperature"
+            ></v-text-field>
+            <v-text-field
+              type="number"
+              step="1"
+              v-model.number="reading.values.ph.reagent"
+              label="pH Reagent"
+              prepend-icon="mdi-water"
+              placeholder="Drops of pH Reagent"
             ></v-text-field>
             <v-text-field
               v-for="chemical in chemicals"
@@ -163,7 +179,8 @@ export default {
     return {
       reading: {},
       menu: false,
-      chemicals: {}
+      chemicals: {},
+      phReagent: null
     };
   },
   created() {
@@ -171,6 +188,7 @@ export default {
     if (this.editMode) {
       this.reading = this.$route.params.reading;
       this.chemicals = this.reading.values;
+      this.phReagent = this.reading.values.ph.reagent;
     } else {
       this.reading = this.createFreshReadingObject();
       this.reading.date = this.currentDate;
@@ -203,6 +221,7 @@ export default {
         };
       });
       this.reading.values = chems;
+      this.reading.values.ph.reagent = this.phReagent;
 
       this.$store
         .dispatch("addPoolReading", this.reading)
@@ -217,6 +236,7 @@ export default {
         };
       });
       this.reading.values = chems;
+      this.reading.values.ph.reagent = this.phReagent;
 
       this.$store.dispatch("updatePoolReading", this.reading).then(() =>
         this.$router.push({
