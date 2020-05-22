@@ -191,7 +191,7 @@ export default new Vuex.Store({
         console.error(error);
       }
     },
-    async fetchPoolHistory({ commit }) {
+    async fetchPoolHistory({ commit, dispatch }) {
       try {
         //const response = await PoolService.getPoolHistory(perPage, page);
         //commit("SET_POOL_HISTORY", response.data);
@@ -201,8 +201,11 @@ export default new Vuex.Store({
         const length = response.length;
         for (let i = 0; i < length; i++) {
           const reading = response[i].toJSON();
+
+          // Get the pool object
           const pool = await ParseService.getPool(reading.pool.objectId);
           reading.pool = pool?.toJSON();
+
           poolHistory.push(reading);
         }
         commit("SET_POOL_HISTORY", poolHistory);
@@ -216,14 +219,21 @@ export default new Vuex.Store({
         //const response = await PoolService.getLastPoolReading();
         //commit("SET_LAST_POOL_READING", response.data[0]);
         const response = await ParseService.getLastPoolReading();
-        commit("SET_LAST_POOL_READING", response?.toJSON());
+        const newReading = response?.toJSON();
+
+        // Get the pool object
+        const pool = await ParseService.getPool(newReading.pool.objectId);
+        newReading.pool = pool?.toJSON();
+
+        commit("SET_LAST_POOL_READING", newReading);
+        commit("SET_CURRENT_POOL", pool?.toJSON());
       } catch (error) {
         console.log(error);
       }
     },
-    async fetchPool({ commit }) {
+    async fetchPool({ commit }, objectId: string) {
       try {
-        const pool = await ParseService.getPool(newReading.pool.objectId);
+        const pool = await ParseService.getPool(objectId);
         commit("SET_CURRENT_POOL", pool?.toJSON());
         return pool?.toJSON;
       } catch (error) {
@@ -234,13 +244,17 @@ export default new Vuex.Store({
       const reading = getters.getReadingById(objectId);
       if (reading) {
         commit("SET_READING", reading);
+        console.log(reading);
         return reading;
       } else {
         const response = await ParseService.getReading(objectId);
         const newReading = response.toJSON();
+        newReading.values = _.merge(newReading.values, state.chemicalConstants);
+
+        // Get the pool object
         const pool = await ParseService.getPool(newReading.pool.objectId);
         newReading.pool = pool?.toJSON();
-        newReading.values = _.merge(newReading.values, state.chemicalConstants);
+
         commit("SET_READING", newReading);
         commit("SET_CURRENT_POOL", pool?.toJSON());
         return newReading;

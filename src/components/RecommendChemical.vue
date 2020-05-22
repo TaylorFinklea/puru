@@ -20,23 +20,23 @@
         <v-text-field
           type="number"
           step="1"
-          v-model.number="phReagent"
+          v-model.number="reading.reagent"
           label="Drops of Reagent"
           prepend-icon="mdi-water"
           v-if="reading.abb === 'pH'"
-          @input="recommend(reading.label)"
+          @input="recommendation = recommend(reading.label)"
           class="py-0"
         ></v-text-field>
       </v-col>
     </v-row>
     <v-row>
       <v-col class="pt-0">
-        <v-card-text class="subtitle-1 py-0" v-if="showRecommendation">{{
-          recommendation[0]
-        }}</v-card-text>
-        <v-card-text class="subtitle-1 py-0" v-if="showRecommendation">{{
-          recommendation[1]
-        }}</v-card-text>
+        <v-card-text class="subtitle-1 py-0">
+          {{ recommendation[0] }}
+        </v-card-text>
+        <v-card-text class="subtitle-1 py-0">
+          {{ recommendation[1] }}
+        </v-card-text>
       </v-col>
     </v-row>
   </v-container>
@@ -44,14 +44,11 @@
 
 <script lang="ts">
 import Vue from "vue";
+import { mapState } from "vuex";
 import Parse from "parse";
 export default Vue.extend({
   props: {
     reading: {
-      type: Object,
-      required: true
-    },
-    pool: {
       type: Object,
       required: true
     }
@@ -59,9 +56,8 @@ export default Vue.extend({
   data() {
     return {
       recommendation: ["", ""],
-      showRecommendation: false,
       chlorinePercentAvailable: [10, 12, 35, 45, 60, 65, 75, 90, 100],
-      chlorineSelectedPercent: 0,
+      chlorineSelectedPercent: 12,
       chlorineIncreaseTable: {
         10: { amountPer500: 0.64, unit: "fl oz" },
         12: { amountPer500: 0.533, unit: "fl oz" },
@@ -73,25 +69,25 @@ export default Vue.extend({
         90: { amountPer500: 0.074, unit: "oz" },
         100: { amountPer500: 0.067, unit: "oz" }
       },
-      phReagent: 0,
       phIncreaseTreatment: { amountPer500: 0.256, unit: "oz" },
       phDecreaseTreatment: { amountPer500: 0.458, unit: "fl oz" }
     };
   },
 
-  computed: {
-    chlorineRecommend() {
-      const recommend = {
-        percentAvailableChlorine: 12
-      };
+  mounted() {
+    this.recommendation = this.recommend(this.reading.label);
+  },
 
-      return recommend;
-    }
+  computed: {
+    volumeBy500() {
+      return this.currentPool.gallons / 500;
+    },
+    ...mapState(["currentPool"])
   },
 
   methods: {
     recommend(chemical) {
-      const volumeBy500 = this.pool.gallons / 500;
+      const recommendation = ["", ""];
       const value = this.reading.value;
       const low = this.reading.targetRange[0];
       const high = this.reading.targetRange[1];
@@ -105,12 +101,12 @@ export default Vue.extend({
         let unit = treatment.unit;
         if (value <= low) {
           const difference = low - value;
-          amount = volumeBy500 * treatment.amountPer500 * difference;
+          amount = this.volumeBy500 * treatment.amountPer500 * difference;
           [amount, unit] = this.convertUnits(amount, unit);
 
-          this.recommendation[0] =
+          recommendation[0] =
             "To raise your levels from " + value + " ppm to " + low + " ppm";
-          this.recommendation[1] =
+          recommendation[1] =
             "Add " +
             amount.toFixed(2) +
             " " +
@@ -126,17 +122,16 @@ export default Vue.extend({
         if (value <= low) {
           let unit = this.phIncreaseTreatment.unit;
           amount =
-            volumeBy500 *
+            this.volumeBy500 *
             this.phIncreaseTreatment.amountPer500 *
-            this.phReagent;
+            this.reading.reagent;
 
           const convert = this.convertUnits(amount, unit);
           amount = convert[0];
           unit = convert[1];
 
-          this.recommendation[0] =
-            "To raise your levels from " + value + " to " + low;
-          this.recommendation[1] =
+          recommendation[0] = "To correct your pH levels";
+          recommendation[1] =
             "Add " +
             amount.toFixed(2) +
             " " +
@@ -146,17 +141,16 @@ export default Vue.extend({
           let unit = this.phDecreaseTreatment.unit;
           const difference = value - high;
           amount =
-            volumeBy500 *
+            this.volumeBy500 *
             this.phDecreaseTreatment.amountPer500 *
-            this.phReagent;
+            this.reading.reagent;
           const convert = this.convertUnits(amount, unit);
           amount = convert[0];
           unit = convert[1];
           //[amount, unit] = this.convertUnits(amount, unit);
 
-          this.recommendation[0] =
-            "To lower your levels from " + value + " to " + low;
-          this.recommendation[1] =
+          recommendation[0] = "To correct your pH levels";
+          recommendation[1] =
             "Add " +
             amount.toFixed(2) +
             " " +
@@ -165,7 +159,7 @@ export default Vue.extend({
         }
       }
 
-      this.showRecommendation = true;
+      return recommendation;
     },
     convertUnits(amount, unit) {
       if (amount >= 16) {

@@ -3,7 +3,7 @@
     <v-card>
       <div class="d-flex justify-space-between">
         <v-card-title class="d-flex headline"
-          >My Pool | {{ reading.date }}</v-card-title
+          >{{ reading.pool.name }} | {{ reading.date }}</v-card-title
         >
         <v-card-actions class="d-flex">
           <v-tooltip bottom>

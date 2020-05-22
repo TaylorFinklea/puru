@@ -114,7 +114,7 @@
             <v-text-field
               type="number"
               step="1"
-              v-model.number="reading.values.ph.reagent"
+              v-model.number="phReagent"
               label="pH Reagent"
               prepend-icon="mdi-water"
               placeholder="Drops of pH Reagent"
@@ -166,10 +166,6 @@ export default {
     editMode: {
       type: Boolean,
       default: false
-    },
-    existingReading: {
-      type: Object,
-      required: false
     }
   },
   components: {

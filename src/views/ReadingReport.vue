@@ -2,14 +2,14 @@
   <v-container>
     <v-card>
       <v-card-title class="headline"
-        >{{ reading.pool.name }} - Reading Report</v-card-title
+        >{{ currentPool.name }} - Reading Report</v-card-title
       >
       <v-card-subtitle class="title pb-0">{{ formattedDate }}</v-card-subtitle>
       <v-card-subtitle class="subtitle-2 py-0"
         >Pool Temperature - {{ reading.temperature }}°F</v-card-subtitle
       >
       <v-card-subtitle class="subtitle-2 py-0"
-        >Volume - {{ reading.pool.gallons }} Gallons</v-card-subtitle
+        >Volume - {{ currentPool.gallons }} Gallons</v-card-subtitle
       >
       <v-container class="px-5 pb-5">
         <ChemicalReportCard
@@ -38,6 +38,9 @@ export default Vue.extend({
       required: true
     }
   },
+  created() {
+    this.$store.dispatch("fetchPool", this.reading.pool.objectId);
+  },
   components: {
     ChemicalReportCard
   },
@@ -48,9 +51,7 @@ export default Vue.extend({
     formattedDate() {
       return moment(this.reading.date).format("dddd, MMMM Do YYYY");
     },
-    currentPool() {
-      return this.reading.pool;
-    }
+    ...mapState(["currentPool"])
   }
 });
 </script>

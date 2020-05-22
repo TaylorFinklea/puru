@@ -39,7 +39,7 @@
       class="pa-0"
       v-if="!chemicalInRange(reading.value, reading.targetRange)"
     >
-      <RecommendChemical :reading="reading" :pool="pool" />
+      <RecommendChemical :reading="reading" />
     </v-container>
   </v-card>
 </template>
@@ -53,10 +53,6 @@ export default Vue.extend({
   },
   props: {
     reading: {
-      type: Object,
-      required: true
-    },
-    pool: {
       type: Object,
       required: true
     }

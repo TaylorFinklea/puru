@@ -17,17 +17,15 @@ export default {
     await poolHistory.save();
   },
   async updateReading(poolReading: object) {
-    // Switch this out for the ability to select a pool
     const Pool = Parse.Object.extend("Pool");
     const pointerToPool = new Pool();
-    pointerToPool.id = "eZBH67r7iZ";
+    pointerToPool.id = poolReading.pool.objectId;
 
     const PoolHistory = Parse.Object.extend("PoolHistory");
     const poolHistory = new PoolHistory();
     poolHistory.set("objectId", poolReading.objectId);
     poolHistory.set("date", poolReading.date);
-    // this is a hard coded pool for now
-    poolHistory.set("pool", poolReading.pool);
+    poolHistory.set("pool", pointerToPool);
     poolHistory.set("temperature", poolReading.temperature);
     poolHistory.set("values", poolReading.values);
     await poolHistory.save();
