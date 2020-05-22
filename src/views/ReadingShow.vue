@@ -3,7 +3,7 @@
     <v-card>
       <div class="d-flex justify-space-between">
         <v-card-title class="d-flex headline"
-          >{{ reading.pool.name }} | {{ reading.date }}</v-card-title
+          >{{ reading.pool.name }} | {{ formattedDate }}</v-card-title
         >
         <v-card-actions class="d-flex">
           <v-tooltip bottom>
@@ -71,6 +71,7 @@
 <script>
 // @ is an alias to /src
 import ChemicalsTable from "@/components/ChemicalsTable.vue";
+import moment from "moment";
 //import { mapGetters, mapState } from "vuex";
 //import * as _ from "lodash";
 
@@ -89,6 +90,11 @@ export default {
   },
   components: {
     ChemicalsTable
+  },
+  computed: {
+    formattedDate() {
+      return moment(this.reading.date).format("ddd, MMM Do YYYY");
+    }
   },
   methods: {
     deleteReading() {
