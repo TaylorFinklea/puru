@@ -1,17 +1,18 @@
 <template>
   <v-card :color="reading.colorSecondary" class="mb-5">
     <v-row>
-      <v-col cols="10">
-        <v-card-title>{{ reading.name }}</v-card-title>
+      <v-col cols="12" sm="9" class="pt-0">
+        <v-card-title class="headline">{{ reading.name }}</v-card-title>
         <v-card-subtitle class="py-0">{{ reading.abb }}</v-card-subtitle>
-        <v-card-text class="subtitle-1 py-0">
+        <v-card-text class="subtitle-1 pt-0">
           <b>{{ reading.value }}</b>
           (Min: {{ reading.targetRange[0] }} Max: {{ reading.targetRange[1] }})
         </v-card-text>
       </v-col>
-      <v-col cols="2" class="pt-0 mt-0">
+      <v-col cols="12" sm="3" class="pt-0 mt-0">
         <v-card
           tile
+          flat
           :color="
             chemicalInRange(reading.value, reading.targetRange)
               ? 'light-green accent-2'

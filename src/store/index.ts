@@ -29,18 +29,20 @@ export default new Vuex.Store({
         colorPrimaryHex: "#F9A825",
         colorSecondary: "yellow accent-1",
         colorSecondaryHex: "#FFFF8D",
+        colorLight: "yellow lighten-5",
         step: ".1"
       },
-      totalChlorine: {
-        dataRange: [0, 50],
-        targetRange: [2, 4],
-        name: "Total Available Chlorine",
-        label: "totalChlorine",
-        abb: "TAC",
+      combinedChlorine: {
+        dataRange: [0, 10],
+        targetRange: [0, 0.2],
+        name: "Combined Chlorine",
+        label: "combinedChlorine",
+        abb: "CC",
         colorPrimary: "amber darken-3",
         colorPrimaryHex: "#FF8F00",
         colorSecondary: "amber accent-1",
         colorSecondaryHex: "#FFE57F",
+        colorLight: "amber lighten-5",
         step: ".1"
       },
       ph: {
@@ -53,6 +55,7 @@ export default new Vuex.Store({
         colorPrimaryHex: "#E91E63",
         colorSecondary: "pink lighten-4",
         colorSecondaryHex: "#F8BBD0",
+        colorLight: "pink lighten-5",
         step: ".1"
       },
       cyanuric: {
@@ -65,6 +68,7 @@ export default new Vuex.Store({
         colorPrimaryHex: "#9E9E9E",
         colorSecondary: "grey lighten-4",
         colorSecondaryHex: "#F5F5F5",
+        colorLight: "grey lighten-5",
         step: "1"
       },
       alkalinity: {
@@ -77,6 +81,7 @@ export default new Vuex.Store({
         colorPrimaryHex: "#4CAF50",
         colorSecondary: "green lighten-4",
         colorSecondaryHex: "#C8E6C9",
+        colorLight: "green lighten-5",
         step: "1"
       },
       calciumHardness: {
@@ -89,6 +94,7 @@ export default new Vuex.Store({
         colorPrimaryHex: "#2196F3",
         colorSecondary: "blue lighten-4",
         colorSecondaryHex: "#BBDEFB",
+        colorLight: "blue lighten-5",
         step: "1"
       },
       sodium: {
@@ -101,6 +107,7 @@ export default new Vuex.Store({
         colorPrimaryHex: "#F4511E",
         colorSecondary: "deep-orange lighten-4",
         colorSecondaryHex: "#FFCCBC",
+        colorLight: "deep-orange lighten-5",
         step: ".1"
       }
     }
@@ -244,7 +251,6 @@ export default new Vuex.Store({
       const reading = getters.getReadingById(objectId);
       if (reading) {
         commit("SET_READING", reading);
-        console.log(reading);
         return reading;
       } else {
         const response = await ParseService.getReading(objectId);
@@ -277,7 +283,7 @@ export default new Vuex.Store({
           value: null,
           recorded: false
         },
-        totalChlorine: {
+        combinedChlorine: {
           value: null,
           recorded: false
         },

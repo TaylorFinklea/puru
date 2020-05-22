@@ -23,7 +23,7 @@ export default Vue.extend({
         { text: "Date", align: "start", value: "date" },
         { text: "°F", align: "start", value: "temperature" },
         { text: "FAC", value: "values.chlorine.value" },
-        { text: "TAC", value: "values.totalChlorine.value" },
+        { text: "CC", value: "values.combinedChlorine.value" },
         { text: "pH", value: "values.ph.value" },
         { text: "CYA", value: "values.cyanuric.value" },
         { text: "ALK", value: "values.alkalinity.value" },

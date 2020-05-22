@@ -1,8 +1,25 @@
 <template>
   <v-container class="pa-0">
     <v-row>
-      <v-col class="py-0">
-        <v-card-text class="title py-0">Recommendation</v-card-text>
+      <v-col class="pt-0" cols="12" md="9">
+        <v-card-text class="headline py-0">Recommendation</v-card-text>
+        <v-divider></v-divider>
+        <v-container class="px-5">
+          <v-card :color="reading.colorLight">
+            <v-card-text
+              v-for="(rec, index) in recommendation"
+              :key="`recommend-${index}`"
+              class="title py-2 font-weight-bold text--primary"
+              >{{ rec }}</v-card-text
+            >
+            <v-card-text
+              class="subtitle-2 py-0"
+              v-for="(note, index) in notes"
+              :key="`note-${index}`"
+              >{{ note }}</v-card-text
+            >
+          </v-card>
+        </v-container>
       </v-col>
       <v-col class="py-0">
         <!-- CHLORINE -->
@@ -13,7 +30,7 @@
           label="Available Chlorine %"
           prepend-icon="mdi-cup-water"
           v-model="chlorineSelectedPercent"
-          @input="recommend(reading.label)"
+          @input="recommendation = recommend(reading.label)"
         ></v-select>
 
         <!-- PH -->
@@ -25,19 +42,11 @@
           prepend-icon="mdi-water"
           v-if="reading.abb === 'pH'"
           @input="recommendation = recommend(reading.label)"
-          class="py-0"
         ></v-text-field>
       </v-col>
     </v-row>
     <v-row>
-      <v-col class="pt-0">
-        <v-card-text class="subtitle-1 py-0">
-          {{ recommendation[0] }}
-        </v-card-text>
-        <v-card-text class="subtitle-1 py-0">
-          {{ recommendation[1] }}
-        </v-card-text>
-      </v-col>
+      <v-col class="pt-0"></v-col>
     </v-row>
   </v-container>
 </template>
@@ -55,7 +64,9 @@ export default Vue.extend({
   },
   data() {
     return {
-      recommendation: ["", ""],
+      intro: "",
+      recommendation: [],
+      notes: [],
       chlorinePercentAvailable: [10, 12, 35, 45, 60, 65, 75, 90, 100],
       chlorineSelectedPercent: 12,
       chlorineIncreaseTable: {
@@ -87,7 +98,7 @@ export default Vue.extend({
 
   methods: {
     recommend(chemical) {
-      const recommendation = ["", ""];
+      const recommendation = [];
       const value = this.reading.value;
       const low = this.reading.targetRange[0];
       const high = this.reading.targetRange[1];
@@ -104,9 +115,9 @@ export default Vue.extend({
           amount = this.volumeBy500 * treatment.amountPer500 * difference;
           [amount, unit] = this.convertUnits(amount, unit);
 
+          //recommendation[0] =
+          //  "To raise your levels from " + value + " ppm to " + low + " ppm:";
           recommendation[0] =
-            "To raise your levels from " + value + " ppm to " + low + " ppm";
-          recommendation[1] =
             "Add " +
             amount.toFixed(2) +
             " " +
@@ -130,8 +141,8 @@ export default Vue.extend({
           amount = convert[0];
           unit = convert[1];
 
-          recommendation[0] = "To correct your pH levels";
-          recommendation[1] =
+          //recommendation[0] = "To correct your pH levels:";
+          recommendation[0] =
             "Add " +
             amount.toFixed(2) +
             " " +
@@ -149,16 +160,26 @@ export default Vue.extend({
           unit = convert[1];
           //[amount, unit] = this.convertUnits(amount, unit);
 
-          recommendation[0] = "To correct your pH levels";
-          recommendation[1] =
+          //recommendation[0] = "To correct your pH levels";
+          recommendation[0] =
             "Add " +
             amount.toFixed(2) +
             " " +
             unit +
             " of Muriatic Acid (20° Baume / 31.45% HCI)";
         }
+      } else if (chemical === "combinedChlorine") {
+        this.intro =
+          "You can reduce Combined Chlorine with one of two methods:";
+        recommendation[0] =
+          "Superchlorination- raising chlorination above 30 ppm will destroy chloramines";
+        recommendation[1] =
+          "Secondary Sanitation Systems- UV and Ozone can break down chloramines";
+      } else if (chemical === "cyanuric") {
+        this.intro = "Cyanuric Acid can be increased ";
+        this.notes[0] =
+          "*Note: If you recently drained your pool or superchlorinated, wait at least 1 week before adjusting Cyanuric Acid levels";
       }
-
       return recommendation;
     },
     convertUnits(amount, unit) {
