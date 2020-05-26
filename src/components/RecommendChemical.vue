@@ -80,8 +80,15 @@ export default Vue.extend({
         90: { amountPer500: 0.074, unit: "oz" },
         100: { amountPer500: 0.067, unit: "oz" }
       },
+      chlorineDecreaseTreatment: { amountPer500: 0.207, unit: "oz" },
       phIncreaseTreatment: { amountPer500: 0.256, unit: "oz" },
-      phDecreaseTreatment: { amountPer500: 0.458, unit: "fl oz" }
+      phDecreaseMuriaticAcid: { amountPer500: 0.458, unit: "fl oz" },
+      phDecreaseDryAcid: { amountPer500: 0.616, unit: "oz" },
+      cyanuricIncreaseTreatment: { amountPer500: 0.672, unit: "oz" },
+      alkalinityIncreaseTreatment: { amountPer500: 1.12, unit: "oz" },
+      alkalinityDecreaseMuriaticAcid: { amountPer500: 1.28, unit: "fl oz" },
+      alkalinityDecreaseDryAcid: { amountPer500: 1.712, unit: "oz" },
+      calciumHardnessIncreaseTreatment: { amountPer500: 0.961, unit: "oz" }
     };
   },
 
@@ -106,11 +113,11 @@ export default Vue.extend({
 
       // Chlorine
       if (chemical === "chlorine") {
-        const treatment = this.chlorineIncreaseTable[
-          this.chlorineSelectedPercent
-        ];
-        let unit = treatment.unit;
         if (value <= low) {
+          const treatment = this.chlorineIncreaseTable[
+            this.chlorineSelectedPercent
+          ];
+          let unit = treatment.unit;
           const difference = low - value;
           amount = this.volumeBy500 * treatment.amountPer500 * difference;
           [amount, unit] = this.convertUnits(amount, unit);
@@ -126,7 +133,22 @@ export default Vue.extend({
             this.chlorineSelectedPercent +
             "% chlorine";
         } else {
-          return true;
+          let unit = this.chlorineDecreaseTreatment.unit;
+          const difference = value - high;
+          amount =
+            this.volumeBy500 *
+            this.chlorineDecreaseTreatment.amountPer500 *
+            difference;
+          [amount, unit] = this.convertUnits(amount, unit);
+
+          //recommendation[0] =
+          //  "To raise your levels from " + value + " ppm to " + low + " ppm:";
+          recommendation[0] =
+            "Add " +
+            amount.toFixed(2) +
+            " " +
+            unit +
+            " of Sodium Thiosulfate 5-Hydrate (100%)";
         }
         // PH
       } else if (chemical === "ph") {
@@ -149,24 +171,39 @@ export default Vue.extend({
             unit +
             " of Soda Ash (Sodium Carbonate, 100%)";
         } else {
-          let unit = this.phDecreaseTreatment.unit;
-          const difference = value - high;
-          amount =
+          let unit1 = this.phDecreaseMuriaticAcid.unit;
+          let amount1 =
             this.volumeBy500 *
-            this.phDecreaseTreatment.amountPer500 *
+            this.phDecreaseMuriaticAcid.amountPer500 *
             this.reading.reagent;
-          const convert = this.convertUnits(amount, unit);
-          amount = convert[0];
-          unit = convert[1];
+          const convert1 = this.convertUnits(amount1, unit1);
+          amount1 = convert1[0];
+          unit1 = convert1[1];
           //[amount, unit] = this.convertUnits(amount, unit);
+          let unit2 = this.phDecreaseDryAcid.unit;
+          let amount2 =
+            this.volumeBy500 *
+            this.phDecreaseDryAcid.amountPer500 *
+            this.reading.reagent;
+          const convert2 = this.convertUnits(amount2, unit2);
+          amount2 = convert2[0];
+          unit2 = convert2[1];
 
           //recommendation[0] = "To correct your pH levels";
           recommendation[0] =
             "Add " +
-            amount.toFixed(2) +
+            amount1.toFixed(2) +
             " " +
-            unit +
+            unit1 +
             " of Muriatic Acid (20° Baume / 31.45% HCI)";
+
+          recommendation[1] = "OR";
+          recommendation[2] =
+            "Add " +
+            amount2.toFixed(2) +
+            " " +
+            unit2 +
+            " of Dry Acid (Sodium Bisulfate, 93.2%)";
         }
       } else if (chemical === "combinedChlorine") {
         this.intro =
@@ -176,9 +213,111 @@ export default Vue.extend({
         recommendation[1] =
           "Secondary Sanitation Systems- UV and Ozone can break down chloramines";
       } else if (chemical === "cyanuric") {
-        this.intro = "Cyanuric Acid can be increased ";
-        this.notes[0] =
-          "*Note: If you recently drained your pool or superchlorinated, wait at least 1 week before adjusting Cyanuric Acid levels";
+        if (value <= low) {
+          let unit = this.cyanuricIncreaseTreatment.unit;
+          const difference = (low - value) / 10;
+          amount =
+            this.volumeBy500 *
+            this.cyanuricIncreaseTreatment.amountPer500 *
+            difference;
+          [amount, unit] = this.convertUnits(amount, unit);
+
+          this.intro = "Cyanuric Acid can be increased ";
+          recommendation[0] =
+            "Add " +
+            amount.toFixed(2) +
+            " " +
+            unit +
+            " of Cyanuric Acid. See notes below.";
+          this.notes[0] = "Tablets- best way to gradually add stabilzer";
+          this.notes[1] =
+            "Trichlor- high chlorine and stablizer content. Read package details for usage.";
+          this.notes[2] =
+            "Dichlor- medium chlorine and stablizer content. Read package details for usage.";
+          this.notes[3] =
+            "*Note: If you recently drained your pool or superchlorinated, wait at least 1 week before adjusting Cyanuric Acid levels";
+        } else {
+          recommendation[0] =
+            "Stop adding new stabilizer through tablets. Try to dilute over time.";
+          recommendation[1] =
+            "Drain and refill pool if stabilzer is too high to dilute.";
+        }
+      } else if (chemical === "alkalinity") {
+        if (value <= low) {
+          let unit = this.alkalinityIncreaseTreatment.unit;
+          const difference = (low - value) / 10;
+          amount =
+            this.volumeBy500 *
+            this.alkalinityIncreaseTreatment.amountPer500 *
+            difference;
+          [amount, unit] = this.convertUnits(amount, unit);
+
+          //recommendation[0] =
+          //  "To raise your levels from " + value + " ppm to " + low + " ppm:";
+          recommendation[0] =
+            "Add " +
+            amount.toFixed(2) +
+            " " +
+            unit +
+            " of Baking Soda (Sodium Bicarbonate, 100%)";
+        } else if (value >= high) {
+          let unit1 = this.alkalinityDecreaseMuriaticAcid.unit;
+          let unit2 = this.alkalinityDecreaseDryAcid.unit;
+          const difference = (value - high) / 10;
+
+          let amount1 =
+            this.volumeBy500 *
+            this.alkalinityDecreaseMuriaticAcid.amountPer500 *
+            difference;
+          [amount1, unit1] = this.convertUnits(amount1, unit1);
+
+          let amount2 =
+            this.volumeBy500 *
+            this.alkalinityDecreaseDryAcid.amountPer500 *
+            difference;
+          [amount2, unit2] = this.convertUnits(amount2, unit2);
+
+          //recommendation[0] =
+          //  "To raise your levels from " + value + " ppm to " + low + " ppm:";
+          recommendation[0] =
+            "Add " +
+            amount1.toFixed(2) +
+            " " +
+            unit1 +
+            " of Muriatic Acid (20° Baume / 31.45% HCI)";
+
+          recommendation[1] = "OR";
+          recommendation[2] =
+            "Add " +
+            amount2.toFixed(2) +
+            " " +
+            unit2 +
+            " of Dry Acid (Sodium Bisulfate, 93.2%)";
+        }
+      } else if (chemical === "calciumHardness") {
+        if (value <= low) {
+          let unit = this.calciumHardnessIncreaseTreatment.unit;
+          const difference = (low - value) / 10;
+          amount =
+            this.volumeBy500 *
+            this.calciumHardnessIncreaseTreatment.amountPer500 *
+            difference;
+          [amount, unit] = this.convertUnits(amount, unit);
+
+          recommendation[0] =
+            "Add " +
+            amount.toFixed(2) +
+            " " +
+            unit +
+            " of Calcium Chloride (77%)";
+          this.notes[0] =
+            "*Note: If you recently drained your pool, wait at least 1 week before adjusting Calcium Hardness levels.";
+          this.notes[1] =
+            "*Note: If your pool is outdoors, test your tap water to see if it is high in Calcium Hardness. If so, it should rise over time without treatment.";
+        } else {
+          recommendation[0] =
+            "Try to dilute over time. Drain and refill pool if Calcium Hardness is too high to dilute.";
+        }
       }
       return recommendation;
     },
