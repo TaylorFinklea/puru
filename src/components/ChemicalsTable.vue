@@ -1,11 +1,11 @@
 <template>
-  <v-card>
+  <v-card class="px-6 pb-6" flat>
     <ChemicalRow
       v-for="chemical in recordedChemicals"
       :key="chemical.name"
       :chemical="chemical"
       :readonly="readonly"
-      class="mb-1"
+      class="my-2"
     />
   </v-card>
 </template>

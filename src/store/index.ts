@@ -18,6 +18,13 @@ export default new Vuex.Store({
     currentPool: {},
     perPage: 3,
     totalHistory: 0,
+    lsiCOnstants: {
+      dataRange: [-3, 3],
+      targetRange: [-0.3, 0.3],
+      name: "Pool Water Balance (LSI)",
+      label: "lsi",
+      abb: "LSI"
+    },
     chemicalConstants: {
       chlorine: {
         dataRange: [0, 50],

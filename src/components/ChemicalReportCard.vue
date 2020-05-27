@@ -15,7 +15,7 @@
           flat
           :color="
             chemicalInRange(reading.value, reading.targetRange)
-              ? 'light-green accent-2'
+              ? 'green accent-3'
               : 'red lighten-1'
           "
         >

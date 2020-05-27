@@ -4,16 +4,18 @@
       <v-col cols="2" class="d-flex py-0">
         <v-card
           :color="chemical.colorPrimary"
-          width="50"
-          class="d-flex align-center"
+          width="90"
+          class="d-flex justify-center align-center"
         >
-          <h3>{{ chemical.abb }}</h3>
+          <v-card-text class="d-flex title justify-center">{{
+            chemical.abb
+          }}</v-card-text>
         </v-card>
       </v-col>
       <v-col cols="10" class="py-0">
-        <v-img height="50">
+        <v-img height="55">
           <v-slider
-            class="mt-7 ml-1"
+            class="mt-8 ml-2"
             v-model="chemical.value"
             :min="chemical.dataRange[0]"
             :max="chemical.dataRange[1]"
@@ -26,7 +28,7 @@
             "
             track-color="accent"
             thumb-label="always"
-            thumb-size="25"
+            thumb-size="29"
             :thumb-color="
               chemicalInRange(chemical.value, chemical.targetRange)
                 ? chemical.colorAccent
