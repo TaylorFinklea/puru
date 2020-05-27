@@ -31,13 +31,7 @@
       </v-btn>
     </v-app-bar>
 
-    <v-navigation-drawer
-      v-model="rightDrawer"
-      absolute
-      temporary
-      mini-variant
-      right
-    >
+    <v-navigation-drawer app v-model="rightDrawer" temporary mini-variant right>
       <v-list nav dense>
         <v-btn @click="toggleTheme" icon>
           <v-icon>mdi-invert-colors</v-icon>
@@ -45,7 +39,7 @@
       </v-list>
     </v-navigation-drawer>
 
-    <v-navigation-drawer v-model="leftDrawer" absolute temporary>
+    <v-navigation-drawer v-model="leftDrawer" app temporary>
       <v-list nav dense>
         <v-list-item-group v-model="leftGroup" active-class="secondary">
           <v-list-item

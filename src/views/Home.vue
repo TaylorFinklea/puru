@@ -44,11 +44,12 @@
       <v-card-text class="subtitle-1" v-if="lastPoolReading.temperature"
         >Temperature {{ lastPoolReading.temperature }}°F</v-card-text
       >
+
       <ChemicalsTable :chemicals="getLatestReading" :readonly="true" />
     </v-card>
     <v-btn
       :to="{ name: 'reading-create' }"
-      class="mx-auto mb-10"
+      class="mb-10"
       color="secondary"
       dark
       absolute
