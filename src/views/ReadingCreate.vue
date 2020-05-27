@@ -28,6 +28,9 @@
                   prepend-icon="mdi-calendar"
                   readonly
                   v-on="on"
+                  :error-messages="dateErrors"
+                  @blur="$v.reading.date.$touch()"
+                  @input="$v.reading.date.$touch()"
                 ></v-text-field>
               </template>
               <v-date-picker
@@ -67,7 +70,9 @@
               @change="chemical.recorded = true"
             ></v-text-field>
             <v-card-actions>
-              <v-btn type="submit" color="primary">Submit</v-btn>
+              <v-btn :disabled="$v.invalid" type="submit" color="primary"
+                >Submit</v-btn
+              >
               <v-spacer></v-spacer>
               <v-btn color="error" to="/">Cancel</v-btn>
             </v-card-actions>
@@ -93,6 +98,9 @@
                   prepend-icon="mdi-calendar"
                   readonly
                   v-on="on"
+                  :error-messages="dateErrors"
+                  @blur="$v.reading.date.$touch()"
+                  @input="$v.reading.date.$touch()"
                 ></v-text-field>
               </template>
               <v-date-picker
@@ -132,7 +140,9 @@
               @change="chemical.recorded = true"
             ></v-text-field>
             <v-card-actions>
-              <v-btn type="submit" color="primary">Submit</v-btn>
+              <v-btn :disabled="$v.invalid" type="submit" color="primary"
+                >Submit</v-btn
+              >
               <v-spacer></v-spacer>
               <v-btn
                 color="error"
@@ -155,6 +165,7 @@
 
 <script>
 // @ is an alias to /src
+import { required } from "vuelidate/lib/validators";
 import { mapState, mapGetters } from "vuex";
 import ChemicalsTable from "@/components/ChemicalsTable.vue";
 import * as moment from "moment";
@@ -179,8 +190,30 @@ export default {
       phReagent: null
     };
   },
+  validations: {
+    reading: {
+      date: {
+        required,
+        isUnique(value) {
+          if (this.editMode) {
+            const result = this.$store.getters.getExistingReading(value);
+            if (result) {
+              if (result.objectId === this.reading.objectId) {
+                return true;
+              } else {
+                return false;
+              }
+            }
+          }
+          return this.$store.getters.getExistingReading(value) ? false : true;
+        }
+      }
+    }
+  },
   created() {
     this.$store.dispatch("fetchLastPoolReading");
+    // Fetch pool history so we can see if there is already a reading on the date selected
+    this.$store.dispatch("fetchPoolHistory");
     if (this.editMode) {
       this.reading = this.$route.params.reading;
       this.chemicals = this.reading.values;
@@ -198,6 +231,13 @@ export default {
     recordedChemicals() {
       return _.pickBy(this.chemicals, "recorded");
     },
+    dateErrors() {
+      const errors = [];
+      if (!this.$v.reading.date.$dirty) return errors;
+      !this.$v.reading.date.isUnique &&
+        errors.push("There is already a reading on this date");
+      return errors;
+    },
     ...mapState(["lastPoolReading"]),
     ...mapGetters(["getEmptyReadingObject"])
   },
@@ -209,19 +249,22 @@ export default {
   methods: {
     createReading() {
       //this.reading.values = _.cloneDeep(this.recordedChemicals);
-      const chems = {};
-      _.forOwn(this.chemicals, function(value, key) {
-        chems[key] = {
-          value: value.value,
-          recorded: value.recorded
-        };
-      });
-      this.reading.values = chems;
-      this.reading.values.ph.reagent = this.phReagent;
+      this.$v.$touch();
+      if (!this.$v.$invalid) {
+        const chems = {};
+        _.forOwn(this.chemicals, function(value, key) {
+          chems[key] = {
+            value: value.value,
+            recorded: value.recorded
+          };
+        });
+        this.reading.values = chems;
+        this.reading.values.ph.reagent = this.phReagent;
 
-      this.$store
-        .dispatch("addPoolReading", this.reading)
-        .then(() => this.$router.push({ name: "home" }));
+        this.$store
+          .dispatch("addPoolReading", this.reading)
+          .then(() => this.$router.push({ name: "home" }));
+      }
     },
     saveReading() {
       const chems = {};

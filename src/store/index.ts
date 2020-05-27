@@ -98,8 +98,8 @@ export default new Vuex.Store({
         step: "1"
       },
       sodium: {
-        dataRange: [0, 4],
-        targetRange: [1, 2],
+        dataRange: [0, 10000],
+        targetRange: [2700, 3500],
         name: "Sodium",
         label: "sodium",
         abb: "Na",
@@ -108,7 +108,20 @@ export default new Vuex.Store({
         colorSecondary: "deep-orange lighten-4",
         colorSecondaryHex: "#FFCCBC",
         colorLight: "deep-orange lighten-5",
-        step: ".1"
+        step: "1"
+      },
+      tds: {
+        dataRange: [0, 10000],
+        targetRange: [0, 2000],
+        name: "Total Dissolved Solids",
+        label: "tds",
+        abb: "TDS",
+        colorPrimary: "brown darken-1",
+        colorPrimaryHex: "#6D4C41",
+        colorSecondary: "brown lighten-4",
+        colorSecondaryHex: "#D7CCC8",
+        colorLight: "brown lighten-5",
+        step: "1"
       }
     }
   },
@@ -271,6 +284,9 @@ export default new Vuex.Store({
     getLatestReading: state => {
       return _.merge(state.lastPoolReading.values, state.chemicalConstants);
     },
+    getExistingReading: state => date => {
+      return state.poolHistory.find(reading => reading.date === date);
+    },
     getReading: state => {
       return _.merge(state.reading.values, state.chemicalConstants);
     },
@@ -304,6 +320,10 @@ export default new Vuex.Store({
           recorded: false
         },
         sodium: {
+          value: null,
+          recorded: false
+        },
+        tds: {
           value: null,
           recorded: false
         }

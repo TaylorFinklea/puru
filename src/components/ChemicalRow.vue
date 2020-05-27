@@ -17,7 +17,7 @@
             v-model="chemical.value"
             :min="chemical.dataRange[0]"
             :max="chemical.dataRange[1]"
-            step=".1"
+            :step="chemical.step"
             :color="chemical.colorPrimary"
             :track-fill-color="
               chemicalInRange(chemical.value, chemical.targetRange)

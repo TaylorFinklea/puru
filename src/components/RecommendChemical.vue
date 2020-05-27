@@ -88,7 +88,8 @@ export default Vue.extend({
       alkalinityIncreaseTreatment: { amountPer500: 1.12, unit: "oz" },
       alkalinityDecreaseMuriaticAcid: { amountPer500: 1.28, unit: "fl oz" },
       alkalinityDecreaseDryAcid: { amountPer500: 1.712, unit: "oz" },
-      calciumHardnessIncreaseTreatment: { amountPer500: 0.961, unit: "oz" }
+      calciumHardnessIncreaseTreatment: { amountPer500: 0.961, unit: "oz" },
+      sodiumIncreaseTreatment: { amountPer500: 1001.6, unit: "oz" }
     };
   },
 
@@ -317,6 +318,31 @@ export default Vue.extend({
         } else {
           recommendation[0] =
             "Try to dilute over time. Drain and refill pool if Calcium Hardness is too high to dilute.";
+        }
+      } else if (chemical === "sodium") {
+        if (value <= low) {
+          let unit = this.sodiumIncreaseTreatment.unit;
+          const difference = (low - value) / 1500;
+          amount =
+            this.volumeBy500 *
+            this.sodiumIncreaseTreatment.amountPer500 *
+            difference;
+          [amount, unit] = this.convertUnits(amount, unit);
+
+          recommendation[0] =
+            "Add " + amount.toFixed(2) + " " + unit + " of Salt";
+          this.notes[0] =
+            "*Note: If you recently drained your pool, wait at least 1 week before adjusting Sodium levels.";
+          this.notes[1] =
+            "*Note: If your pool is outdoors, higher temperatures will change your sodium levels. Test regularly when water is heating or cooling.";
+        } else {
+          recommendation[0] =
+            "Try to dilute over time. Drain and refill pool if Sodium is too high to dilute.";
+        }
+      } else if (chemical === "tds") {
+        if (value >= high) {
+          recommendation[0] =
+            "Try to dilute over time. Drain and refill pool if TDS is too high to dilute.";
         }
       }
       return recommendation;
