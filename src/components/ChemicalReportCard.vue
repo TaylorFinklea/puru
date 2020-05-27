@@ -1,9 +1,11 @@
 <template>
-  <v-card :color="reading.colorSecondary" class="mb-5">
+  <v-card light :color="reading.colorSecondary" class="mb-5">
     <v-row>
       <v-col cols="12" sm="9" class="pt-0">
         <v-card-title class="headline">{{ reading.name }}</v-card-title>
-        <v-card-subtitle class="py-0">{{ reading.abb }}</v-card-subtitle>
+        <v-card-subtitle class="py-0 black--text">{{
+          reading.abb
+        }}</v-card-subtitle>
         <v-card-text class="subtitle-1 pt-0">
           <b>{{ reading.value }}</b>
           (Min: {{ reading.targetRange[0] }} Max: {{ reading.targetRange[1] }})

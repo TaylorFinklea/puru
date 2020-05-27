@@ -5,11 +5,11 @@
         <v-card-text class="headline py-0">Recommendation</v-card-text>
         <v-divider></v-divider>
         <v-container class="px-5">
-          <v-card :color="reading.colorLight">
+          <v-card light :color="reading.colorLight">
             <v-card-text
               v-for="(rec, index) in recommendation"
               :key="`recommend-${index}`"
-              class="title py-2 font-weight-bold text--primary"
+              class="title py-2 font-weight-bold black--text"
               >{{ rec }}</v-card-text
             >
             <v-card-text
