@@ -18,12 +18,63 @@ export default new Vuex.Store({
     currentPool: {},
     perPage: 3,
     totalHistory: 0,
-    lsiCOnstants: {
+    lsiConstants: {
       dataRange: [-3, 3],
       targetRange: [-0.3, 0.3],
       name: "Pool Water Balance (LSI)",
       label: "lsi",
-      abb: "LSI"
+      abb: "LSI",
+      factorTemperature: [
+        { temp: 32, index: 0.0 },
+        { temp: 37, index: 0.1 },
+        { temp: 46, index: 0.2 },
+        { temp: 53, index: 0.3 },
+        { temp: 60, index: 0.4 },
+        { temp: 66, index: 0.5 },
+        { temp: 76, index: 0.6 },
+        { temp: 84, index: 0.7 },
+        { temp: 94, index: 0.8 },
+        { temp: 105, index: 0.9 }
+      ],
+      factorCalcium: [
+        { ppm: 5, index: 0.3 },
+        { ppm: 25, index: 1.0 },
+        { ppm: 50, index: 1.3 },
+        { ppm: 75, index: 1.5 },
+        { ppm: 100, index: 1.6 },
+        { ppm: 150, index: 1.8 },
+        { ppm: 200, index: 1.9 },
+        { ppm: 300, index: 2.1 },
+        { ppm: 400, index: 2.2 },
+        { ppm: 800, index: 2.5 }
+      ],
+      factorAlkalinity: [
+        { ppm: 5, index: 0.7 },
+        { ppm: 25, index: 1.4 },
+        { ppm: 50, index: 1.7 },
+        { ppm: 75, index: 1.9 },
+        { ppm: 100, index: 2.0 },
+        { ppm: 150, index: 2.2 },
+        { ppm: 200, index: 2.3 },
+        { ppm: 300, index: 2.5 },
+        { ppm: 400, index: 2.6 },
+        { ppm: 800, index: 2.9 }
+      ],
+      factorCyanuric: [
+        { ph: 7.0, index: 0.23 },
+        { ph: 7.2, index: 0.27 },
+        { ph: 7.4, index: 0.31 },
+        { ph: 7.6, index: 0.33 },
+        { ph: 7.8, index: 0.35 },
+        { ph: 8.0, index: 0.36 }
+      ],
+      factorTDS: [
+        { ppm: 0, index: 12.1 },
+        { ppm: 1000, index: 12.19 },
+        { ppm: 2000, index: 12.29 },
+        { ppm: 3000, index: 12.35 },
+        { ppm: 4000, index: 12.41 }
+      ]
     },
     chemicalConstants: {
       chlorine: {
