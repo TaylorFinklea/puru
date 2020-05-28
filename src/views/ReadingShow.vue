@@ -63,6 +63,9 @@
       <v-card-text class="subtitle-1" v-if="reading.temperature"
         >Temperature {{ reading.temperature }}°F</v-card-text
       >
+
+      <LsiReport v-if="reading.lsi" :value="reading.lsi.value" class="px-16" />
+
       <ChemicalsTable :chemicals="reading.values" :readonly="true" />
     </v-card>
   </v-container>
@@ -71,6 +74,7 @@
 <script>
 // @ is an alias to /src
 import ChemicalsTable from "@/components/ChemicalsTable.vue";
+import LsiReport from "@/components/LsiReport.vue";
 import moment from "moment";
 //import { mapGetters, mapState } from "vuex";
 //import * as _ from "lodash";
@@ -89,7 +93,8 @@ export default {
     };
   },
   components: {
-    ChemicalsTable
+    ChemicalsTable,
+    LsiReport
   },
   computed: {
     formattedDate() {

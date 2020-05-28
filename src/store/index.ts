@@ -21,7 +21,7 @@ export default new Vuex.Store({
     lsiConstants: {
       dataRange: [-3, 3],
       targetRange: [-0.3, 0.3],
-      name: "Pool Water Balance (LSI)",
+      name: "Water Balance Index (LSI)",
       label: "lsi",
       abb: "LSI",
       factorTemperature: [
@@ -340,19 +340,13 @@ export default new Vuex.Store({
   },
   getters: {
     getLatestReading: state => {
-      const newReading = state.lastPoolReading;
-      if (newReading.lsi)
-        newReading.lsi = _.merge(newReading.lsi, state.lsiConstants);
-      return _.merge(newReading.values, state.chemicalConstants);
+      return _.merge(state.lastPoolReading.values, state.chemicalConstants);
     },
     getExistingReading: state => date => {
       return state.poolHistory.find(reading => reading.date === date);
     },
     getReading: state => {
-      const newReading = state.reading;
-      if (newReading.lsi)
-        newReading.lsi = _.merge(newReading.lsi, state.lsiConstants);
-      return _.merge(newReading.values, state.chemicalConstants);
+      return _.merge(state.reading.values, state.chemicalConstants);
     },
     getReadingById: state => objectId => {
       return state.poolHistory.find(reading => reading.objectId === objectId);

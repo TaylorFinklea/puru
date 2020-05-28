@@ -526,7 +526,7 @@ export default {
         });
         this.reading.values = chems;
         this.reading.values.ph.reagent = this.phReagent;
-        if (this.calculateLsi) this.reading.lsi = { value: this.lsi() };
+        if (this.calculateLsi) this.reading.lsi = { value: Number(this.lsi()) };
 
         this.$store
           .dispatch("addPoolReading", this.reading)
@@ -545,7 +545,7 @@ export default {
         });
         this.reading.values = chems;
         this.reading.values.ph.reagent = this.phReagent;
-        if (this.calculateLsi) this.reading.lsi = { value: this.lsi() };
+        if (this.calculateLsi) this.reading.lsi = { value: Number(this.lsi()) };
 
         this.$store.dispatch("updatePoolReading", this.reading).then(() =>
           this.$router.push({
@@ -654,14 +654,6 @@ export default {
       //    }
       //  }
       //}
-      //console.log(tempIndex)
-      //console.log(this.reading.values.ph.value)
-      //console.log(cyaIndex)
-      //console.log(alkIndex)
-      //console.log(calIndex)
-      //console.log(tdsIndex)
-      const lsi2 = tempIndex + ph + alkIndex + calIndex - tdsIndex;
-      console.log(lsi2);
       // const lsi =
       //   (this.reading.values.ph.value +
       //   tempIndex +
@@ -669,9 +661,9 @@ export default {
       //   (alkIndex - cyaIndex)) -
       //   tdsIndex;
 
-      // console.log(lsi)
+      const lsi = tempIndex + ph + alkIndex + calIndex - tdsIndex;
 
-      return lsi2.toFixed(2);
+      return lsi.toFixed(2);
     },
     getalkalinityLsiVal(pHVal, cyanuric, alkalinity) {
       let resalkalinity;

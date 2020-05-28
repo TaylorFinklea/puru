@@ -44,6 +44,11 @@
       <v-card-text class="subtitle-1" v-if="lastPoolReading.temperature"
         >Temperature {{ lastPoolReading.temperature }}°F</v-card-text
       >
+      <LsiReport
+        v-if="lastPoolReading.lsi"
+        :value="lastPoolReading.lsi.value"
+        class="px-16"
+      />
 
       <ChemicalsTable :chemicals="getLatestReading" :readonly="true" />
     </v-card>
@@ -66,12 +71,14 @@
 // @ is an alias to /src
 import { mapState, mapGetters } from "vuex";
 import ChemicalsTable from "@/components/ChemicalsTable.vue";
+import LsiReport from "@/components/LsiReport.vue";
 import moment from "moment";
 
 export default {
   name: "Home",
   components: {
-    ChemicalsTable
+    ChemicalsTable,
+    LsiReport
   },
   created() {
     this.$store.dispatch("fetchLastPoolReading");
