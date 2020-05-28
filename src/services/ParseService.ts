@@ -13,6 +13,7 @@ export default {
     // this is a hard coded pool for now
     poolHistory.set("pool", pointerToPool);
     poolHistory.set("temperature", poolReading.temperature);
+    poolHistory.set("lsi", poolHistory.lsi);
     poolHistory.set("values", poolReading.values);
     await poolHistory.save();
   },
@@ -27,6 +28,7 @@ export default {
     poolHistory.set("date", poolReading.date);
     poolHistory.set("pool", pointerToPool);
     poolHistory.set("temperature", poolReading.temperature);
+    poolHistory.set("lsi", poolReading.lsi);
     poolHistory.set("values", poolReading.values);
     await poolHistory.save();
   },

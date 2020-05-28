@@ -526,7 +526,7 @@ export default {
         });
         this.reading.values = chems;
         this.reading.values.ph.reagent = this.phReagent;
-        if (this.calculateLsi) this.reading.lsi = this.lsi();
+        if (this.calculateLsi) this.reading.lsi = { value: this.lsi() };
 
         this.$store
           .dispatch("addPoolReading", this.reading)
@@ -545,7 +545,7 @@ export default {
         });
         this.reading.values = chems;
         this.reading.values.ph.reagent = this.phReagent;
-        if (this.calculateLsi) this.reading.lsi = this.lsi();
+        if (this.calculateLsi) this.reading.lsi = { value: this.lsi() };
 
         this.$store.dispatch("updatePoolReading", this.reading).then(() =>
           this.$router.push({
