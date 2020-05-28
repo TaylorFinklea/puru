@@ -340,13 +340,19 @@ export default new Vuex.Store({
   },
   getters: {
     getLatestReading: state => {
-      return _.merge(state.lastPoolReading.values, state.chemicalConstants);
+      const newReading = state.lastPoolReading;
+      if (newReading.lsi)
+        newReading.lsi = _.merge(newReading.lsi, state.lsiConstants);
+      return _.merge(newReading.values, state.chemicalConstants);
     },
     getExistingReading: state => date => {
       return state.poolHistory.find(reading => reading.date === date);
     },
     getReading: state => {
-      return _.merge(state.reading.values, state.chemicalConstants);
+      const newReading = state.reading;
+      if (newReading.lsi)
+        newReading.lsi = _.merge(newReading.lsi, state.lsiConstants);
+      return _.merge(newReading.values, state.chemicalConstants);
     },
     getReadingById: state => objectId => {
       return state.poolHistory.find(reading => reading.objectId === objectId);
