@@ -1,7 +1,7 @@
 <template>
   <v-card class="px-6 py-0" flat>
     <v-card color="grey lighten-3">
-      <v-card-title class="d-flex title" width="150">{{
+      <v-card-title class="d-flex title black--text" width="150">{{
         lsi.name
       }}</v-card-title>
       <v-row>
@@ -14,7 +14,7 @@
           </v-card>
         </v-col>
         <v-col>
-          <v-card-text class="title">{{ status }}</v-card-text>
+          <v-card-text class="title black--text">{{ status }}</v-card-text>
         </v-col>
       </v-row>
     </v-card>
@@ -22,6 +22,8 @@
 </template>
 
 <script lang="ts">
+// suppressing ts errors for now until vue 3
+//@ts-nocheck
 import Vue from "vue";
 import { mapState } from "vuex";
 import * as _ from "lodash";

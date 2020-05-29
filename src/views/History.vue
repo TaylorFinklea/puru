@@ -10,7 +10,7 @@
       @click:row="clickReading"
     >
       <template v-slot:item.lsi.value="{ item, value }">
-        <v-chip v-if="value" :color="getColor(value)">
+        <v-chip v-if="value" light :color="getColor(value)">
           <b>{{ value }}</b>
         </v-chip>
       </template>
@@ -20,6 +20,7 @@
           :color="
             getChemicalColor(value, chemicalConstants.chlorine.targetRange)
           "
+          light
         >
           <b>{{ value }}</b>
         </v-chip>
@@ -33,6 +34,7 @@
               chemicalConstants.combinedChlorine.targetRange
             )
           "
+          light
         >
           <b>{{ value }}</b>
         </v-chip>
@@ -41,6 +43,7 @@
         <v-chip
           v-if="value"
           :color="getChemicalColor(value, chemicalConstants.ph.targetRange)"
+          light
         >
           <b>{{ value }}</b>
         </v-chip>
@@ -51,6 +54,7 @@
           :color="
             getChemicalColor(value, chemicalConstants.cyanuric.targetRange)
           "
+          light
         >
           <b>{{ value }}</b>
         </v-chip>
@@ -61,6 +65,7 @@
           :color="
             getChemicalColor(value, chemicalConstants.alkalinity.targetRange)
           "
+          light
         >
           <b>{{ value }}</b>
         </v-chip>
@@ -74,6 +79,7 @@
               chemicalConstants.calciumHardness.targetRange
             )
           "
+          light
         >
           <b>{{ value }}</b>
         </v-chip>
@@ -82,6 +88,7 @@
         <v-chip
           v-if="value"
           :color="getChemicalColor(value, chemicalConstants.sodium.targetRange)"
+          light
         >
           <b>{{ value }}</b>
         </v-chip>
@@ -90,6 +97,7 @@
         <v-chip
           v-if="value"
           :color="getChemicalColor(value, chemicalConstants.tds.targetRange)"
+          light
         >
           <b>{{ value }}</b>
         </v-chip>
@@ -105,7 +113,7 @@
       @click:row="clickReading"
     >
       <template v-slot:item.lsi.value="{ item, value }">
-        <v-chip v-if="value" :color="getColor(value)">
+        <v-chip v-if="value" light :color="getColor(value)">
           <b>{{ value }}</b>
         </v-chip>
       </template>

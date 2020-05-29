@@ -1,3 +1,5 @@
+// suppressing ts errors for now until vue 3
+//@ts-nocheck
 import Parse from "parse";
 
 export default {

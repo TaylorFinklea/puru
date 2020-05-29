@@ -1,3 +1,6 @@
+// suppressing ts errors for now until vue 3
+//@ts-nocheck
+
 import Vue from "vue";
 import Vuex from "vuex";
 import ParseService from "@/services/ParseService.ts";
