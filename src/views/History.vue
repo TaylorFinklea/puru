@@ -4,15 +4,110 @@
       :headers="headers"
       :items="poolHistory"
       :items-per-page="itemsPerPage"
-      class="elevation-1"
+      class="elevation-1 hidden-sm-and-down"
       :sort-by="['date']"
       :sort-desc="[true]"
       @click:row="clickReading"
     >
-      <template v-slot:item.lsi.value="{ item }">
-        <v-chip v-if="item.lsi.value" :color="getColor(item.lsi.value)" dark>{{
-          item.lsi.value
-        }}</v-chip>
+      <template v-slot:item.lsi.value="{ item, value }">
+        <v-chip v-if="value" :color="getColor(value)">
+          <b>{{ value }}</b>
+        </v-chip>
+      </template>
+      <template v-slot:item.values.chlorine.value="{ item, value }">
+        <v-chip
+          v-if="value"
+          :color="
+            getChemicalColor(value, chemicalConstants.chlorine.targetRange)
+          "
+        >
+          <b>{{ value }}</b>
+        </v-chip>
+      </template>
+      <template v-slot:item.values.combinedChlorine.value="{ item, value }">
+        <v-chip
+          v-if="value"
+          :color="
+            getChemicalColor(
+              value,
+              chemicalConstants.combinedChlorine.targetRange
+            )
+          "
+        >
+          <b>{{ value }}</b>
+        </v-chip>
+      </template>
+      <template v-slot:item.values.ph.value="{ item, value }">
+        <v-chip
+          v-if="value"
+          :color="getChemicalColor(value, chemicalConstants.ph.targetRange)"
+        >
+          <b>{{ value }}</b>
+        </v-chip>
+      </template>
+      <template v-slot:item.values.cyanuric.value="{ item, value }">
+        <v-chip
+          v-if="value"
+          :color="
+            getChemicalColor(value, chemicalConstants.cyanuric.targetRange)
+          "
+        >
+          <b>{{ value }}</b>
+        </v-chip>
+      </template>
+      <template v-slot:item.values.alkalinity.value="{ item, value }">
+        <v-chip
+          v-if="value"
+          :color="
+            getChemicalColor(value, chemicalConstants.alkalinity.targetRange)
+          "
+        >
+          <b>{{ value }}</b>
+        </v-chip>
+      </template>
+      <template v-slot:item.values.calciumHardness.value="{ item, value }">
+        <v-chip
+          v-if="value"
+          :color="
+            getChemicalColor(
+              value,
+              chemicalConstants.calciumHardness.targetRange
+            )
+          "
+        >
+          <b>{{ value }}</b>
+        </v-chip>
+      </template>
+      <template v-slot:item.values.sodium.value="{ item, value }">
+        <v-chip
+          v-if="value"
+          :color="getChemicalColor(value, chemicalConstants.sodium.targetRange)"
+        >
+          <b>{{ value }}</b>
+        </v-chip>
+      </template>
+      <template v-slot:item.values.tds.value="{ item, value }">
+        <v-chip
+          v-if="value"
+          :color="getChemicalColor(value, chemicalConstants.tds.targetRange)"
+        >
+          <b>{{ value }}</b>
+        </v-chip>
+      </template>
+    </v-data-table>
+    <v-data-table
+      :headers="smallHeaders"
+      :items="poolHistory"
+      :items-per-page="itemsPerPage"
+      class="elevation-1 hidden-md-and-up"
+      :sort-by="['date']"
+      :sort-desc="[true]"
+      @click:row="clickReading"
+    >
+      <template v-slot:item.lsi.value="{ item, value }">
+        <v-chip v-if="value" :color="getColor(value)">
+          <b>{{ value }}</b>
+        </v-chip>
       </template>
     </v-data-table>
   </v-card>
@@ -27,15 +122,22 @@ export default Vue.extend({
       headers: [
         { text: "Pool", align: "start", value: "pool.name" },
         { text: "Date", align: "start", value: "date" },
+        { text: "°F", align: "start", value: "temperature" },
         { text: "LSI", align: "start", value: "lsi.value" },
-        { text: "°F", align: "start", value: "temperature" }
-        //        { text: "FAC", value: "values.chlorine.value" },
-        //        { text: "CC", value: "values.combinedChlorine.value" },
-        //        { text: "pH", value: "values.ph.value" },
-        //        { text: "CYA", value: "values.cyanuric.value" },
-        //        { text: "ALK", value: "values.alkalinity.value" },
-        //        { text: "CA", value: "values.calciumHardness.value" },
-        //        { text: "NA", value: "values.sodium.value" }
+        { text: "FAC", value: "values.chlorine.value" },
+        { text: "CC", value: "values.combinedChlorine.value" },
+        { text: "pH", value: "values.ph.value" },
+        { text: "CYA", value: "values.cyanuric.value" },
+        { text: "ALK", value: "values.alkalinity.value" },
+        { text: "CA", value: "values.calciumHardness.value" },
+        { text: "NA", value: "values.sodium.value" },
+        { text: "TDS", value: "values.tds.value" }
+      ],
+      smallHeaders: [
+        { text: "Pool", align: "start", value: "pool.name" },
+        { text: "Date", align: "start", value: "date" },
+        { text: "°F", align: "start", value: "temperature" },
+        { text: "LSI", align: "start", value: "lsi.value" }
       ],
       itemsPerPage: 5,
 
@@ -61,7 +163,7 @@ export default Vue.extend({
     this.$store.dispatch("fetchPoolHistory");
   },
   computed: {
-    ...mapState(["poolHistory"])
+    ...mapState(["poolHistory", "chemicalConstants"])
   },
   methods: {
     clickReading(event) {
@@ -84,6 +186,11 @@ export default Vue.extend({
       else if (value < 0.5) return this.gradients[10];
       else if (value < 0.55) return this.gradients[11];
       else return this.gradients[12];
+    },
+    getChemicalColor(value, range) {
+      if (value < range[0]) return "red lighten-1";
+      else if (value > range[1]) return "red lighten-1";
+      else return "green accent-3";
     }
   }
 });
