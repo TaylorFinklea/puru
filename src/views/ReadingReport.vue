@@ -26,7 +26,7 @@
 <script lang="ts">
 import Vue from "vue";
 import ChemicalReportCard from "@/components/ChemicalReportCard.vue";
-import { mapGetters, mapState } from "vuex";
+import { mapState } from "vuex";
 import * as _ from "lodash";
 import moment from "moment";
 

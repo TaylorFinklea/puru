@@ -52,9 +52,10 @@
 </template>
 
 <script lang="ts">
+// suppressing ts errors for now until vue 3
+//@ts-nocheck
 import Vue from "vue";
 import { mapState } from "vuex";
-import Parse from "parse";
 export default Vue.extend({
   props: {
     reading: {

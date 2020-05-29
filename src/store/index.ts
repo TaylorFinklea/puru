@@ -251,7 +251,7 @@ export default new Vuex.Store({
         console.error(error);
       }
     },
-    async fetchPoolHistoryPaginate({ commit, state }, { page, perPage }) {
+    async fetchPoolHistoryPaginate({ commit }, { page, perPage }) {
       try {
         //const response = await PoolService.getPoolHistory(perPage, page);
         //commit("SET_POOL_HISTORY", response.data);
@@ -272,7 +272,7 @@ export default new Vuex.Store({
         console.error(error);
       }
     },
-    async fetchPoolHistory({ commit, dispatch }) {
+    async fetchPoolHistory({ commit }) {
       try {
         //const response = await PoolService.getPoolHistory(perPage, page);
         //commit("SET_POOL_HISTORY", response.data);

@@ -10,7 +10,6 @@
 // @ is an alias to /src
 import Vue from "vue";
 import VueApexCharts from "vue-apexcharts";
-import * as _ from "lodash";
 
 export default Vue.extend({
   name: "GraphLine",
