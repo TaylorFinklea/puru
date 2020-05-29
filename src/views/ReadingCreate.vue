@@ -58,14 +58,6 @@
               @blur="$v.reading.temperature.$touch()"
             ></v-text-field>
             <v-text-field
-              type="number"
-              step="1"
-              v-model.number="phReagent"
-              label="pH Reagent"
-              prepend-icon="mdi-water"
-              placeholder="Drops of pH Reagent"
-            ></v-text-field>
-            <v-text-field
               v-model.number="chemicals.chlorine.value"
               type="number"
               :step="chemicals.chlorine.step"
@@ -85,18 +77,32 @@
               :color="chemicals.combinedChlorine.colorPrimary"
               @change="chemicals.combinedChlorine.recorded = true"
             ></v-text-field>
-            <v-text-field
-              v-model.number="chemicals.ph.value"
-              type="number"
-              :step="chemicals.ph.step"
-              :label="chemicals.ph.abb"
-              :error-messages="phErrors"
-              prepend-icon="mdi-circle-double"
-              :placeholder="chemicals.ph.name"
-              :color="chemicals.ph.colorPrimary"
-              @change="chemicals.ph.recorded = true"
-              @blur="$v.chemicals.ph.$touch()"
-            ></v-text-field>
+            <v-row>
+              <v-col>
+                <v-text-field
+                  v-model.number="chemicals.ph.value"
+                  type="number"
+                  :step="chemicals.ph.step"
+                  :label="chemicals.ph.abb"
+                  :error-messages="phErrors"
+                  prepend-icon="mdi-circle-double"
+                  :placeholder="chemicals.ph.name"
+                  :color="chemicals.ph.colorPrimary"
+                  @change="chemicals.ph.recorded = true"
+                  @blur="$v.chemicals.ph.$touch()"
+                ></v-text-field>
+              </v-col>
+              <v-col>
+                <v-text-field
+                  type="number"
+                  step="1"
+                  v-model.number="phReagent"
+                  label="pH Reagent"
+                  prepend-icon="mdi-water"
+                  placeholder="Drops"
+                ></v-text-field>
+              </v-col>
+            </v-row>
             <v-text-field
               v-model.number="chemicals.cyanuric.value"
               type="number"
@@ -212,14 +218,6 @@
               @blur="$v.reading.temperature.$touch()"
             ></v-text-field>
             <v-text-field
-              type="number"
-              step="1"
-              v-model.number="phReagent"
-              label="pH Reagent"
-              prepend-icon="mdi-water"
-              placeholder="Drops of pH Reagent"
-            ></v-text-field>
-            <v-text-field
               v-model.number="chemicals.chlorine.value"
               type="number"
               :step="chemicals.chlorine.step"
@@ -239,19 +237,32 @@
               :color="chemicals.combinedChlorine.colorPrimary"
               @change="chemicals.combinedChlorine.recorded = true"
             ></v-text-field>
-            <v-text-field
-              v-model.number="chemicals.ph.value"
-              type="number"
-              :step="chemicals.ph.step"
-              :label="chemicals.ph.abb"
-              :error-messages="phErrors"
-              prepend-icon="mdi-circle-double"
-              :required="calculateLsi"
-              :placeholder="chemicals.ph.name"
-              :color="chemicals.ph.colorPrimary"
-              @change="chemicals.ph.recorded = true"
-              @blur="$v.chemicals.ph.$touch()"
-            ></v-text-field>
+            <v-row>
+              <v-col>
+                <v-text-field
+                  v-model.number="chemicals.ph.value"
+                  type="number"
+                  :step="chemicals.ph.step"
+                  :label="chemicals.ph.abb"
+                  :error-messages="phErrors"
+                  prepend-icon="mdi-circle-double"
+                  :placeholder="chemicals.ph.name"
+                  :color="chemicals.ph.colorPrimary"
+                  @change="chemicals.ph.recorded = true"
+                  @blur="$v.chemicals.ph.$touch()"
+                ></v-text-field>
+              </v-col>
+              <v-col>
+                <v-text-field
+                  type="number"
+                  step="1"
+                  v-model.number="phReagent"
+                  label="pH Reagent"
+                  prepend-icon="mdi-water"
+                  placeholder="Drops"
+                ></v-text-field>
+              </v-col>
+            </v-row>
             <v-text-field
               v-model.number="chemicals.cyanuric.value"
               type="number"
