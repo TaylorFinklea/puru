@@ -54,11 +54,12 @@
     </v-card>
     <v-btn
       :to="{ name: 'reading-create' }"
-      class="mb-10"
+      class="mt-5"
       color="secondary"
       dark
       absolute
-      bottom
+      app
+      top
       right
       fab
     >

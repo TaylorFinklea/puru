@@ -5,6 +5,11 @@
       <v-row>
         <v-col cols="12" md="6">
           <v-card>
+            <GraphLineLsi :lsi="lsiHistory" />
+          </v-card>
+        </v-col>
+        <v-col cols="12" md="6">
+          <v-card>
             <GraphLineTemperature :temperature="temperatureHistory" />
           </v-card>
         </v-col>
@@ -30,12 +35,14 @@ import { mapState } from "vuex";
 import * as _ from "lodash";
 import GraphLineChemical from "@/components/GraphLineChemical.vue";
 import GraphLineTemperature from "@/components/GraphLineTemperature.vue";
+import GraphLineLsi from "@/components/GraphLineLsi.vue";
 
 export default Vue.extend({
   name: "Dashboard",
   components: {
     GraphLineChemical,
-    GraphLineTemperature
+    GraphLineTemperature,
+    GraphLineLsi
   },
   data() {
     return {
@@ -63,6 +70,9 @@ export default Vue.extend({
     temperatureHistory() {
       return this.getTemperatureHistory();
     },
+    lsiHistory() {
+      return this.getLsiHistory();
+    },
     ...mapState(["poolHistory", "totalHistory", "perPage", "chemicalConstants"])
   },
   methods: {
@@ -71,11 +81,31 @@ export default Vue.extend({
       const temperatures = _.map(this.poolHistory, `temperature`);
       const tempSeries = [];
       for (const t in temperatures) {
-        tempSeries.push({ x: dates[t], y: temperatures[t] });
+        if (!temperatures[t]) {
+          tempSeries.push({ x: dates[t], y: null });
+        } else {
+          tempSeries.push({ x: dates[t], y: temperatures[t] });
+        }
       }
       return {
         dates: dates,
         tempSeries: tempSeries
+      };
+    },
+    getLsiHistory() {
+      const dates = _.map(this.poolHistory, `date`);
+      const lsi = _.map(this.poolHistory, `lsi.value`);
+      const lsiSeries = [];
+      for (const l in lsi) {
+        if (!lsi[l]) {
+          lsiSeries.push({ x: dates[l], y: null });
+        } else {
+          lsiSeries.push({ x: dates[l], y: lsi[l] });
+        }
+      }
+      return {
+        dates: dates,
+        lsiSeries: lsiSeries
       };
     },
     getChemicalHistory(chemical) {
