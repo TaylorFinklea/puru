@@ -55,7 +55,7 @@
               :error-messages="temperatureErrors"
               prepend-icon="mdi-thermometer"
               placeholder="Pool Temperature"
-              @blur="$v.reading.temperature.touch()"
+              @blur="$v.reading.temperature.$touch()"
             ></v-text-field>
             <v-text-field
               type="number"
@@ -95,7 +95,7 @@
               :placeholder="chemicals.ph.name"
               :color="chemicals.ph.colorPrimary"
               @change="chemicals.ph.recorded = true"
-              @blur="$v.chemicals.ph.touch()"
+              @blur="$v.chemicals.ph.$touch()"
             ></v-text-field>
             <v-text-field
               v-model.number="chemicals.cyanuric.value"
@@ -107,7 +107,7 @@
               :placeholder="chemicals.cyanuric.name"
               :color="chemicals.cyanuric.colorPrimary"
               @change="chemicals.cyanuric.recorded = true"
-              @blur="$v.chemicals.cyanuric.touch()"
+              @blur="$v.chemicals.cyanuric.$touch()"
             ></v-text-field>
             <v-text-field
               v-model.number="chemicals.alkalinity.value"
@@ -119,7 +119,7 @@
               :placeholder="chemicals.alkalinity.name"
               :color="chemicals.alkalinity.colorPrimary"
               @change="chemicals.alkalinity.recorded = true"
-              @blur="$v.chemicals.alkalinity.touch()"
+              @blur="$v.chemicals.alkalinity.$touch()"
             ></v-text-field>
             <v-text-field
               v-model.number="chemicals.calciumHardness.value"
@@ -131,7 +131,7 @@
               :placeholder="chemicals.calciumHardness.name"
               :color="chemicals.calciumHardness.colorPrimary"
               @change="chemicals.calciumHardness.recorded = true"
-              @blur="$v.chemicals.calciumHardness.touch()"
+              @blur="$v.chemicals.calciumHardness.$touch()"
             ></v-text-field>
             <v-text-field
               v-model.number="chemicals.sodium.value"
@@ -153,7 +153,7 @@
               :placeholder="chemicals.tds.name"
               :color="chemicals.tds.colorPrimary"
               @change="chemicals.tds.recorded = true"
-              @blur="$v.chemicals.tds.touch()"
+              @blur="$v.chemicals.tds.$touch()"
             ></v-text-field>
             <v-card-actions>
               <v-btn :disabled="$v.invalid" type="submit" color="primary"
@@ -464,6 +464,7 @@ export default {
     phErrors() {
       const errors = [];
       if (!this.calculateLsi) return [];
+      if (!this.$v.chemicals.ph.$dirty) return [];
       if (!this.$v.chemicals.ph.$invalid) return errors;
       !this.$v.chemicals.ph.required &&
         errors.push("Required to calculate LSI");
@@ -472,6 +473,7 @@ export default {
     cyanuricErrors() {
       const errors = [];
       if (!this.calculateLsi) return [];
+      if (!this.$v.chemicals.cyanuric.$dirty) return [];
       if (!this.$v.chemicals.cyanuric.$invalid) return errors;
       !this.$v.chemicals.cyanuric.required &&
         errors.push("Required to calculate LSI");
@@ -480,6 +482,7 @@ export default {
     alkalinityErrors() {
       const errors = [];
       if (!this.calculateLsi) return [];
+      if (!this.$v.chemicals.alkalinity.$dirty) return [];
       if (!this.$v.chemicals.alkalinity.$invalid) return errors;
       !this.$v.chemicals.alkalinity.required &&
         errors.push("Required to calculate LSI");
@@ -488,6 +491,7 @@ export default {
     calciumHardnessErrors() {
       const errors = [];
       if (!this.calculateLsi) return [];
+      if (!this.$v.chemicals.calciumHardness.$dirty) return [];
       if (!this.$v.chemicals.calciumHardness.$invalid) return errors;
       !this.$v.chemicals.calciumHardness.required &&
         errors.push("Required to calculate LSI");
@@ -496,6 +500,7 @@ export default {
     tdsErrors() {
       const errors = [];
       if (!this.calculateLsi) return [];
+      if (!this.$v.chemicals.tds.$dirty) return [];
       if (!this.$v.chemicals.tds.$invalid) return errors;
       !this.$v.chemicals.tds.required &&
         errors.push("Required to calculate LSI");
@@ -526,7 +531,11 @@ export default {
         });
         this.reading.values = chems;
         this.reading.values.ph.reagent = this.phReagent;
-        if (this.calculateLsi) this.reading.lsi = { value: Number(this.lsi()) };
+        if (this.calculateLsi) {
+          this.reading.lsi = { value: Number(this.lsi()) };
+        } else {
+          this.reading.lsi = { value: null };
+        }
 
         this.$store
           .dispatch("addPoolReading", this.reading)
@@ -545,7 +554,11 @@ export default {
         });
         this.reading.values = chems;
         this.reading.values.ph.reagent = this.phReagent;
-        if (this.calculateLsi) this.reading.lsi = { value: Number(this.lsi()) };
+        if (this.calculateLsi) {
+          this.reading.lsi = { value: Number(this.lsi()) };
+        } else {
+          this.reading.lsi = { value: null };
+        }
 
         this.$store.dispatch("updatePoolReading", this.reading).then(() =>
           this.$router.push({

@@ -51,20 +51,12 @@
       />
 
       <ChemicalsTable :chemicals="getLatestReading" :readonly="true" />
+      <v-container class="d-flex align-end justify-end">
+        <v-btn :to="{ name: 'reading-create' }" color="secondary" dark app fab>
+          <v-icon>mdi-plus</v-icon>
+        </v-btn>
+      </v-container>
     </v-card>
-    <v-btn
-      :to="{ name: 'reading-create' }"
-      class="mt-5"
-      color="secondary"
-      dark
-      absolute
-      app
-      top
-      right
-      fab
-    >
-      <v-icon>mdi-plus</v-icon>
-    </v-btn>
   </v-container>
 </template>
 
