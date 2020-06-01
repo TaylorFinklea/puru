@@ -42,7 +42,7 @@ const routes: Array<RouteConfig> = [
     props: true,
     beforeEnter(routeTo, routeFrom, next) {
       store
-        .dispatch("fetchReading", routeTo.params.objectId)
+        .dispatch("pool/fetchReading", routeTo.params.objectId)
         .then(reading => {
           routeTo.params.reading = reading
           next()
@@ -69,7 +69,7 @@ const routes: Array<RouteConfig> = [
     props: true,
     beforeEnter(routeTo, routeFrom, next) {
       store
-        .dispatch("fetchReading", routeTo.params.objectId)
+        .dispatch("pool/fetchReading", routeTo.params.objectId)
         .then(reading => {
           routeTo.params.reading = reading
           next()
@@ -96,7 +96,7 @@ const routes: Array<RouteConfig> = [
     props: { objectId: "", editMode: true },
     beforeEnter(routeTo, routeFrom, next) {
       store
-        .dispatch("fetchReading", routeTo.params.objectId)
+        .dispatch("pool/fetchReading", routeTo.params.objectId)
         .then(reading => {
           routeTo.params.reading = reading
           next()

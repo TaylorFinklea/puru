@@ -102,7 +102,7 @@ export default Vue.extend({
     volumeBy500() {
       return this.currentPool.gallons / 500
     },
-    ...mapState(["currentPool"])
+    ...mapState("pool", ["currentPool"])
   },
 
   methods: {

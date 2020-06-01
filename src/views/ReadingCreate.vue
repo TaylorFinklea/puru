@@ -379,7 +379,7 @@ export default {
         required,
         isUnique(value) {
           if (this.editMode) {
-            const result = this.$store.getters.getExistingReading(value)
+            const result = this.$store.getters["pool/getExistingReading"](value)
             if (result) {
               if (result.objectId === this.reading.objectId) {
                 return true
@@ -388,7 +388,9 @@ export default {
               }
             }
           }
-          return this.$store.getters.getExistingReading(value) ? false : true
+          return this.$store.getters["pool/getExistingReading"](value)
+            ? false
+            : true
         }
       },
       temperature: {
@@ -436,9 +438,9 @@ export default {
     }
   },
   created() {
-    this.$store.dispatch("fetchLastPoolReading")
+    this.$store.dispatch("pool/fetchLastPoolReading")
     // Fetch pool history so we can see if there is already a reading on the date selected
-    this.$store.dispatch("fetchPoolHistory")
+    this.$store.dispatch("pool/fetchPoolHistory")
     if (this.editMode) {
       this.reading = this.$route.params.reading
       this.chemicals = this.reading.values
@@ -516,8 +518,8 @@ export default {
         errors.push("Required to calculate LSI")
       return errors
     },
-    ...mapState(["lastPoolReading", "lsiConstants"]),
-    ...mapGetters(["getEmptyReadingObject"])
+    ...mapState("pool", ["lastPoolReading", "lsiConstants"]),
+    ...mapGetters("pool", ["getEmptyReadingObject"])
   },
   watch: {
     menu(val) {
@@ -548,7 +550,7 @@ export default {
         }
 
         this.$store
-          .dispatch("addPoolReading", this.reading)
+          .dispatch("pool/addPoolReading", this.reading)
           .then(() => this.$router.push({ name: "home" }))
       }
     },
@@ -570,7 +572,7 @@ export default {
           this.reading.lsi = { value: null }
         }
 
-        this.$store.dispatch("updatePoolReading", this.reading).then(() =>
+        this.$store.dispatch("pool/updatePoolReading", this.reading).then(() =>
           this.$router.push({
             name: "reading-show",
             params: { objectId: String(this.reading.objectId) }

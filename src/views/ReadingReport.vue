@@ -39,7 +39,7 @@ export default Vue.extend({
     }
   },
   created() {
-    this.$store.dispatch("fetchPool", this.reading.pool.objectId)
+    this.$store.dispatch("pool/fetchPool", this.reading.pool.objectId)
   },
   components: {
     ChemicalReportCard
@@ -51,7 +51,7 @@ export default Vue.extend({
     formattedDate() {
       return moment(this.reading.date).format("dddd, MMMM Do YYYY")
     },
-    ...mapState(["currentPool"])
+    ...mapState("pool", ["currentPool"])
   }
 })
 </script>

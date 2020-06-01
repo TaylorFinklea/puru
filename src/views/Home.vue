@@ -74,14 +74,14 @@ export default {
     LsiReport
   },
   created() {
-    this.$store.dispatch("fetchLastPoolReading")
+    this.$store.dispatch("pool/fetchLastPoolReading")
   },
   computed: {
     formattedDate() {
       return moment(this.lastPoolReading.date).format("ddd, MMM Do YYYY")
     },
-    ...mapGetters(["getLatestReading"]),
-    ...mapState(["lastPoolReading", "currentPool"])
+    ...mapGetters("pool", ["getLatestReading"]),
+    ...mapState("pool", ["lastPoolReading", "currentPool"])
   }
 }
 </script>

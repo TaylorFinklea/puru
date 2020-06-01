@@ -85,7 +85,7 @@ export default Vue.extend({
       else if (this.lsi.value < 0.55) return this.gradients[11]
       else return this.gradients[12]
     },
-    ...mapState(["lsiConstants"])
+    ...mapState("pool", ["lsiConstants"])
   }
 })
 </script>

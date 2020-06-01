@@ -107,7 +107,7 @@ export default {
   },
   methods: {
     deleteReading() {
-      this.$store.dispatch("deletePoolReading", this.reading)
+      this.$store.dispatch("pool/deletePoolReading", this.reading)
       this.$router.push("/")
     }
   }

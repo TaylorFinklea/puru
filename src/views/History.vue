@@ -168,10 +168,10 @@ export default Vue.extend({
   },
   created() {
     //this.$store.dispatch("fetchPoolHistoryPaginate", {page: this.page, perPage: this.itemsPerPage});
-    this.$store.dispatch("fetchPoolHistory")
+    this.$store.dispatch("pool/fetchPoolHistory")
   },
   computed: {
-    ...mapState(["poolHistory", "chemicalConstants"])
+    ...mapState("pool", ["poolHistory", "chemicalConstants"])
   },
   methods: {
     clickReading(event) {

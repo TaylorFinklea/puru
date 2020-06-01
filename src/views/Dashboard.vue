@@ -50,7 +50,7 @@ export default Vue.extend({
     }
   },
   created() {
-    this.$store.dispatch("fetchPoolHistory", { limit: this.limit })
+    this.$store.dispatch("pool/fetchPoolHistory", { limit: this.limit })
   },
   computed: {
     chemicalHistory() {
@@ -73,7 +73,8 @@ export default Vue.extend({
     lsiHistory() {
       return this.getLsiHistory()
     },
-    ...mapState(["poolHistory", "totalHistory", "perPage", "chemicalConstants"])
+    ...mapState("pool", ["poolHistory", "totalHistory", "chemicalConstants"]),
+    ...mapState(["perPage"])
   },
   methods: {
     getTemperatureHistory() {
