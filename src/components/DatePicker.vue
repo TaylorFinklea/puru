@@ -2,7 +2,7 @@
   <v-container></v-container>
 </template>
 <script lang="ts">
-import Vue from "vue";
+import Vue from "vue"
 export default Vue.extend({
   props: {
     date: {
@@ -10,5 +10,5 @@ export default Vue.extend({
       required: true
     }
   }
-});
+})
 </script>

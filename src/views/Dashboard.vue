@@ -30,12 +30,12 @@
 
 <script>
 // @ is an alias to /src
-import Vue from "vue";
-import { mapState } from "vuex";
-import * as _ from "lodash";
-import GraphLineChemical from "@/components/GraphLineChemical.vue";
-import GraphLineTemperature from "@/components/GraphLineTemperature.vue";
-import GraphLineLsi from "@/components/GraphLineLsi.vue";
+import Vue from "vue"
+import { mapState } from "vuex"
+import * as _ from "lodash"
+import GraphLineChemical from "@/components/GraphLineChemical.vue"
+import GraphLineTemperature from "@/components/GraphLineTemperature.vue"
+import GraphLineLsi from "@/components/GraphLineLsi.vue"
 
 export default Vue.extend({
   name: "Dashboard",
@@ -47,14 +47,14 @@ export default Vue.extend({
   data() {
     return {
       limit: 1
-    };
+    }
   },
   created() {
-    this.$store.dispatch("fetchPoolHistory", { limit: this.limit });
+    this.$store.dispatch("fetchPoolHistory", { limit: this.limit })
   },
   computed: {
     chemicalHistory() {
-      const chems = {};
+      const chems = {}
       for (const chemical of _.keys(this.chemicalConstants)) {
         // Check if all entries are not null
         if (
@@ -62,64 +62,64 @@ export default Vue.extend({
             element => element === null
           )
         ) {
-          chems[chemical] = this.getChemicalHistory(chemical);
+          chems[chemical] = this.getChemicalHistory(chemical)
         }
       }
-      return chems;
+      return chems
     },
     temperatureHistory() {
-      return this.getTemperatureHistory();
+      return this.getTemperatureHistory()
     },
     lsiHistory() {
-      return this.getLsiHistory();
+      return this.getLsiHistory()
     },
     ...mapState(["poolHistory", "totalHistory", "perPage", "chemicalConstants"])
   },
   methods: {
     getTemperatureHistory() {
-      const dates = _.map(this.poolHistory, `date`);
-      const temperatures = _.map(this.poolHistory, `temperature`);
-      const tempSeries = [];
+      const dates = _.map(this.poolHistory, `date`)
+      const temperatures = _.map(this.poolHistory, `temperature`)
+      const tempSeries = []
       for (const t in temperatures) {
         if (!temperatures[t]) {
-          tempSeries.push({ x: dates[t], y: null });
+          tempSeries.push({ x: dates[t], y: null })
         } else {
-          tempSeries.push({ x: dates[t], y: temperatures[t] });
+          tempSeries.push({ x: dates[t], y: temperatures[t] })
         }
       }
       return {
         dates: dates,
         tempSeries: tempSeries
-      };
+      }
     },
     getLsiHistory() {
-      const dates = _.map(this.poolHistory, `date`);
-      const lsi = _.map(this.poolHistory, `lsi.value`);
-      const lsiSeries = [];
+      const dates = _.map(this.poolHistory, `date`)
+      const lsi = _.map(this.poolHistory, `lsi.value`)
+      const lsiSeries = []
       for (const l in lsi) {
         if (!lsi[l]) {
-          lsiSeries.push({ x: dates[l], y: null });
+          lsiSeries.push({ x: dates[l], y: null })
         } else {
-          lsiSeries.push({ x: dates[l], y: lsi[l] });
+          lsiSeries.push({ x: dates[l], y: lsi[l] })
         }
       }
       return {
         dates: dates,
         lsiSeries: lsiSeries
-      };
+      }
     },
     getChemicalHistory(chemical) {
-      const values = _.map(this.poolHistory, `values.${chemical}.value`);
-      const dates = _.map(this.poolHistory, `date`);
-      const temperatures = _.map(this.poolHistory, `temperature`);
+      const values = _.map(this.poolHistory, `values.${chemical}.value`)
+      const dates = _.map(this.poolHistory, `date`)
+      const temperatures = _.map(this.poolHistory, `temperature`)
       //const series = _.zipWith(dates, values, (x, y) => ({ x, y }));
-      const series = [];
-      const tempSeries = [];
+      const series = []
+      const tempSeries = []
       for (const i in values) {
-        series.push({ x: dates[i], y: values[i] });
+        series.push({ x: dates[i], y: values[i] })
       }
       for (const t in temperatures) {
-        tempSeries.push({ x: dates[t], y: temperatures[t] });
+        tempSeries.push({ x: dates[t], y: temperatures[t] })
       }
       return {
         values: values,
@@ -128,8 +128,8 @@ export default Vue.extend({
         series: series,
         tempSeries: tempSeries,
         name: chemical
-      };
+      }
     }
   }
-});
+})
 </script>

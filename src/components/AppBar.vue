@@ -59,7 +59,7 @@
 </template>
 
 <script lang="ts">
-import Vue from "vue";
+import Vue from "vue"
 export default Vue.extend({
   name: "AppBar",
   data() {
@@ -81,17 +81,17 @@ export default Vue.extend({
       leftDrawer: false,
       rightGroup: 1,
       leftGroup: 1
-    };
+    }
   },
   methods: {
     toggleTheme(): void {
-      this.$vuetify.theme.dark = !this.$vuetify.theme.dark;
+      this.$vuetify.theme.dark = !this.$vuetify.theme.dark
     }
     //setTheme() : void {
     //  this.$vuetify.theme.dark =
     //}
   }
-});
+})
 </script>
 <style scoped>
 .toolbar-title {

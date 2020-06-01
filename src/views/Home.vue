@@ -62,10 +62,10 @@
 
 <script>
 // @ is an alias to /src
-import { mapState, mapGetters } from "vuex";
-import ChemicalsTable from "@/components/ChemicalsTable.vue";
-import LsiReport from "@/components/LsiReport.vue";
-import moment from "moment";
+import { mapState, mapGetters } from "vuex"
+import ChemicalsTable from "@/components/ChemicalsTable.vue"
+import LsiReport from "@/components/LsiReport.vue"
+import moment from "moment"
 
 export default {
   name: "Home",
@@ -74,14 +74,14 @@ export default {
     LsiReport
   },
   created() {
-    this.$store.dispatch("fetchLastPoolReading");
+    this.$store.dispatch("fetchLastPoolReading")
   },
   computed: {
     formattedDate() {
-      return moment(this.lastPoolReading.date).format("ddd, MMM Do YYYY");
+      return moment(this.lastPoolReading.date).format("ddd, MMM Do YYYY")
     },
     ...mapGetters(["getLatestReading"]),
     ...mapState(["lastPoolReading", "currentPool"])
   }
-};
+}
 </script>

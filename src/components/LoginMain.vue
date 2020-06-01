@@ -27,7 +27,7 @@
 </template>
 
 <script lang="ts">
-import Vue from "vue";
+import Vue from "vue"
 
 export default Vue.extend({
   name: "LoginMain",
@@ -35,5 +35,5 @@ export default Vue.extend({
   data: () => ({
     showPassword: false
   })
-});
+})
 </script>

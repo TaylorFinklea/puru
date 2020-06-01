@@ -24,11 +24,11 @@
 </template>
 
 <script lang="ts">
-import Vue from "vue";
-import ChemicalReportCard from "@/components/ChemicalReportCard.vue";
-import { mapState } from "vuex";
-import * as _ from "lodash";
-import moment from "moment";
+import Vue from "vue"
+import ChemicalReportCard from "@/components/ChemicalReportCard.vue"
+import { mapState } from "vuex"
+import * as _ from "lodash"
+import moment from "moment"
 
 export default Vue.extend({
   name: "ReadingReport",
@@ -39,19 +39,19 @@ export default Vue.extend({
     }
   },
   created() {
-    this.$store.dispatch("fetchPool", this.reading.pool.objectId);
+    this.$store.dispatch("fetchPool", this.reading.pool.objectId)
   },
   components: {
     ChemicalReportCard
   },
   computed: {
     recordedReadings() {
-      return _.pickBy(this.reading.values, "recorded");
+      return _.pickBy(this.reading.values, "recorded")
     },
     formattedDate() {
-      return moment(this.reading.date).format("dddd, MMMM Do YYYY");
+      return moment(this.reading.date).format("dddd, MMMM Do YYYY")
     },
     ...mapState(["currentPool"])
   }
-});
+})
 </script>

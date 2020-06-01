@@ -121,8 +121,8 @@
   </v-card>
 </template>
 <script lang="ts">
-import Vue from "vue";
-import { mapState } from "vuex";
+import Vue from "vue"
+import { mapState } from "vuex"
 
 export default Vue.extend({
   data() {
@@ -164,11 +164,11 @@ export default Vue.extend({
         "indigo darken-1",
         "deep-purple darken-1"
       ]
-    };
+    }
   },
   created() {
     //this.$store.dispatch("fetchPoolHistoryPaginate", {page: this.page, perPage: this.itemsPerPage});
-    this.$store.dispatch("fetchPoolHistory");
+    this.$store.dispatch("fetchPoolHistory")
   },
   computed: {
     ...mapState(["poolHistory", "chemicalConstants"])
@@ -178,28 +178,28 @@ export default Vue.extend({
       this.$router.push({
         name: "reading-show",
         params: { objectId: String(event.objectId) }
-      });
+      })
     },
     getColor(value) {
-      if (value < -0.5) return this.gradients[0];
-      else if (value < -0.4) return this.gradients[1];
-      else if (value < -0.3) return this.gradients[2];
-      else if (value < -0.2) return this.gradients[3];
-      else if (value < -0.1) return this.gradients[4];
-      else if (value < 0) return this.gradients[5];
-      else if (value < 0.3) return this.gradients[6];
-      else if (value < 0.35) return this.gradients[7];
-      else if (value < 0.4) return this.gradients[8];
-      else if (value < 0.45) return this.gradients[9];
-      else if (value < 0.5) return this.gradients[10];
-      else if (value < 0.55) return this.gradients[11];
-      else return this.gradients[12];
+      if (value < -0.5) return this.gradients[0]
+      else if (value < -0.4) return this.gradients[1]
+      else if (value < -0.3) return this.gradients[2]
+      else if (value < -0.2) return this.gradients[3]
+      else if (value < -0.1) return this.gradients[4]
+      else if (value < 0) return this.gradients[5]
+      else if (value < 0.3) return this.gradients[6]
+      else if (value < 0.35) return this.gradients[7]
+      else if (value < 0.4) return this.gradients[8]
+      else if (value < 0.45) return this.gradients[9]
+      else if (value < 0.5) return this.gradients[10]
+      else if (value < 0.55) return this.gradients[11]
+      else return this.gradients[12]
     },
     getChemicalColor(value, range) {
-      if (value < range[0]) return "red lighten-1";
-      else if (value > range[1]) return "red lighten-1";
-      else return "green accent-3";
+      if (value < range[0]) return "red lighten-1"
+      else if (value > range[1]) return "red lighten-1"
+      else return "green accent-3"
     }
   }
-});
+})
 </script>

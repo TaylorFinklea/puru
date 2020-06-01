@@ -1,23 +1,23 @@
-import Vue from "vue";
-import App from "./App.vue";
-import "./registerServiceWorker";
-import router from "./router";
-import store from "./store";
-import vuetify from "./plugins/vuetify";
-import Parse from "parse";
+import Vue from "vue"
+import App from "./App.vue"
+import "./registerServiceWorker"
+import router from "./router"
+import store from "./store"
+import vuetify from "./plugins/vuetify"
+import Parse from "parse"
 
-import Vuelidate from "vuelidate";
+import Vuelidate from "vuelidate"
 
-Parse.initialize("purucalc");
-Parse.serverURL = "http://10.15.1.199:1337/parse";
+Parse.initialize("purucalc")
+Parse.serverURL = "http://10.15.1.199:1337/parse"
 
-Vue.use(Vuelidate);
+Vue.use(Vuelidate)
 
-Vue.config.productionTip = false;
+Vue.config.productionTip = false
 
 new Vue({
   router,
   store,
   vuetify,
   render: h => h(App)
-}).$mount("#app");
+}).$mount("#app")

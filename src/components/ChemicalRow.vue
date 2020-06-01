@@ -7,9 +7,9 @@
           width="90"
           class="d-flex justify-center align-center"
         >
-          <v-card-text class="d-flex title justify-center">{{
-            chemical.abb
-          }}</v-card-text>
+          <v-card-text class="d-flex title justify-center">
+            {{ chemical.abb }}
+          </v-card-text>
         </v-card>
       </v-col>
       <v-col cols="10" class="py-0">
@@ -57,10 +57,10 @@ export default {
   },
   methods: {
     chemicalInRange(value, range) {
-      return value >= range[0] && value <= range[1];
+      return value >= range[0] && value <= range[1]
     }
   }
-};
+}
 </script>
 
 <style lang="scss" scoped></style>

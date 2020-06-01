@@ -8,8 +8,8 @@
 
 <script>
 // @ is an alias to /src
-import Vue from "vue";
-import VueApexCharts from "vue-apexcharts";
+import Vue from "vue"
+import VueApexCharts from "vue-apexcharts"
 
 export default Vue.extend({
   name: "GraphLine",
@@ -25,9 +25,9 @@ export default Vue.extend({
   computed: {
     theme() {
       if (this.$vuetify.theme.dark) {
-        return "dark";
+        return "dark"
       } else {
-        return "light";
+        return "light"
       }
     },
     chemicalSeries() {
@@ -37,7 +37,7 @@ export default Vue.extend({
           data: this.chemical.series
           //data: this.chemical.values
         }
-      ];
+      ]
     },
     chemicalOptions() {
       return {
@@ -89,8 +89,8 @@ export default Vue.extend({
           text: `${this.chemical.constants.name} (${this.chemical.constants.abb})`,
           align: "left"
         }
-      };
+      }
     }
   }
-});
+})
 </script>

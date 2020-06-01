@@ -11,8 +11,8 @@
 </template>
 
 <script>
-import ChemicalRow from "@/components/ChemicalRow.vue";
-import * as _ from "lodash";
+import ChemicalRow from "@/components/ChemicalRow.vue"
+import * as _ from "lodash"
 
 export default {
   name: "ChemicalsTable",
@@ -31,10 +31,10 @@ export default {
   },
   computed: {
     recordedChemicals() {
-      return _.pickBy(this.chemicals, "recorded");
+      return _.pickBy(this.chemicals, "recorded")
     }
   }
-};
+}
 </script>
 
 <style lang="scss" scoped></style>

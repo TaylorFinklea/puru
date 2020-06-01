@@ -17,10 +17,10 @@
           <v-dialog v-model="confirmDelete" max-width="300">
             <v-card>
               <v-card-title class="headline">Delete Reading?</v-card-title>
-              <v-card-text
-                >Are you sure that you want to delete reading that occured on
-                {{ reading.date }}?</v-card-text
-              >
+              <v-card-text>
+                Are you sure that you want to delete reading that occured on
+                {{ reading.date }}?
+              </v-card-text>
               <v-card-actions>
                 <v-btn color="error" @click="deleteReading">YES</v-btn>
                 <v-spacer></v-spacer>
@@ -77,9 +77,9 @@
 
 <script>
 // @ is an alias to /src
-import ChemicalsTable from "@/components/ChemicalsTable.vue";
-import LsiReport from "@/components/LsiReport.vue";
-import moment from "moment";
+import ChemicalsTable from "@/components/ChemicalsTable.vue"
+import LsiReport from "@/components/LsiReport.vue"
+import moment from "moment"
 //import { mapGetters, mapState } from "vuex";
 //import * as _ from "lodash";
 
@@ -94,7 +94,7 @@ export default {
   data() {
     return {
       confirmDelete: false
-    };
+    }
   },
   components: {
     ChemicalsTable,
@@ -102,14 +102,14 @@ export default {
   },
   computed: {
     formattedDate() {
-      return moment(this.reading.date).format("ddd, MMM Do YYYY");
+      return moment(this.reading.date).format("ddd, MMM Do YYYY")
     }
   },
   methods: {
     deleteReading() {
-      this.$store.dispatch("deletePoolReading", this.reading);
-      this.$router.push("/");
+      this.$store.dispatch("deletePoolReading", this.reading)
+      this.$router.push("/")
     }
   }
-};
+}
 </script>

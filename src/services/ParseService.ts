@@ -1,78 +1,78 @@
 // suppressing ts errors for now until vue 3
 //@ts-nocheck
-import Parse from "parse";
+import Parse from "parse"
 
 export default {
   async addToPoolHistory(poolReading: object) {
     // Switch this out for the ability to select a pool
-    const Pool = Parse.Object.extend("Pool");
-    const pointerToPool = new Pool();
-    pointerToPool.id = "eZBH67r7iZ";
+    const Pool = Parse.Object.extend("Pool")
+    const pointerToPool = new Pool()
+    pointerToPool.id = "eZBH67r7iZ"
 
-    const PoolHistory = Parse.Object.extend("PoolHistory");
-    const poolHistory = new PoolHistory();
-    poolHistory.set("date", poolReading.date);
+    const PoolHistory = Parse.Object.extend("PoolHistory")
+    const poolHistory = new PoolHistory()
+    poolHistory.set("date", poolReading.date)
     // this is a hard coded pool for now
-    poolHistory.set("pool", pointerToPool);
-    poolHistory.set("temperature", poolReading.temperature);
-    poolHistory.set("lsi", poolHistory.lsi);
-    poolHistory.set("values", poolReading.values);
-    await poolHistory.save();
+    poolHistory.set("pool", pointerToPool)
+    poolHistory.set("temperature", poolReading.temperature)
+    poolHistory.set("lsi", poolHistory.lsi)
+    poolHistory.set("values", poolReading.values)
+    await poolHistory.save()
   },
   async updateReading(poolReading: object) {
-    const Pool = Parse.Object.extend("Pool");
-    const pointerToPool = new Pool();
-    pointerToPool.id = poolReading.pool.objectId;
+    const Pool = Parse.Object.extend("Pool")
+    const pointerToPool = new Pool()
+    pointerToPool.id = poolReading.pool.objectId
 
-    const PoolHistory = Parse.Object.extend("PoolHistory");
-    const poolHistory = new PoolHistory();
-    poolHistory.set("objectId", poolReading.objectId);
-    poolHistory.set("date", poolReading.date);
-    poolHistory.set("pool", pointerToPool);
-    poolHistory.set("temperature", poolReading.temperature);
-    poolHistory.set("lsi", poolReading.lsi);
-    poolHistory.set("values", poolReading.values);
-    await poolHistory.save();
+    const PoolHistory = Parse.Object.extend("PoolHistory")
+    const poolHistory = new PoolHistory()
+    poolHistory.set("objectId", poolReading.objectId)
+    poolHistory.set("date", poolReading.date)
+    poolHistory.set("pool", pointerToPool)
+    poolHistory.set("temperature", poolReading.temperature)
+    poolHistory.set("lsi", poolReading.lsi)
+    poolHistory.set("values", poolReading.values)
+    await poolHistory.save()
   },
   async deleteReading(poolReading: object) {
     // Switch this out for the ability to select a pool
-    const PoolHistory = Parse.Object.extend("PoolHistory");
-    const poolHistory = new PoolHistory();
-    poolHistory.set("objectId", poolReading.objectId);
-    await poolHistory.destroy();
+    const PoolHistory = Parse.Object.extend("PoolHistory")
+    const poolHistory = new PoolHistory()
+    poolHistory.set("objectId", poolReading.objectId)
+    await poolHistory.destroy()
   },
   async getLastPoolReading() {
-    const PoolHistory = Parse.Object.extend("PoolHistory");
-    const query = new Parse.Query(PoolHistory);
-    query.descending("date");
-    return await query.first();
+    const PoolHistory = Parse.Object.extend("PoolHistory")
+    const query = new Parse.Query(PoolHistory)
+    query.descending("date")
+    return await query.first()
   },
   async getPoolHistoryPaginate(page: number, perPage: number) {
-    const PoolHistory = Parse.Object.extend("PoolHistory");
-    const query = new Parse.Query(PoolHistory);
-    query.limit(perPage);
-    query.descending("date");
-    query.skip(page * perPage);
+    const PoolHistory = Parse.Object.extend("PoolHistory")
+    const query = new Parse.Query(PoolHistory)
+    query.limit(perPage)
+    query.descending("date")
+    query.skip(page * perPage)
     //query.withCount()
-    return await query.find();
+    return await query.find()
   },
   async getPoolHistory() {
-    const PoolHistory = Parse.Object.extend("PoolHistory");
-    const query = new Parse.Query(PoolHistory);
-    query.ascending("date");
+    const PoolHistory = Parse.Object.extend("PoolHistory")
+    const query = new Parse.Query(PoolHistory)
+    query.ascending("date")
     //query.withCount()
-    return await query.find();
+    return await query.find()
   },
   async getReading(objectId: string) {
-    const PoolHistory = Parse.Object.extend("PoolHistory");
-    const query = new Parse.Query(PoolHistory);
-    query.equalTo("objectId", objectId);
-    return await query.first();
+    const PoolHistory = Parse.Object.extend("PoolHistory")
+    const query = new Parse.Query(PoolHistory)
+    query.equalTo("objectId", objectId)
+    return await query.first()
   },
   async getPool(objectId: string) {
-    const Pool = Parse.Object.extend("Pool");
-    const query = new Parse.Query(Pool);
-    query.equalTo("objectId", objectId);
-    return await query.first();
+    const Pool = Parse.Object.extend("Pool")
+    const query = new Parse.Query(Pool)
+    query.equalTo("objectId", objectId)
+    return await query.first()
   }
-};
+}

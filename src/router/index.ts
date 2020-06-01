@@ -1,11 +1,11 @@
-import Vue from "vue";
-import VueRouter, { RouteConfig } from "vue-router";
-import Home from "../views/Home.vue";
-import store from "@/store/index";
-import NotFound from "../views/NotFound.vue";
-import NetworkIssue from "../views/NetworkIssue.vue";
+import Vue from "vue"
+import VueRouter, { RouteConfig } from "vue-router"
+import Home from "../views/Home.vue"
+import store from "@/store/index"
+import NotFound from "../views/NotFound.vue"
+import NetworkIssue from "../views/NetworkIssue.vue"
 
-Vue.use(VueRouter);
+Vue.use(VueRouter)
 
 const routes: Array<RouteConfig> = [
   {
@@ -44,16 +44,16 @@ const routes: Array<RouteConfig> = [
       store
         .dispatch("fetchReading", routeTo.params.objectId)
         .then(reading => {
-          routeTo.params.reading = reading;
-          next();
+          routeTo.params.reading = reading
+          next()
         })
         .catch(error => {
           if (error.response && error.response.status == 404) {
-            next({ name: "404", params: { resource: "reading" } });
+            next({ name: "404", params: { resource: "reading" } })
           } else {
-            next({ name: "network-issue" });
+            next({ name: "network-issue" })
           }
-        });
+        })
     }
   },
   {
@@ -71,16 +71,16 @@ const routes: Array<RouteConfig> = [
       store
         .dispatch("fetchReading", routeTo.params.objectId)
         .then(reading => {
-          routeTo.params.reading = reading;
-          next();
+          routeTo.params.reading = reading
+          next()
         })
         .catch(error => {
           if (error.response && error.response.status == 404) {
-            next({ name: "404", params: { resource: "reading" } });
+            next({ name: "404", params: { resource: "reading" } })
           } else {
-            next({ name: "network-issue" });
+            next({ name: "network-issue" })
           }
-        });
+        })
     }
   },
   {
@@ -98,16 +98,16 @@ const routes: Array<RouteConfig> = [
       store
         .dispatch("fetchReading", routeTo.params.objectId)
         .then(reading => {
-          routeTo.params.reading = reading;
-          next();
+          routeTo.params.reading = reading
+          next()
         })
         .catch(error => {
           if (error.response && error.response.status == 404) {
-            next({ name: "404", params: { resource: "reading" } });
+            next({ name: "404", params: { resource: "reading" } })
           } else {
-            next({ name: "network-issue" });
+            next({ name: "network-issue" })
           }
-        });
+        })
     }
   },
   {
@@ -136,24 +136,24 @@ const routes: Array<RouteConfig> = [
     path: "*",
     redirect: { name: "404", params: { resource: "page" } }
   }
-];
+]
 
 const router = new VueRouter({
   mode: "history",
   base: process.env.BASE_URL,
   routes
-});
+})
 
 router.beforeEach((routeTo, routeFrom, next) => {
-  next();
-});
+  next()
+})
 
 router.beforeResolve((routeTo, routeFrom, next) => {
-  next();
-});
+  next()
+})
 
 //router.afterEach(() => {
 //
 //})
 
-export default router;
+export default router

@@ -4,8 +4,8 @@
 
 <script>
 // @ is an alias to /src
-import Vue from "vue";
-import VueApexCharts from "vue-apexcharts";
+import Vue from "vue"
+import VueApexCharts from "vue-apexcharts"
 
 export default Vue.extend({
   name: "GraphLine",
@@ -21,9 +21,9 @@ export default Vue.extend({
   computed: {
     theme() {
       if (this.$vuetify.theme.dark) {
-        return "dark";
+        return "dark"
       } else {
-        return "light";
+        return "light"
       }
     },
     lsiSeries() {
@@ -32,7 +32,7 @@ export default Vue.extend({
           name: "LSI Series",
           data: this.lsi.lsiSeries
         }
-      ];
+      ]
     },
     lsiOptions() {
       return {
@@ -82,8 +82,8 @@ export default Vue.extend({
           text: "LSI",
           align: "left"
         }
-      };
+      }
     }
   }
-});
+})
 </script>

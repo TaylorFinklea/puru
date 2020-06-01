@@ -1,12 +1,12 @@
 // suppressing ts errors for now until vue 3
 //@ts-nocheck
 
-import Vue from "vue";
-import Vuex from "vuex";
-import ParseService from "@/services/ParseService.ts";
-import * as _ from "lodash";
+import Vue from "vue"
+import Vuex from "vuex"
+import ParseService from "@/services/ParseService.ts"
+import * as _ from "lodash"
 
-Vue.use(Vuex);
+Vue.use(Vuex)
 
 export default new Vuex.Store({
   state: {
@@ -188,67 +188,67 @@ export default new Vuex.Store({
   },
   mutations: {
     ADD_READING(state, reading = {}) {
-      state.poolHistory.push(reading);
+      state.poolHistory.push(reading)
     },
     UPDATE_READING(state, reading = {}) {
       const index = state.poolHistory.findIndex(
         r => r.objectId === reading.objectId
-      );
-      state.poolHistory.splice(index, 1, reading);
+      )
+      state.poolHistory.splice(index, 1, reading)
     },
     DELETE_READING(state, reading = {}) {
       state.poolHistory = [
         ...state.poolHistory.filter(r => r.objectId !== reading.objectId)
-      ];
+      ]
     },
     SET_POOL_HISTORY(state, poolHistory) {
-      state.poolHistory = poolHistory;
+      state.poolHistory = poolHistory
     },
     SET_LAST_POOL_READING(state, reading) {
-      state.lastPoolReading = reading;
+      state.lastPoolReading = reading
     },
     SET_LAST_POOL_ID(state, id) {
-      state.lastPoolId = id;
+      state.lastPoolId = id
     },
     SET_TOTAL_POOL_HISTORY(state, total) {
-      state.totalHistory = total;
+      state.totalHistory = total
     },
     SET_USERS(state, users) {
-      state.users = users;
+      state.users = users
     },
     SET_READING(state, reading) {
-      state.reading = reading;
+      state.reading = reading
     },
     SET_CURRENT_POOL(state, pool) {
-      state.currentPool = pool;
+      state.currentPool = pool
     }
   },
   actions: {
     async addPoolReading({ commit }, reading) {
       try {
         //await PoolService.postPoolReading(reading);
-        await ParseService.addToPoolHistory(reading);
-        commit("ADD_READING", reading);
+        await ParseService.addToPoolHistory(reading)
+        commit("ADD_READING", reading)
       } catch (error) {
-        console.error(error);
+        console.error(error)
       }
     },
     async updatePoolReading({ commit }, reading) {
       try {
         //await PoolService.postPoolReading(reading);
-        await ParseService.updateReading(reading);
-        commit("UPDATE_READING", reading);
+        await ParseService.updateReading(reading)
+        commit("UPDATE_READING", reading)
       } catch (error) {
-        console.error(error);
+        console.error(error)
       }
     },
     async deletePoolReading({ commit }, reading) {
       try {
         //await PoolService.postPoolReading(reading);
-        await ParseService.deleteReading(reading);
-        commit("DELETE_READING", reading);
+        await ParseService.deleteReading(reading)
+        commit("DELETE_READING", reading)
       } catch (error) {
-        console.error(error);
+        console.error(error)
       }
     },
     async fetchPoolHistoryPaginate({ commit }, { page, perPage }) {
@@ -259,17 +259,17 @@ export default new Vuex.Store({
         const response = await ParseService.getPoolHistoryPaginate(
           page,
           perPage
-        );
-        const poolHistory = [];
-        const length = response.length;
+        )
+        const poolHistory = []
+        const length = response.length
         for (let i = 0; i < length; i++) {
-          poolHistory.push(response[i].toJSON());
+          poolHistory.push(response[i].toJSON())
         }
 
-        commit("SET_POOL_HISTORY", poolHistory);
-        commit("SET_TOTAL_POOL_HISTORY", length);
+        commit("SET_POOL_HISTORY", poolHistory)
+        commit("SET_TOTAL_POOL_HISTORY", length)
       } catch (error) {
-        console.error(error);
+        console.error(error)
       }
     },
     async fetchPoolHistory({ commit }) {
@@ -277,82 +277,82 @@ export default new Vuex.Store({
         //const response = await PoolService.getPoolHistory(perPage, page);
         //commit("SET_POOL_HISTORY", response.data);
         //commit("SET_TOTAL_POOL_HISTORY", response.headers["x-total-count"]);
-        const response = await ParseService.getPoolHistory();
-        const poolHistory = [];
-        const length = response.length;
+        const response = await ParseService.getPoolHistory()
+        const poolHistory = []
+        const length = response.length
         for (let i = 0; i < length; i++) {
-          const reading = response[i].toJSON();
+          const reading = response[i].toJSON()
 
           // Get the pool object
-          const pool = await ParseService.getPool(reading.pool.objectId);
-          reading.pool = pool?.toJSON();
+          const pool = await ParseService.getPool(reading.pool.objectId)
+          reading.pool = pool?.toJSON()
 
-          poolHistory.push(reading);
+          poolHistory.push(reading)
         }
-        commit("SET_POOL_HISTORY", poolHistory);
-        commit("SET_TOTAL_POOL_HISTORY", length);
+        commit("SET_POOL_HISTORY", poolHistory)
+        commit("SET_TOTAL_POOL_HISTORY", length)
       } catch (error) {
-        console.error(error);
+        console.error(error)
       }
     },
     async fetchLastPoolReading({ commit }) {
       try {
         //const response = await PoolService.getLastPoolReading();
         //commit("SET_LAST_POOL_READING", response.data[0]);
-        const response = await ParseService.getLastPoolReading();
-        const newReading = response?.toJSON();
+        const response = await ParseService.getLastPoolReading()
+        const newReading = response?.toJSON()
 
         // Get the pool object
-        const pool = await ParseService.getPool(newReading.pool.objectId);
-        newReading.pool = pool?.toJSON();
+        const pool = await ParseService.getPool(newReading.pool.objectId)
+        newReading.pool = pool?.toJSON()
 
-        commit("SET_LAST_POOL_READING", newReading);
-        commit("SET_CURRENT_POOL", pool?.toJSON());
+        commit("SET_LAST_POOL_READING", newReading)
+        commit("SET_CURRENT_POOL", pool?.toJSON())
       } catch (error) {
-        console.log(error);
+        console.log(error)
       }
     },
     async fetchPool({ commit }, objectId: string) {
       try {
-        const pool = await ParseService.getPool(objectId);
-        commit("SET_CURRENT_POOL", pool?.toJSON());
-        return pool?.toJSON;
+        const pool = await ParseService.getPool(objectId)
+        commit("SET_CURRENT_POOL", pool?.toJSON())
+        return pool?.toJSON
       } catch (error) {
-        console.log(error);
+        console.log(error)
       }
     },
     async fetchReading({ commit, getters, state }, objectId: string) {
-      const reading = getters.getReadingById(objectId);
+      const reading = getters.getReadingById(objectId)
       if (reading) {
-        commit("SET_READING", reading);
-        return reading;
+        commit("SET_READING", reading)
+        return reading
       } else {
-        const response = await ParseService.getReading(objectId);
-        const newReading = response.toJSON();
-        newReading.values = _.merge(newReading.values, state.chemicalConstants);
+        const response = await ParseService.getReading(objectId)
+        const newReading = response.toJSON()
+        newReading.values = _.merge(newReading.values, state.chemicalConstants)
 
         // Get the pool object
-        const pool = await ParseService.getPool(newReading.pool.objectId);
-        newReading.pool = pool?.toJSON();
+        const pool = await ParseService.getPool(newReading.pool.objectId)
+        newReading.pool = pool?.toJSON()
 
-        commit("SET_READING", newReading);
-        commit("SET_CURRENT_POOL", pool?.toJSON());
-        return newReading;
+        commit("SET_READING", newReading)
+        commit("SET_CURRENT_POOL", pool?.toJSON())
+        return newReading
       }
     }
   },
   getters: {
     getLatestReading: state => {
-      return _.merge(state.lastPoolReading.values, state.chemicalConstants);
+      return _.merge(state.lastPoolReading.values, state.chemicalConstants)
     },
     getExistingReading: state => date => {
-      return state.poolHistory.find(reading => reading.date === date);
+      return state.poolHistory.find(reading => reading.date === date)
     },
     getReading: state => {
-      return _.merge(state.reading.values, state.chemicalConstants);
+      return _.merge(state.reading.values, state.chemicalConstants)
     },
     getReadingById: state => objectId => {
-      return state.poolHistory.find(reading => reading.objectId === objectId);
+      return state.poolHistory.find(reading => reading.objectId === objectId)
     },
     getEmptyReadingObject: state => {
       const emptyChems = {
@@ -388,9 +388,9 @@ export default new Vuex.Store({
           value: null,
           recorded: false
         }
-      };
-      return _.merge(emptyChems, state.chemicalConstants);
+      }
+      return _.merge(emptyChems, state.chemicalConstants)
     }
   },
   modules: {}
-});
+})
