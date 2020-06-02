@@ -74,5 +74,25 @@ export default {
     const query = new Parse.Query(Pool)
     query.equalTo("objectId", objectId)
     return await query.first()
+  },
+  async loginUser(username: string, password: string) {
+    const user = await Parse.User.logIn(username, password)
+    return user
+  },
+  async registerUser(username: string, password: string) {
+    const user = new Parse.User()
+    user.set("username", username)
+    user.set("password", password)
+    user.set("isAdmin", false)
+    user.set("isDisabled", false)
+    user.set("darkTheme", false)
+    user.set("imperialUnits", true)
+    try {
+      await user.signUp()
+      return await Parse.User.logIn(username, password)
+    } catch (error) {
+      console.error(error)
+      return error
+    }
   }
 }

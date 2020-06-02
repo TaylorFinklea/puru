@@ -4,23 +4,19 @@
 import Vue from "vue"
 import Vuex from "vuex"
 import * as pool from "@/store/modules/pool.ts"
-import * as _ from "lodash"
+import * as user from "@/store/modules/user.ts"
 
 Vue.use(Vuex)
 
 export default new Vuex.Store({
   modules: {
-    pool
+    pool,
+    user
   },
   state: {
-    users: [],
     perPage: 3
   },
-  mutations: {
-    SET_USERS(state, users) {
-      state.users = users
-    }
-  },
+  mutations: {},
   actions: {},
   getters: {}
 })
