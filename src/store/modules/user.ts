@@ -15,10 +15,11 @@ export const mutations = {
 export const actions = {
   async login({ commit }, { username, password }) {
     try {
-      const user = await ParseService.loginUser(username, password)
-      commit("SET_CURRENT_USER", user.toJSON())
+      const resp = await ParseService.loginUser(username, password)
+      commit("SET_CURRENT_USER", resp.toJSON())
+      return null
     } catch (error) {
-      console.error(error)
+      return error
     }
   },
   async register({ commit }, { username, password }) {

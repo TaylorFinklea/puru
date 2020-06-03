@@ -19,6 +19,9 @@
             v-model="password"
             @click:append="showPassword = !showPassword"
           />
+          <v-card-text class="error" v-if="hasError"
+            ><b>{{ loginError }}</b></v-card-text
+          >
           <v-divider></v-divider>
           <v-card-actions>
             <v-btn :to="{ name: 'register' }" color="secondary">Register</v-btn>
@@ -33,6 +36,8 @@
 
 <script lang="ts">
 import Vue from "vue"
+import { mapActions } from "vuex"
+import { required } from "vuelidate/lib/validators"
 
 export default Vue.extend({
   name: "LoginMain",
@@ -41,19 +46,35 @@ export default Vue.extend({
     return {
       showPassword: false,
       username: "",
-      password: ""
+      password: "",
+      hasError: false,
+      loginError: null
     }
   },
 
   methods: {
-    loginUser() {
-      this.$store
-        .dispatch("user/login", {
-          username: this.username,
-          password: this.password
-        })
-        .then(() => this.$router.push({ name: "home" }))
-    }
+    async loginUser() {
+      //const resp = await this.login(this.username, this.password)
+      const error = await this.$store.dispatch("user/login", {
+        username: this.username,
+        password: this.password
+      })
+      if (error) {
+        this.hasError = true
+        this.loginError = error.message
+      } else {
+        this.$router.push("/")
+      }
+      //const resp = this.$store
+      //  .dispatch("user/login", {
+      //    username: this.username,
+      //    password: this.password
+      //  })
+      //  .catch(error => {
+      //    console.log("component " + error)
+      //  })
+    },
+    ...mapActions("user", ["login"])
   }
 })
 </script>
