@@ -32,10 +32,23 @@
     </v-app-bar>
 
     <v-navigation-drawer app v-model="rightDrawer" temporary mini-variant right>
-      <v-list nav dense>
-        <v-btn @click="toggleTheme" icon>
-          <v-icon>mdi-invert-colors</v-icon>
-        </v-btn>
+      <v-list nav mini>
+        <v-tooltip bottom>
+          <template v-slot:activator="{ on }">
+            <v-btn v-on="on" @click="logout" :to="{ name: 'login' }" icon>
+              <v-icon>mdi-logout-variant</v-icon>
+            </v-btn>
+          </template>
+          <span>Logout</span>
+        </v-tooltip>
+        <v-tooltip bottom>
+          <template v-slot:activator="{ on }">
+            <v-btn v-on="on" @click="toggleTheme" icon>
+              <v-icon>mdi-invert-colors</v-icon>
+            </v-btn>
+          </template>
+          <span>Toggle Theme</span>
+        </v-tooltip>
       </v-list>
     </v-navigation-drawer>
 
@@ -60,6 +73,7 @@
 
 <script lang="ts">
 import Vue from "vue"
+import { mapState } from "vuex"
 export default Vue.extend({
   name: "AppBar",
   data() {
@@ -90,7 +104,13 @@ export default Vue.extend({
     toggleTheme(): void {
       this.$vuetify.theme.dark = !this.$vuetify.theme.dark
       localStorage.setItem("dark", this.$vuetify.theme.dark)
+    },
+    logout(): void {
+      this.$store.dispatch("user/logout")
     }
+  },
+  computed: {
+    ...mapState("user", ["currentUser"])
   }
 })
 </script>
