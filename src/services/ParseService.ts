@@ -15,9 +15,16 @@ export default {
     // this is a hard coded pool for now
     poolHistory.set("pool", pointerToPool)
     poolHistory.set("temperature", poolReading.temperature)
-    poolHistory.set("lsi", poolHistory.lsi)
+    poolHistory.set("lsi", poolReading.lsi)
     poolHistory.set("values", poolReading.values)
-    poolHistory.setACL(new Parse.ACL(Parse.User.current()))
+
+    const acl = new Parse.ACL()
+    acl.setRoleReadAccess("admin", true)
+    acl.setRoleWriteAccess("admin", true)
+    acl.setReadAccess(Parse.User.current().id, true)
+    acl.setWriteAccess(Parse.User.current().id, true)
+    poolHistory.setACL(acl)
+
     await poolHistory.save()
   },
   async updateReading(poolReading: object) {
@@ -33,6 +40,13 @@ export default {
     poolHistory.set("temperature", poolReading.temperature)
     poolHistory.set("lsi", poolReading.lsi)
     poolHistory.set("values", poolReading.values)
+
+    const acl = new Parse.ACL()
+    acl.setRoleReadAccess("admin", true)
+    acl.setRoleWriteAccess("admin", true)
+    acl.setReadAccess(Parse.User.current().id, true)
+    acl.setWriteAccess(Parse.User.current().id, true)
+    poolHistory.setACL(acl)
     await poolHistory.save()
   },
   async deleteReading(poolReading: object) {
