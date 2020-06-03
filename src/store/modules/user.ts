@@ -1,31 +1,23 @@
+// suppressing ts errors for now until vue 3
+//@ts-nocheck
 import ParseService from "@/services/ParseService.ts"
 
 export const namespaced = true
 
 export const state = {
-  currentUser: null
+  //currentUser: JSON.parse(localStorage.getItem("Parse/purucalc/currentUser"))
 }
 
-export const mutations = {
-  INITIALIZE_STORE(state) {
-    if (localStorage.getItem("Parse/purucalc/currentUser")) {
-      state.currentUser = JSON.parse(
-        localStorage.getItem("Parse/purucalc/currentUser")
-      )
-    } else {
-      state.currentUser = null
-    }
-  },
-  SET_CURRENT_USER(state, user) {
-    state.currentUser = user
-  }
-}
+//export const mutations = {
+//  SET_CURRENT_USER(state, user) {
+//    state.currentUser = user
+//  }
+//}
 
 export const actions = {
   async login({ commit }, { username, password }) {
     try {
       const resp = await ParseService.loginUser(username, password)
-      console.log(resp)
       return null
     } catch (error) {
       return error
@@ -33,9 +25,8 @@ export const actions = {
   },
   async logout({ commit }) {
     try {
-      const resp = await ParseService.logoutUser()
-      console.log(resp)
-      commit("SET_CURRENT_USER", Parse.User.current())
+      await ParseService.logoutUser()
+      //commit("SET_CURRENT_USER", ParseService.currentUser())
     } catch (error) {
       console.error(error)
     }
@@ -43,7 +34,7 @@ export const actions = {
   async register({ commit }, { username, password }) {
     try {
       await ParseService.registerUser(username, password)
-      commit("SET_CURRENT_USER", Parse.User.current())
+      //commit("SET_CURRENT_USER", null)
     } catch (error) {
       console.error(error)
     }
@@ -51,7 +42,7 @@ export const actions = {
   async update({ commit }, { userObject }) {
     try {
       await ParseService.updateUser(userObject)
-      commit("SET_CURRENT_USER", Parse.User.current())
+      //commit("SET_CURRENT_USER", null)
     } catch (error) {
       console.error(error)
     }

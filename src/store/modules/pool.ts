@@ -1,3 +1,5 @@
+// suppressing ts errors for now until vue 3
+//@ts-nocheck
 import ParseService from "@/services/ParseService.ts"
 import * as _ from "lodash"
 

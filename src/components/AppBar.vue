@@ -36,10 +36,10 @@
         <v-tooltip bottom>
           <template v-slot:activator="{ on }">
             <v-btn v-on="on" @click="logout" :to="{ name: 'login' }" icon>
-              <v-icon>mdi-logout-variant</v-icon>
+              <v-icon>{{ iconLogInOut }}</v-icon>
             </v-btn>
           </template>
-          <span>Logout</span>
+          <span>{{ labelLogInOut }}</span>
         </v-tooltip>
         <v-tooltip bottom>
           <template v-slot:activator="{ on }">
@@ -72,8 +72,10 @@
 </template>
 
 <script lang="ts">
+// suppressing ts errors for now until vue 3
+//@ts-nocheck
 import Vue from "vue"
-import { mapState } from "vuex"
+import Parse from "parse"
 export default Vue.extend({
   name: "AppBar",
   data() {
@@ -110,7 +112,12 @@ export default Vue.extend({
     }
   },
   computed: {
-    ...mapState("user", ["currentUser"])
+    iconLogInOut() {
+      return Parse.User.current() ? "mdi-logout-variant" : "mdi-login-variant"
+    },
+    labelLogInOut() {
+      return Parse.User.current() ? "Logout" : "Login"
+    }
   }
 })
 </script>

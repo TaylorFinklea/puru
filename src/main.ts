@@ -20,7 +20,6 @@ new Vue({
   store: store,
   beforeCreate() {
     this.$store.commit("pool/INITIALIZE_STORE")
-    this.$store.commit("user/INITIALIZE_STORE")
   },
   vuetify,
   render: h => h(App)
