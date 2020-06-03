@@ -16,16 +16,33 @@ export const actions = {
   async login({ commit }, { username, password }) {
     try {
       const resp = await ParseService.loginUser(username, password)
-      commit("SET_CURRENT_USER", resp.toJSON())
+      console.log(resp)
       return null
     } catch (error) {
       return error
     }
   },
+  async logout({ commit }) {
+    try {
+      const resp = await ParseService.logoutUser()
+      console.log(resp)
+      commit("SET_CURRENT_USER", Parse.User.current())
+    } catch (error) {
+      console.error(error)
+    }
+  },
   async register({ commit }, { username, password }) {
     try {
-      const user = await ParseService.registerUser(username, password)
-      commit("SET_CURRENT_USER", user.toJSON())
+      await ParseService.registerUser(username, password)
+      commit("SET_CURRENT_USER", Parse.User.current())
+    } catch (error) {
+      console.error(error)
+    }
+  },
+  async update({ commit }, { userObject }) {
+    try {
+      await ParseService.updateUser(userObject)
+      commit("SET_CURRENT_USER", Parse.User.current())
     } catch (error) {
       console.error(error)
     }

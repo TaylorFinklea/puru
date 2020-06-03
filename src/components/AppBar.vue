@@ -83,13 +83,14 @@ export default Vue.extend({
       leftGroup: 1
     }
   },
+  mounted() {
+    this.$vuetify.theme.dark = localStorage.getItem("dark")
+  },
   methods: {
     toggleTheme(): void {
       this.$vuetify.theme.dark = !this.$vuetify.theme.dark
+      localStorage.setItem("dark", this.$vuetify.theme.dark)
     }
-    //setTheme() : void {
-    //  this.$vuetify.theme.dark =
-    //}
   }
 })
 </script>

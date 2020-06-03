@@ -94,6 +94,9 @@ export default {
     const user = await Parse.User.logIn(username, password)
     return user
   },
+  async logoutUser() {
+    await Parse.User.logOut()
+  },
   async registerUser(username: string, password: string) {
     const user = new Parse.User()
     user.set("username", username)
@@ -102,6 +105,8 @@ export default {
     user.set("isDisabled", false)
     user.set("darkTheme", false)
     user.set("imperialUnits", true)
+    user.set("firstName", "")
+    user.set("lastName", "")
     try {
       await user.signUp()
       return await Parse.User.logIn(username, password)
@@ -109,5 +114,15 @@ export default {
       console.error(error)
       return error
     }
+  },
+  async updateUser(userObject) {
+    const user = new Parse.User()
+    console.log(userObject)
+    user.set("id", Parse.User.current().id)
+    user.set("darkTheme", userObject.darkTheme)
+    user.set("imperialUnits", userObject.imperialUnits)
+    user.set("firstName", userObject.firstName)
+    user.set("lastName", userObject.lastName)
+    return true
   }
 }
