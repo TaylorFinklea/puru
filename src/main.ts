@@ -17,7 +17,10 @@ Vue.config.productionTip = false
 
 new Vue({
   router,
-  store,
+  store: store,
+  beforeCreate() {
+    this.$store.commit("pool/INITIALIZE_STORE")
+  },
   vuetify,
   render: h => h(App)
 }).$mount("#app")

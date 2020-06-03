@@ -180,6 +180,11 @@ export const state = {
 }
 
 export const mutations = {
+  INITIALIZE_STORE(state) {
+    if (localStorage.getItem("currentPool")) {
+      state.currentPool = JSON.parse(localStorage.getItem("currentPool"))
+    }
+  },
   ADD_READING(state, reading = {}) {
     state.poolHistory.push(reading)
   },
@@ -210,6 +215,7 @@ export const mutations = {
     state.reading = reading
   },
   SET_CURRENT_POOL(state, pool) {
+    localStorage.setItem("currentPool", JSON.stringify(pool))
     state.currentPool = pool
   }
 }

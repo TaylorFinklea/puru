@@ -3,7 +3,7 @@ import ParseService from "@/services/ParseService.ts"
 export const namespaced = true
 
 export const state = {
-  currentUser: {}
+  currentUser: JSON.parse(localStorage.getItem("Parse/purucalc/currentUser"))
 }
 
 export const mutations = {

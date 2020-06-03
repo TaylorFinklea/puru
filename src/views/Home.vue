@@ -81,7 +81,8 @@ export default {
       return moment(this.lastPoolReading.date).format("ddd, MMM Do YYYY")
     },
     ...mapGetters("pool", ["getLatestReading"]),
-    ...mapState("pool", ["lastPoolReading", "currentPool"])
+    ...mapState("pool", ["lastPoolReading", "currentPool"]),
+    ...mapState("user", ["currentUser"])
   }
 }
 </script>

@@ -17,6 +17,7 @@ export default {
     poolHistory.set("temperature", poolReading.temperature)
     poolHistory.set("lsi", poolHistory.lsi)
     poolHistory.set("values", poolReading.values)
+    poolHistory.setACL(new Parse.ACL(Parse.User.current()))
     await poolHistory.save()
   },
   async updateReading(poolReading: object) {
