@@ -323,6 +323,7 @@ export const actions = {
     const reading = getters.getReadingById(objectId)
     if (reading) {
       commit("SET_READING", reading)
+      reading.values = _.merge(reading.values, state.chemicalConstants)
       return reading
     } else {
       const response = await ParseService.getReading(objectId)
