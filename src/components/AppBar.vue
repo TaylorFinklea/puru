@@ -35,7 +35,7 @@
       <v-list nav expand>
         <v-tooltip bottom>
           <template v-slot:activator="{ on }">
-            <v-btn v-on="on" @click="logout" :to="{ name: 'login' }" icon>
+            <v-btn v-on="on" @click="logout" icon>
               <v-icon>{{ iconLogInOut }}</v-icon>
             </v-btn>
           </template>
@@ -110,6 +110,7 @@ export default Vue.extend({
     },
     logout(): void {
       this.$store.dispatch("user/logout")
+      this.$router.push({ name: "login" })
     }
   },
   computed: {
