@@ -3,7 +3,8 @@
     <v-card>
       <v-container class="d-flex justify-space-between pa-0">
         <v-card-title class="d-flex headline pb-0"
-          >Latest Test Results</v-card-title
+          >{{ currentUser.username.toUpperCase() }} - Latest
+          Reading</v-card-title
         >
         <v-card-actions class="d-flex">
           <v-tooltip bottom>
@@ -62,7 +63,7 @@
 
 <script>
 // @ is an alias to /src
-import { mapState, mapGetters } from "vuex"
+import { mapGetters } from "vuex"
 import ChemicalsTable from "@/components/ChemicalsTable.vue"
 import LsiReport from "@/components/LsiReport.vue"
 import moment from "moment"
@@ -82,6 +83,11 @@ export default {
   computed: {
     formattedDate() {
       return moment(this.lastPoolReading.date).format("ddd, MMM Do YYYY")
+    },
+    currentUser() {
+      if (localStorage.getItem("Parse/purucalc/currentUser"))
+        return JSON.parse(localStorage.getItem("Parse/purucalc/currentUser"))
+      else return { username: "" }
     },
     ...mapGetters("pool", ["getLatestReading"])
   }

@@ -32,7 +32,7 @@
     </v-app-bar>
 
     <v-navigation-drawer app v-model="rightDrawer" temporary mini-variant right>
-      <v-list nav mini>
+      <v-list nav expand>
         <v-tooltip bottom>
           <template v-slot:activator="{ on }">
             <v-btn v-on="on" @click="logout" :to="{ name: 'login' }" icon>
@@ -114,10 +114,13 @@ export default Vue.extend({
   },
   computed: {
     iconLogInOut() {
-      return Parse.User.current() ? "mdi-logout-variant" : "mdi-login-variant"
+      return this.currentUser ? "mdi-logout-variant" : "mdi-login-variant"
     },
     labelLogInOut() {
-      return Parse.User.current() ? "Logout" : "Login"
+      return this.currentUser ? "Logout" : "Login"
+    },
+    currentUser() {
+      return JSON.parse(localStorage.getItem("Parse/purucalc/currentUser"))
     }
   }
 })
