@@ -304,6 +304,8 @@ export const actions = {
 
       commit("SET_LAST_POOL_READING", newReading)
       commit("SET_CURRENT_POOL", pool?.toJSON())
+
+      return newReading
     } catch (error) {
       console.log(error)
     }

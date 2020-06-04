@@ -11,7 +11,23 @@ const routes: Array<RouteConfig> = [
   {
     path: "/",
     name: "home",
-    component: Home
+    component: Home,
+    props: true,
+    beforeEnter(routeTo, routeFrom, next) {
+      store
+        .dispatch("pool/fetchLastPoolReading")
+        .then(lastPoolReading => {
+          routeTo.params.lastPoolReading = lastPoolReading
+          next()
+        })
+        .catch(error => {
+          if (error.response && error.response.status == 404) {
+            next({ name: "404", params: { resource: "home" } })
+          } else {
+            next({ name: "network-issue" })
+          }
+        })
+    }
   },
   {
     path: "/dashboard",

@@ -44,9 +44,11 @@
       <v-card-text class="subtitle-1" v-if="lastPoolReading.temperature"
         >Temperature {{ lastPoolReading.temperature }}°F</v-card-text
       >
-      <v-container v-if="lastPoolReading.lsi.value">
-        <LsiReport :value="lastPoolReading.lsi.value" class="px-16" />
-      </v-container>
+      <LsiReport
+        v-if="lastPoolReading.lsi.value"
+        :value="lastPoolReading.lsi.value"
+        class="px-16"
+      />
 
       <ChemicalsTable :chemicals="getLatestReading" :readonly="true" />
       <v-container class="d-flex align-end justify-end">
@@ -67,19 +69,22 @@ import moment from "moment"
 
 export default {
   name: "Home",
+  props: {
+    lastPoolReading: {
+      type: Object,
+      required: true
+    }
+  },
   components: {
     ChemicalsTable,
     LsiReport
-  },
-  created() {
-    this.$store.dispatch("pool/fetchLastPoolReading")
   },
   computed: {
     formattedDate() {
       return moment(this.lastPoolReading.date).format("ddd, MMM Do YYYY")
     },
     ...mapGetters("pool", ["getLatestReading"]),
-    ...mapState("pool", ["lastPoolReading", "currentPool"])
+    ...mapState("pool", ["currentPool"])
   }
 }
 </script>
