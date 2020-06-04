@@ -13,9 +13,9 @@
       >
       <v-container class="px-5 pb-5">
         <ChemicalReportCard
-          v-for="reading in recordedReadings"
-          :key="reading.name"
-          :reading="reading"
+          v-for="read in recordedReadings"
+          :key="read.name"
+          :reading="read"
           :pool="reading.pool"
         />
       </v-container>

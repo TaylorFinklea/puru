@@ -61,6 +61,10 @@ export default Vue.extend({
     reading: {
       type: Object,
       required: true
+    },
+    pool: {
+      type: Object,
+      required: true
     }
   },
   data() {
@@ -100,7 +104,7 @@ export default Vue.extend({
 
   computed: {
     volumeBy500() {
-      return this.reading.pool.gallons / 500
+      return this.pool.gallons / 500
     }
   },
 
