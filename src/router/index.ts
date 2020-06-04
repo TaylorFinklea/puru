@@ -17,8 +17,11 @@ const routes: Array<RouteConfig> = [
       store
         .dispatch("pool/fetchLastPoolReading")
         .then(lastPoolReading => {
-          routeTo.params.lastPoolReading = lastPoolReading
-          next()
+          if (!lastPoolReading) next({ name: "reading-create" })
+          else {
+            routeTo.params.lastPoolReading = lastPoolReading
+            next()
+          }
         })
         .catch(error => {
           if (error.response && error.response.status == 404) {
