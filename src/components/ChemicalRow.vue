@@ -7,7 +7,7 @@
           width="90"
           class="d-flex justify-center align-center"
         >
-          <v-card-text class="d-flex title justify-center">
+          <v-card-text class="d-flex title justify-center black--text">
             {{ chemical.abb }}
           </v-card-text>
         </v-card>
