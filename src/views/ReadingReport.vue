@@ -2,21 +2,21 @@
   <v-container>
     <v-card>
       <v-card-title class="headline"
-        >{{ currentPool.name }} - Reading Report</v-card-title
+        >{{ reading.pool.name }} - Reading Report</v-card-title
       >
       <v-card-subtitle class="title pb-0">{{ formattedDate }}</v-card-subtitle>
       <v-card-subtitle class="subtitle-2 py-0"
         >Pool Temperature - {{ reading.temperature }}°F</v-card-subtitle
       >
       <v-card-subtitle class="subtitle-2 py-0"
-        >Volume - {{ currentPool.gallons }} Gallons</v-card-subtitle
+        >Volume - {{ reading.pool.gallons }} Gallons</v-card-subtitle
       >
       <v-container class="px-5 pb-5">
         <ChemicalReportCard
           v-for="reading in recordedReadings"
           :key="reading.name"
           :reading="reading"
-          :pool="currentPool"
+          :pool="reading.pool"
         />
       </v-container>
     </v-card>
@@ -26,7 +26,6 @@
 <script lang="ts">
 import Vue from "vue"
 import ChemicalReportCard from "@/components/ChemicalReportCard.vue"
-import { mapState } from "vuex"
 import * as _ from "lodash"
 import moment from "moment"
 
@@ -38,9 +37,6 @@ export default Vue.extend({
       required: true
     }
   },
-  created() {
-    this.$store.dispatch("pool/fetchPool", this.reading.pool.objectId)
-  },
   components: {
     ChemicalReportCard
   },
@@ -50,8 +46,7 @@ export default Vue.extend({
     },
     formattedDate() {
       return moment(this.reading.date).format("dddd, MMMM Do YYYY")
-    },
-    ...mapState("pool", ["currentPool"])
+    }
   }
 })
 </script>

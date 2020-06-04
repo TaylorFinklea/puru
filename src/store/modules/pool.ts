@@ -13,7 +13,7 @@ export const state = {
   reading: {},
   lastPoolId: 0,
   pools: [],
-  currentPool: {},
+  //currentPool: {},
   totalHistory: 0,
   lsiConstants: {
     dataRange: [-3, 3],
@@ -182,11 +182,11 @@ export const state = {
 }
 
 export const mutations = {
-  INITIALIZE_STORE(state) {
-    if (localStorage.getItem("currentPool")) {
-      state.currentPool = JSON.parse(localStorage.getItem("currentPool"))
-    }
-  },
+  //INITIALIZE_STORE(state) {
+  //  if (localStorage.getItem("currentPool")) {
+  //    state.currentPool = JSON.parse(localStorage.getItem("currentPool"))
+  //  }
+  //},
   ADD_READING(state, reading = {}) {
     state.poolHistory.push(reading)
   },
@@ -215,11 +215,11 @@ export const mutations = {
   },
   SET_READING(state, reading) {
     state.reading = reading
-  },
-  SET_CURRENT_POOL(state, pool) {
-    localStorage.setItem("currentPool", JSON.stringify(pool))
-    state.currentPool = pool
   }
+  //SET_CURRENT_POOL(state, pool) {
+  //  localStorage.setItem("currentPool", JSON.stringify(pool))
+  //  state.currentPool = pool
+  //}
 }
 
 export const actions = {
@@ -303,7 +303,7 @@ export const actions = {
       newReading.pool = pool?.toJSON()
 
       commit("SET_LAST_POOL_READING", newReading)
-      commit("SET_CURRENT_POOL", pool?.toJSON())
+      //commit("SET_CURRENT_POOL", pool?.toJSON())
 
       return newReading
     } catch (error) {
@@ -334,7 +334,7 @@ export const actions = {
       newReading.pool = pool?.toJSON()
 
       commit("SET_READING", newReading)
-      commit("SET_CURRENT_POOL", pool?.toJSON())
+      //commit("SET_CURRENT_POOL", pool?.toJSON())
       return newReading
     }
   }

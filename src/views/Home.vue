@@ -39,7 +39,7 @@
         </v-card-actions>
       </v-container>
       <v-card-subtitle class="title py-0" v-if="lastPoolReading"
-        >{{ currentPool.name }} | {{ formattedDate }}</v-card-subtitle
+        >{{ lastPoolReading.pool.name }} | {{ formattedDate }}</v-card-subtitle
       >
       <v-card-text class="subtitle-1" v-if="lastPoolReading.temperature"
         >Temperature {{ lastPoolReading.temperature }}°F</v-card-text
@@ -83,8 +83,7 @@ export default {
     formattedDate() {
       return moment(this.lastPoolReading.date).format("ddd, MMM Do YYYY")
     },
-    ...mapGetters("pool", ["getLatestReading"]),
-    ...mapState("pool", ["currentPool"])
+    ...mapGetters("pool", ["getLatestReading"])
   }
 }
 </script>
