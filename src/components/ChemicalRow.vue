@@ -1,7 +1,7 @@
 <template>
   <v-card :color="chemical.colorSecondary">
     <v-row class="flex-child">
-      <v-col cols="2" class="d-flex py-0">
+      <v-col cols="3" class="d-flex py-0">
         <v-card
           :color="chemical.colorPrimary"
           width="90"
@@ -12,7 +12,7 @@
           </v-card-text>
         </v-card>
       </v-col>
-      <v-col cols="10" class="py-0">
+      <v-col cols="9" class="py-0">
         <v-img height="55">
           <v-slider
             class="mt-8 ml-2"

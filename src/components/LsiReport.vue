@@ -5,8 +5,8 @@
         {{ lsi.name }}
       </v-card-title>
       <v-row>
-        <v-col cols="2">
-          <v-card flat :color="gradient">
+        <v-col cols="3">
+          <v-card flat :color="gradient" width="120">
             <v-card-text
               class="d-flex align-center justify-center title black--text"
               >{{ lsi.value }}</v-card-text
