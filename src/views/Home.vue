@@ -1,5 +1,16 @@
 <template>
   <v-container>
+    <v-btn
+      :to="{ name: 'reading-create' }"
+      color="secondary"
+      dark
+      fab
+      fixed
+      bottom
+      right
+    >
+      <v-icon>mdi-plus</v-icon>
+    </v-btn>
     <v-card>
       <v-container class="d-flex justify-space-between pa-0">
         <v-card-title class="d-flex headline pb-0">
@@ -51,11 +62,6 @@
       />
 
       <ChemicalsTable :chemicals="getLatestReading" :readonly="true" />
-      <v-container class="d-flex align-end justify-end">
-        <v-btn :to="{ name: 'reading-create' }" color="secondary" dark app fab>
-          <v-icon>mdi-plus</v-icon>
-        </v-btn>
-      </v-container>
     </v-card>
   </v-container>
 </template>
