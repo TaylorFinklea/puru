@@ -2,10 +2,9 @@
   <v-container>
     <v-card>
       <v-container class="d-flex justify-space-between pa-0">
-        <v-card-title class="d-flex headline pb-0"
-          >{{ currentUser.username.toUpperCase() }} - Latest
-          Reading</v-card-title
-        >
+        <v-card-title class="d-flex headline pb-0">
+          <b>{{ currentUser.username.toUpperCase() }}</b> - Latest Reading
+        </v-card-title>
         <v-card-actions class="d-flex">
           <v-tooltip bottom>
             <template v-slot:activator="{ on }">
