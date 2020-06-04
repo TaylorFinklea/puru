@@ -164,9 +164,13 @@ const router = new VueRouter({
 
 router.beforeEach((routeTo, routeFrom, next) => {
   if (routeTo.name != "login") {
-    if (!localStorage.getItem("Parse/purucalc/currentUser"))
-      next({ name: "login" })
-    else next()
+    if (routeTo.name != "register") {
+      if (!localStorage.getItem("Parse/purucalc/currentUser"))
+        next({ name: "login" })
+      else next()
+    } else {
+      next()
+    }
   } else {
     next()
   }

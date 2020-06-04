@@ -44,11 +44,9 @@
       <v-card-text class="subtitle-1" v-if="lastPoolReading.temperature"
         >Temperature {{ lastPoolReading.temperature }}°F</v-card-text
       >
-      <LsiReport
-        v-if="lastPoolReading.lsi"
-        :value="lastPoolReading.lsi.value"
-        class="px-16"
-      />
+      <v-container v-if="lastPoolReading.lsi.value">
+        <LsiReport :value="lastPoolReading.lsi.value" class="px-16" />
+      </v-container>
 
       <ChemicalsTable :chemicals="getLatestReading" :readonly="true" />
       <v-container class="d-flex align-end justify-end">

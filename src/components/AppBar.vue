@@ -99,13 +99,14 @@ export default Vue.extend({
       leftGroup: 1
     }
   },
-  mounted() {
-    this.$vuetify.theme.dark = localStorage.getItem("dark")
+  created() {
+    //this.$vuetify.theme.dark = localStorage.getItem("dark")
+    this.$vuetify.theme.dark = false
   },
   methods: {
     toggleTheme(): void {
       this.$vuetify.theme.dark = !this.$vuetify.theme.dark
-      localStorage.setItem("dark", this.$vuetify.theme.dark)
+      //klocalStorage.setItem("dark", this.$vuetify.theme.dark)
     },
     logout(): void {
       this.$store.dispatch("user/logout")
