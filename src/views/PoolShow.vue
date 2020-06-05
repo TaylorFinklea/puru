@@ -11,9 +11,14 @@
     >
       <v-icon>mdi-plus</v-icon>
     </v-btn>
-    <v-card color="primary" class="pa-2">
+    <v-card class="pa-2">
       <v-card-title class="headline"><b>Pools</b></v-card-title>
-      <v-card v-for="pool in pools" :key="pool.objectId" class="ma-4">
+      <v-card
+        v-for="pool in pools"
+        color="primary"
+        :key="pool.objectId"
+        class="ma-4"
+      >
         <v-container class="d-flex justify-space-between pa-0">
           <v-card-title class="d-flex headline">
             <b>{{ pool.name }}</b>
