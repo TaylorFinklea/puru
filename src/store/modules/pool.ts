@@ -307,7 +307,7 @@ export const actions = {
 
       return newReading
     } catch (error) {
-      console.log(error)
+      console.error(error)
     }
   },
   async fetchReading({ commit, getters, state }, objectId: string) {
@@ -362,7 +362,7 @@ export const actions = {
       //commit("SET_CURRENT_POOL", pool?.toJSON())
       return pool?.toJSON()
     } catch (error) {
-      console.log(error)
+      console.error(error)
     }
   },
   async fetchAllPools({ commit }) {
@@ -377,7 +377,7 @@ export const actions = {
       commit("SET_POOLS", pools)
       return pools
     } catch (error) {
-      console.log(error)
+      console.error(error)
     }
   }
 }

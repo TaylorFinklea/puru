@@ -43,6 +43,14 @@
         </v-tooltip>
         <v-tooltip bottom>
           <template v-slot:activator="{ on }">
+            <v-btn v-on="on" :to="{ name: 'pool-show' }" icon>
+              <v-icon>mdi-pool</v-icon>
+            </v-btn>
+          </template>
+          <span>Manage Pools</span>
+        </v-tooltip>
+        <v-tooltip bottom>
+          <template v-slot:activator="{ on }">
             <v-btn v-on="on" @click="toggleTheme" icon>
               <v-icon>mdi-invert-colors</v-icon>
             </v-btn>

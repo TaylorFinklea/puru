@@ -194,7 +194,7 @@ export default {
   },
   async updateUser(userObject) {
     const user = new Parse.User()
-    console.log(userObject)
+    console.error(userObject)
     user.set("id", Parse.User.current().id)
     user.set("darkTheme", userObject.darkTheme)
     user.set("imperialUnits", userObject.imperialUnits)

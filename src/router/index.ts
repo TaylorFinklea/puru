@@ -143,7 +143,6 @@ const routes: Array<RouteConfig> = [
       store
         .dispatch("pool/fetchAllPools")
         .then(pools => {
-          console.log(pools)
           if (pools.length === 0) next({ name: "pool-create" })
           else {
             next()
@@ -191,6 +190,15 @@ const routes: Array<RouteConfig> = [
     // which is lazy-loaded when the route is visited.
     component: () =>
       import(/* webpackChunkName: "pool-create" */ "../views/PoolCreate.vue")
+  },
+  {
+    path: "/pools",
+    name: "pool-show",
+    // route level code-splitting
+    // this generates a separate chunk (about.[hash].js) for this route
+    // which is lazy-loaded when the route is visited.
+    component: () =>
+      import(/* webpackChunkName: "pool-show" */ "../views/PoolShow.vue")
   },
   {
     path: "/login",

@@ -333,19 +333,15 @@ export default {
       if (!this.$v.$invalid) {
         this.$store
           .dispatch("pool/addPool", this.pool)
-          .then(() => this.$router.push({ name: "home" }))
+          .then(() => this.$router.push({ name: "pool-show" }))
       }
     },
     savePool() {
       this.$v.$touch()
       if (!this.$v.$invalid) {
-        this.$store.dispatch("pool/updatePool", this.pool).then(() =>
-          //this.$router.push({
-          //  name: "reading-show",
-          //  params: { objectId: String(this.reading.objectId) }
-          //})
-          this.$router.push("/")
-        )
+        this.$store
+          .dispatch("pool/updatePool", this.pool)
+          .then(() => this.$router.push({ name: "pool-show" }))
       }
     },
     createFreshPoolObject() {
