@@ -1,21 +1,18 @@
 <template>
   <v-container>
-    <v-card>
-      <v-card-title v-if="!editMode" class="headline"
-        >Create New Reading</v-card-title
+    <!-- NEW MODE -->
+    <v-card v-if="!editMode">
+      <v-card-title class="headline">Create New Reading</v-card-title>
+      <v-form
+        ref="newReadingForm"
+        v-if="!editMode"
+        @submit.prevent="createReading"
       >
-      <v-card-title v-if="editMode" class="headline">Edit Reading</v-card-title>
-      <v-row>
-        <v-col cols="12" lg="4" sm="5">
-          <!-- NEW MODE -->
-          <v-form
-            ref="newReadingForm"
-            v-if="!editMode"
-            @submit.prevent="createReading"
-          >
+        <v-row>
+          <v-col cols="12" lg="4" sm="5">
             <v-switch
               v-model="calculateLsi"
-              class="mx-2"
+              class="mx-4"
               label="Calculate LSI"
               @change="resetValidation"
             ></v-switch>
@@ -29,6 +26,7 @@
             >
               <template v-slot:activator="{ on }">
                 <v-text-field
+                  class="mx-4"
                   v-model="reading.date"
                   label="Reading Date"
                   prepend-icon="mdi-calendar"
@@ -40,6 +38,7 @@
                 ></v-text-field>
               </template>
               <v-date-picker
+                class="mx-4"
                 ref="picker"
                 v-model="reading.date"
                 :max="new Date().toISOString().substr(0, 10)"
@@ -48,6 +47,7 @@
               ></v-date-picker>
             </v-menu>
             <v-text-field
+              class="mx-4"
               type="number"
               step=".1"
               v-model.number="reading.temperature"
@@ -58,6 +58,7 @@
               @blur="$v.reading.temperature.$touch()"
             ></v-text-field>
             <v-text-field
+              class="mx-4"
               v-model.number="chemicals.chlorine.value"
               type="number"
               :step="chemicals.chlorine.step"
@@ -68,6 +69,7 @@
               @change="chemicals.chlorine.recorded = true"
             ></v-text-field>
             <v-text-field
+              class="mx-4"
               v-model.number="chemicals.combinedChlorine.value"
               type="number"
               :step="chemicals.combinedChlorine.step"
@@ -80,6 +82,7 @@
             <v-row>
               <v-col>
                 <v-text-field
+                  class="mx-4"
                   v-model.number="chemicals.ph.value"
                   type="number"
                   :step="chemicals.ph.step"
@@ -94,6 +97,7 @@
               </v-col>
               <v-col>
                 <v-text-field
+                  class="mx-4"
                   type="number"
                   step="1"
                   v-model.number="phReagent"
@@ -104,6 +108,7 @@
               </v-col>
             </v-row>
             <v-text-field
+              class="mx-4"
               v-model.number="chemicals.cyanuric.value"
               type="number"
               :step="chemicals.cyanuric.step"
@@ -116,6 +121,7 @@
               @blur="$v.chemicals.cyanuric.$touch()"
             ></v-text-field>
             <v-text-field
+              class="mx-4"
               v-model.number="chemicals.alkalinity.value"
               type="number"
               :step="chemicals.alkalinity.step"
@@ -128,6 +134,7 @@
               @blur="$v.chemicals.alkalinity.$touch()"
             ></v-text-field>
             <v-text-field
+              class="mx-4"
               v-model.number="chemicals.calciumHardness.value"
               type="number"
               :step="chemicals.calciumHardness.step"
@@ -140,6 +147,7 @@
               @blur="$v.chemicals.calciumHardness.$touch()"
             ></v-text-field>
             <v-text-field
+              class="mx-4"
               v-model.number="chemicals.sodium.value"
               type="number"
               :step="chemicals.sodium.step"
@@ -150,6 +158,7 @@
               @change="chemicals.sodium.recorded = true"
             ></v-text-field>
             <v-text-field
+              class="mx-4"
               v-model.number="chemicals.tds.value"
               type="number"
               :step="chemicals.tds.step"
@@ -161,23 +170,34 @@
               @change="chemicals.tds.recorded = true"
               @blur="$v.chemicals.tds.$touch()"
             ></v-text-field>
-            <v-card-actions>
-              <v-btn :disabled="$v.invalid" type="submit" color="primary"
-                >Submit</v-btn
-              >
-              <v-spacer></v-spacer>
-              <v-btn color="error" to="/">Cancel</v-btn>
-            </v-card-actions>
-          </v-form>
-          <!-- EDIT MODE -->
-          <v-form
-            ref="newReadingForm"
-            v-if="editMode"
-            @submit.prevent="saveReading"
+          </v-col>
+          <v-col cols="12" lg="8" sm="7">
+            <ChemicalsTable :chemicals="chemicals" :readonly="false" />
+          </v-col>
+        </v-row>
+        <v-card-actions>
+          <v-btn :disabled="$v.invalid" type="submit" color="primary"
+            >Submit</v-btn
           >
+          <v-spacer></v-spacer>
+          <v-btn color="error" to="/">Cancel</v-btn>
+        </v-card-actions>
+      </v-form>
+    </v-card>
+
+    <!-- EDIT MODE -->
+    <v-card v-if="editMode">
+      <v-card-title class="headline">Edit Reading</v-card-title>
+      <v-form
+        ref="newReadingForm"
+        v-if="editMode"
+        @submit.prevent="saveReading"
+      >
+        <v-row>
+          <v-col cols="12" lg="4" sm="5">
             <v-switch
               v-model="calculateLsi"
-              class="mx-2"
+              class="mx-4"
               label="Calculate LSI"
             ></v-switch>
             <v-menu
@@ -190,6 +210,7 @@
             >
               <template v-slot:activator="{ on }">
                 <v-text-field
+                  class="mx-4"
                   v-model="reading.date"
                   label="Reading Date"
                   prepend-icon="mdi-calendar"
@@ -201,6 +222,7 @@
                 ></v-text-field>
               </template>
               <v-date-picker
+                class="mx-4"
                 ref="picker"
                 v-model="reading.date"
                 :max="new Date().toISOString().substr(0, 10)"
@@ -209,6 +231,7 @@
               ></v-date-picker>
             </v-menu>
             <v-text-field
+              class="mx-4"
               type="number"
               step=".1"
               v-model.number="reading.temperature"
@@ -218,6 +241,7 @@
               @blur="$v.reading.temperature.$touch()"
             ></v-text-field>
             <v-text-field
+              class="mx-4"
               v-model.number="chemicals.chlorine.value"
               type="number"
               :step="chemicals.chlorine.step"
@@ -228,6 +252,7 @@
               @change="chemicals.chlorine.recorded = true"
             ></v-text-field>
             <v-text-field
+              class="mx-4"
               v-model.number="chemicals.combinedChlorine.value"
               type="number"
               :step="chemicals.combinedChlorine.step"
@@ -240,6 +265,7 @@
             <v-row>
               <v-col>
                 <v-text-field
+                  class="ml-4"
                   v-model.number="chemicals.ph.value"
                   type="number"
                   :step="chemicals.ph.step"
@@ -254,6 +280,7 @@
               </v-col>
               <v-col>
                 <v-text-field
+                  class="mr-4"
                   type="number"
                   step="1"
                   v-model.number="phReagent"
@@ -264,6 +291,7 @@
               </v-col>
             </v-row>
             <v-text-field
+              class="mx-4"
               v-model.number="chemicals.cyanuric.value"
               type="number"
               :step="chemicals.cyanuric.step"
@@ -276,6 +304,7 @@
               @blur="$v.chemicals.cyanuric.$touch()"
             ></v-text-field>
             <v-text-field
+              class="mx-4"
               v-model.number="chemicals.alkalinity.value"
               type="number"
               :step="chemicals.alkalinity.step"
@@ -288,6 +317,7 @@
               @blur="$v.chemicals.alkalinity.$touch()"
             ></v-text-field>
             <v-text-field
+              class="mx-4"
               v-model.number="chemicals.calciumHardness.value"
               type="number"
               :step="chemicals.calciumHardness.step"
@@ -300,6 +330,7 @@
               @blur="$v.chemicals.calciumHardness.$touch()"
             ></v-text-field>
             <v-text-field
+              class="mx-4"
               v-model.number="chemicals.sodium.value"
               type="number"
               :step="chemicals.sodium.step"
@@ -310,6 +341,7 @@
               @change="chemicals.sodium.recorded = true"
             ></v-text-field>
             <v-text-field
+              class="mx-4"
               v-model.number="chemicals.tds.value"
               type="number"
               :step="chemicals.tds.step"
@@ -321,26 +353,26 @@
               @change="chemicals.tds.recorded = true"
               @blur="$v.chemicals.tds.$touch()"
             ></v-text-field>
-            <v-card-actions>
-              <v-btn :disabled="$v.$invalid" type="submit" color="primary"
-                >Submit</v-btn
-              >
-              <v-spacer></v-spacer>
-              <v-btn
-                color="error"
-                :to="{
-                  name: 'reading-show',
-                  params: { objectId: reading.objectId }
-                }"
-                >Cancel</v-btn
-              >
-            </v-card-actions>
-          </v-form>
-        </v-col>
-        <v-col cols="12" lg="8" sm="7">
-          <ChemicalsTable :chemicals="chemicals" :readonly="false" />
-        </v-col>
-      </v-row>
+          </v-col>
+          <v-col cols="12" lg="8" sm="7">
+            <ChemicalsTable :chemicals="chemicals" :readonly="false" />
+          </v-col>
+        </v-row>
+        <v-card-actions>
+          <v-btn :disabled="$v.$invalid" type="submit" color="primary"
+            >Submit</v-btn
+          >
+          <v-spacer></v-spacer>
+          <v-btn
+            color="error"
+            :to="{
+              name: 'reading-show',
+              params: { objectId: reading.objectId }
+            }"
+            >Cancel</v-btn
+          >
+        </v-card-actions>
+      </v-form>
     </v-card>
   </v-container>
 </template>

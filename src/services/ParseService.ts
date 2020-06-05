@@ -119,7 +119,7 @@ export default {
 
     await newPool.save()
   },
-  async updateReading(poolReading: object) {
+  async updatePool(pool: object) {
     const Pool = Parse.Object.extend("Pool")
     const newPool = new Pool()
     newPool.set("objectId", pool.objectId)
