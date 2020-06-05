@@ -141,6 +141,40 @@ const routes: Array<RouteConfig> = [
       )
   },
   {
+    path: "/editPool/:objectId",
+    name: "pool-edit",
+    // route level code-splitting
+    // this generates a separate chunk (about.[hash].js) for this route
+    // which is lazy-loaded when the route is visited.
+    component: () =>
+      import(/* webpackChunkName: "pool-edit" */ "../views/PoolCreate.vue"),
+    props: { objectId: "", editMode: true },
+    beforeEnter(routeTo, routeFrom, next) {
+      store
+        .dispatch("pool/fetchPool", routeTo.params.objectId)
+        .then(pool => {
+          routeTo.params.pool = pool
+          next()
+        })
+        .catch(error => {
+          if (error.response && error.response.status == 404) {
+            next({ name: "404", params: { resource: "pool" } })
+          } else {
+            next({ name: "network-issue" })
+          }
+        })
+    }
+  },
+  {
+    path: "/createPool",
+    name: "pool-create",
+    // route level code-splitting
+    // this generates a separate chunk (about.[hash].js) for this route
+    // which is lazy-loaded when the route is visited.
+    component: () =>
+      import(/* webpackChunkName: "pool-create" */ "../views/PoolCreate.vue")
+  },
+  {
     path: "/login",
     name: "login",
     // route level code-splitting

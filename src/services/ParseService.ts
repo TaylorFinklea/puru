@@ -3,6 +3,9 @@
 import Parse from "parse"
 
 export default {
+  //
+  // READING
+  //
   async addToPoolHistory(poolReading: object) {
     // Switch this out for the ability to select a pool
     const Pool = Parse.Object.extend("Pool")
@@ -84,12 +87,82 @@ export default {
     query.equalTo("objectId", objectId)
     return await query.first()
   },
+
+  //
+  // POOL
+  //
+  async addPool(pool: object) {
+    // Switch this out for the ability to select a pool
+    const Pool = Parse.Object.extend("Pool")
+    const newPool = new Pool()
+    newPool.set("name", pool.name)
+    newPool.set("gallons", pool.gallons)
+    newPool.set("inGround", pool.inGround)
+    newPool.set("outdoors", pool.outdoors)
+    newPool.set("finish", pool.finish)
+    newPool.set("lights", pool.lights)
+    newPool.set("heater", pool.heater)
+    newPool.set("spa", pool.spa)
+    newPool.set("pump", pool.pump)
+    newPool.set("pumpFeatures", pool.pumpFeatures)
+    newPool.set("chlorinator", pool.chlorinator)
+    newPool.set("chlorinatorFeatures", pool.chlorinatorFeatures)
+    newPool.set("acidInjector", pool.acidInjector)
+    newPool.set("poolRX`", pool.poolRX)
+
+    const acl = new Parse.ACL()
+    acl.setRoleReadAccess("admin", true)
+    acl.setRoleWriteAccess("admin", true)
+    acl.setReadAccess(Parse.User.current().id, true)
+    acl.setWriteAccess(Parse.User.current().id, true)
+    newPool.setACL(acl)
+
+    await newPool.save()
+  },
+  async updateReading(poolReading: object) {
+    const Pool = Parse.Object.extend("Pool")
+    const newPool = new Pool()
+    newPool.set("objectId", pool.objectId)
+    newPool.set("name", pool.name)
+    newPool.set("gallons", pool.gallons)
+    newPool.set("inGround", pool.inGround)
+    newPool.set("outdoors", pool.outdoors)
+    newPool.set("finish", pool.finish)
+    newPool.set("lights", pool.lights)
+    newPool.set("heater", pool.heater)
+    newPool.set("spa", pool.spa)
+    newPool.set("pump", pool.pump)
+    newPool.set("pumpFeatures", pool.pumpFeatures)
+    newPool.set("chlorinator", pool.chlorinator)
+    newPool.set("chlorinatorFeatures", pool.chlorinatorFeatures)
+    newPool.set("acidInjector", pool.acidInjector)
+    newPool.set("poolRX`", pool.poolRX)
+
+    const acl = new Parse.ACL()
+    acl.setRoleReadAccess("admin", true)
+    acl.setRoleWriteAccess("admin", true)
+    acl.setReadAccess(Parse.User.current().id, true)
+    acl.setWriteAccess(Parse.User.current().id, true)
+    newPool.setACL(acl)
+
+    await newPool.save()
+  },
+  async deletePool(objectId: string) {
+    // Switch this out for the ability to select a pool
+    const Pool = Parse.Object.extend("Pool")
+    const pool = new Pool()
+    pool.set("objectId", objectId)
+    await pool.destroy()
+  },
   async getPool(objectId: string) {
     const Pool = Parse.Object.extend("Pool")
     const query = new Parse.Query(Pool)
     query.equalTo("objectId", objectId)
     return await query.first()
   },
+  //
+  // USER
+  //
   async loginUser(username: string, password: string) {
     const user = await Parse.User.logIn(username, password)
     return user

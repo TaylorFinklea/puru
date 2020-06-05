@@ -310,15 +310,6 @@ export const actions = {
       console.log(error)
     }
   },
-  async fetchPool({ commit }, objectId: string) {
-    try {
-      const pool = await ParseService.getPool(objectId)
-      commit("SET_CURRENT_POOL", pool?.toJSON())
-      return pool?.toJSON
-    } catch (error) {
-      console.log(error)
-    }
-  },
   async fetchReading({ commit, getters, state }, objectId: string) {
     const reading = getters.getReadingById(objectId)
     if (reading) {
@@ -337,6 +328,41 @@ export const actions = {
       commit("SET_READING", newReading)
       //commit("SET_CURRENT_POOL", pool?.toJSON())
       return newReading
+    }
+  },
+  async addPool({ commit }, pool) {
+    try {
+      await ParseService.addPool(pool)
+      //commit("ADD_POOL", pool)
+    } catch (error) {
+      console.error(error)
+    }
+  },
+  async updatePool({ commit }, pool) {
+    try {
+      //await PoolService.postPoolReading(reading);
+      await ParseService.updatePool(pool)
+      //commit("UPDATE_POOL", pool)
+    } catch (error) {
+      console.error(error)
+    }
+  },
+  async deletePool({ commit }, objectId: string) {
+    try {
+      //await PoolService.postPoolReading(reading);
+      await ParseService.deletePool(objectId)
+      //commit("UPDATE_POOL", pool)
+    } catch (error) {
+      console.error(error)
+    }
+  },
+  async fetchPool({ commit }, objectId: string) {
+    try {
+      const pool = await ParseService.getPool(objectId)
+      //commit("SET_CURRENT_POOL", pool?.toJSON())
+      return pool?.toJSON()
+    } catch (error) {
+      console.log(error)
     }
   }
 }

@@ -322,7 +322,7 @@
               @blur="$v.chemicals.tds.$touch()"
             ></v-text-field>
             <v-card-actions>
-              <v-btn :disabled="$v.invalid" type="submit" color="primary"
+              <v-btn :disabled="$v.$invalid" type="submit" color="primary"
                 >Submit</v-btn
               >
               <v-spacer></v-spacer>
