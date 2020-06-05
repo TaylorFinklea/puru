@@ -7,10 +7,9 @@ export default {
   // READING
   //
   async addToPoolHistory(poolReading: object) {
-    // Switch this out for the ability to select a pool
     const Pool = Parse.Object.extend("Pool")
     const pointerToPool = new Pool()
-    pointerToPool.id = "eZBH67r7iZ"
+    pointerToPool.id = poolReading.pool.objectId
 
     const PoolHistory = Parse.Object.extend("PoolHistory")
     const poolHistory = new PoolHistory()
@@ -159,6 +158,11 @@ export default {
     const query = new Parse.Query(Pool)
     query.equalTo("objectId", objectId)
     return await query.first()
+  },
+  async getAllPools() {
+    const Pool = Parse.Object.extend("Pool")
+    const query = new Parse.Query(Pool)
+    return await query.find()
   },
   //
   // USER

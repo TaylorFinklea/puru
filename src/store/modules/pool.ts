@@ -215,11 +215,11 @@ export const mutations = {
   },
   SET_READING(state, reading) {
     state.reading = reading
+  },
+  SET_POOLS(state, pools) {
+    //localStorage.setItem("pools", JSON.stringify(pools))
+    state.pools = pools
   }
-  //SET_CURRENT_POOL(state, pool) {
-  //  localStorage.setItem("currentPool", JSON.stringify(pool))
-  //  state.currentPool = pool
-  //}
 }
 
 export const actions = {
@@ -364,6 +364,21 @@ export const actions = {
     } catch (error) {
       console.log(error)
     }
+  },
+  async fetchAllPools({ commit }) {
+    try {
+      const response = await ParseService.getAllPools()
+      const pools = []
+      const length = response.length
+      for (let i = 0; i < length; i++) {
+        const pool = response[i].toJSON()
+        pools.push(pool)
+      }
+      commit("SET_POOLS", pools)
+      return pools
+    } catch (error) {
+      console.log(error)
+    }
   }
 }
 
@@ -416,5 +431,8 @@ export const getters = {
       }
     }
     return _.merge(emptyChems, state.chemicalConstants)
+  },
+  getAllPools: actions => {
+    return actions.fetchAllPools()
   }
 }

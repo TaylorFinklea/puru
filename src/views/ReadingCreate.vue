@@ -10,6 +10,17 @@
       >
         <v-row>
           <v-col cols="12" lg="4" sm="5">
+            <v-select
+              class="mx-4"
+              label="Pool"
+              placeholder="Select Pool"
+              required
+              :items="pools"
+              v-model="poolId"
+              item-text="name"
+              item-value="objectId"
+              autocomplete
+            ></v-select>
             <v-switch
               v-model="calculateLsi"
               class="mx-4"
@@ -195,6 +206,17 @@
       >
         <v-row>
           <v-col cols="12" lg="4" sm="5">
+            <v-select
+              class="mx-4"
+              label="Pool"
+              placeholder="Select Pool"
+              required
+              :items="pools"
+              v-model="poolId"
+              item-text="name"
+              item-value="objectId"
+              autocomplete
+            ></v-select>
             <v-switch
               v-model="calculateLsi"
               class="mx-4"
@@ -402,7 +424,8 @@ export default {
       menu: false,
       chemicals: {},
       phReagent: null,
-      calculateLsi: true
+      calculateLsi: true,
+      poolId: null
     }
   },
   validations: {
@@ -470,13 +493,15 @@ export default {
     }
   },
   created() {
-    this.$store.dispatch("pool/fetchLastPoolReading")
+    //this.$store.dispatch("pool/fetchLastPoolReading")
     // Fetch pool history so we can see if there is already a reading on the date selected
+    this.$store.dispatch("pool/fetchAllPools")
     this.$store.dispatch("pool/fetchPoolHistory")
     if (this.editMode) {
       this.reading = this.$route.params.reading
       this.chemicals = this.reading.values
       this.phReagent = this.reading.values.ph.reagent
+      this.poolId = this.reading.pool.objectId
       if (!this.reading.lsi) this.calculateLsi = false
     } else {
       this.reading = this.createFreshReadingObject()
@@ -550,7 +575,7 @@ export default {
         errors.push("Required to calculate LSI")
       return errors
     },
-    ...mapState("pool", ["lastPoolReading", "lsiConstants"]),
+    ...mapState("pool", ["lastPoolReading", "lsiConstants", "pools"]),
     ...mapGetters("pool", ["getEmptyReadingObject"])
   },
   watch: {
@@ -575,6 +600,9 @@ export default {
         })
         this.reading.values = chems
         this.reading.values.ph.reagent = this.phReagent
+        this.reading.pool = this.pools.find(
+          pool => pool.objectId === this.poolId
+        )
         if (this.calculateLsi) {
           this.reading.lsi = { value: Number(this.lsi()) }
         } else {
@@ -598,6 +626,9 @@ export default {
         })
         this.reading.values = chems
         this.reading.values.ph.reagent = this.phReagent
+        this.reading.pool = this.pools.find(
+          pool => pool.objectId === this.poolId
+        )
         if (this.calculateLsi) {
           this.reading.lsi = { value: Number(this.lsi()) }
         } else {

@@ -138,7 +138,25 @@ const routes: Array<RouteConfig> = [
     component: () =>
       import(
         /* webpackChunkName: "reading-create" */ "../views/ReadingCreate.vue"
-      )
+      ),
+    beforeEnter(routeTo, routeFrom, next) {
+      store
+        .dispatch("pool/fetchAllPools")
+        .then(pools => {
+          console.log(pools)
+          if (pools.length === 0) next({ name: "pool-create" })
+          else {
+            next()
+          }
+        })
+        .catch(error => {
+          if (error.response && error.response.status == 404) {
+            next({ name: "404", params: { resource: "home" } })
+          } else {
+            next({ name: "network-issue" })
+          }
+        })
+    }
   },
   {
     path: "/editPool/:objectId",

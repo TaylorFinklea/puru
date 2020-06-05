@@ -333,7 +333,7 @@ export default {
       if (!this.$v.$invalid) {
         this.$store
           .dispatch("pool/addPool", this.pool)
-          .then(() => this.$router.push("/"))
+          .then(() => this.$router.push({ name: "home" }))
       }
     },
     savePool() {
