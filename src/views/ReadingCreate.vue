@@ -596,6 +596,7 @@ export default {
   methods: {
     updateCurrentPool() {
       this.$store.dispatch("pool/fetchPoolHistory", this.poolId)
+      //this.$store.dispatch("pool/fetchPool", this.poolId)
     },
     resetValidation() {
       this.$v.$reset()
