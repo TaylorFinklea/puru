@@ -1,10 +1,25 @@
 <template>
   <v-card>
     <v-row>
-      <v-col cols="9">
+      <v-col cols="12" md="9">
         <v-card-title class="headline"
           >{{ currentPool.name }} - History</v-card-title
         >
+      </v-col>
+      <v-col cols="12" md="3">
+        <v-text-field
+          v-model.number="perPage"
+          :value="perPage"
+          label="Items per page"
+          type="number"
+          min="0"
+          max="50"
+          class="pa-6 pt-0"
+          @input="setPerPage"
+          outlined
+          dense
+          filled
+        ></v-text-field>
       </v-col>
     </v-row>
     <v-data-table
@@ -141,21 +156,7 @@
     ></v-pagination>
     <v-row>
       <v-col lg="10" md="9" sm="8" cols="12" class="hidden-xs-and-down"></v-col>
-      <v-col lg="2" md="3" sm="4" cols="12">
-        <v-text-field
-          v-model.number="perPage"
-          :value="perPage"
-          label="Items per page"
-          type="number"
-          min="0"
-          max="50"
-          class="pa-6 pt-0"
-          @input="setPerPage"
-          outlined
-          dense
-          filled
-        ></v-text-field>
-      </v-col>
+      <v-col lg="2" md="3" sm="4" cols="12"> </v-col>
     </v-row>
   </v-card>
 </template>
