@@ -1,16 +1,34 @@
 <template>
   <v-card>
-    <v-card-title class="headline"
-      >{{ currentPool.name }} - History</v-card-title
-    >
+    <v-row>
+      <v-col cols="9">
+        <v-card-title class="headline"
+          >{{ currentPool.name }} - History</v-card-title
+        >
+      </v-col>
+      <v-col cols="3">
+        <v-text-field
+          :value="perPage"
+          label="Items per page"
+          type="number"
+          min="0"
+          max="15"
+          class="pa-6"
+          @input="perPage = parseInt($event, 10)"
+        ></v-text-field>
+      </v-col>
+    </v-row>
     <v-data-table
       :headers="headers"
       :items="poolHistory"
-      :items-per-page="itemsPerPage"
+      :items-per-page="perPage"
+      :page.sync="page"
+      hide-default-footer
       class="elevation-1 hidden-sm-and-down"
       :sort-by="['date']"
       :sort-desc="[true]"
       @click:row="clickReading"
+      @page-count="pageCount = $event"
     >
       <template v-slot:item.lsi.value="{ item, value }">
         <v-chip v-if="value" light :color="getColor(value)">
@@ -106,10 +124,16 @@
         </v-chip>
       </template>
     </v-data-table>
+    <div class="text-center pt-2">
+      <v-pagination
+        v-model="page"
+        :length="Math.round(totalHistory / perPage)"
+      ></v-pagination>
+    </div>
     <v-data-table
       :headers="smallHeaders"
       :items="poolHistory"
-      :items-per-page="itemsPerPage"
+      :items-per-page="perPage"
       class="elevation-1 hidden-md-and-up"
       :sort-by="['date']"
       :sort-desc="[true]"
@@ -150,7 +174,8 @@ export default Vue.extend({
         { text: "°F", align: "start", value: "temperature" },
         { text: "LSI", align: "start", value: "lsi.value" }
       ],
-      itemsPerPage: 5,
+      perPage: 5,
+      page: 0,
 
       gradients: [
         "deep-orange darken-1",
@@ -171,12 +196,35 @@ export default Vue.extend({
   },
   created() {
     //this.$store.dispatch("fetchPoolHistoryPaginate", {page: this.page, perPage: this.itemsPerPage});
+    if (localStorage.getItem("histPerPage"))
+      this.perPage = Number(localStorage.getItem("histPerPage"))
+    if (localStorage.getItem("histPage"))
+      this.page = Number(localStorage.getItem("histPage"))
     this.$store.dispatch("pool/fetchPoolHistory")
   },
   computed: {
-    ...mapState("pool", ["poolHistory", "chemicalConstants", "currentPool"])
+    ...mapState("pool", [
+      "poolHistory",
+      "chemicalConstants",
+      "currentPool",
+      "totalHistory"
+    ])
   },
   methods: {
+    setPerPage() {
+      localStorage.setItem("histPerPage", parseInt(this.perPage))
+      this.$store.dispatch("pool/fetchPaginatedPoolHistory", {
+        perPage: this.perPage,
+        page: this.page
+      })
+    },
+    setPage() {
+      localStorage.setItem("histPage", parseInt(this.page))
+      this.$store.dispatch("pool/fetchPaginatedPoolHistory", {
+        perPage: this.perPage,
+        page: this.page
+      })
+    },
     clickReading(event) {
       this.$router.push({
         name: "reading-show",
