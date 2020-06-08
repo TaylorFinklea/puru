@@ -120,6 +120,7 @@ export default Vue.extend({
       localStorage.setItem("darkTheme", this.$vuetify.theme.dark.toString())
     },
     logout(): void {
+      localStorage.clear()
       this.$store.dispatch("user/logout")
       this.$router.push({ name: "login" })
     }

@@ -181,7 +181,7 @@ export default Vue.extend({
         { text: "LSI", align: "start", value: "lsi.value" }
       ],
       perPage: 5,
-      page: 0,
+      page: 1,
 
       gradients: [
         "deep-orange darken-1",
