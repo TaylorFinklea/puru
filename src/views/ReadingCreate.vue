@@ -217,6 +217,7 @@
               item-text="name"
               item-value="objectId"
               autocomplete
+              @change="updateCurrentPool"
             ></v-select>
             <v-switch
               v-model="calculateLsi"
