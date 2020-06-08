@@ -258,7 +258,7 @@ export const actions = {
       //commit("SET_POOL_HISTORY", response.data);
       //commit("SET_TOTAL_POOL_HISTORY", response.headers["x-total-count"]);
       const response = await ParseService.getPoolHistoryPaginate(
-        page,
+        page - 1,
         perPage,
         state.currentPool.objectId
       )

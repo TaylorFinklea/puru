@@ -6,17 +6,6 @@
           >{{ currentPool.name }} - History</v-card-title
         >
       </v-col>
-      <v-col cols="3">
-        <v-text-field
-          :value="perPage"
-          label="Items per page"
-          type="number"
-          min="0"
-          max="15"
-          class="pa-6"
-          @input="perPage = parseInt($event, 10)"
-        ></v-text-field>
-      </v-col>
     </v-row>
     <v-data-table
       :headers="headers"
@@ -28,7 +17,7 @@
       :sort-by="['date']"
       :sort-desc="[true]"
       @click:row="clickReading"
-      @page-count="pageCount = $event"
+      @page-count="pageCount = perPage"
     >
       <template v-slot:item.lsi.value="{ item, value }">
         <v-chip v-if="value" light :color="getColor(value)">
@@ -124,20 +113,17 @@
         </v-chip>
       </template>
     </v-data-table>
-    <div class="text-center pt-2">
-      <v-pagination
-        v-model="page"
-        :length="Math.round(totalHistory / perPage)"
-      ></v-pagination>
-    </div>
     <v-data-table
       :headers="smallHeaders"
       :items="poolHistory"
+      :page.sync="page"
       :items-per-page="perPage"
+      hide-default-footer
       class="elevation-1 hidden-md-and-up"
       :sort-by="['date']"
       :sort-desc="[true]"
       @click:row="clickReading"
+      @page-count="pageCount = perPage"
     >
       <template v-slot:item.lsi.value="{ item, value }">
         <v-chip v-if="value" light :color="getColor(value)">
@@ -145,6 +131,26 @@
         </v-chip>
       </template>
     </v-data-table>
+    <v-pagination
+      v-model="page"
+      :length="pages"
+      @input="setPage"
+    ></v-pagination>
+    <v-row>
+      <v-col lg="10" md="9" sm="8" cols="12" class="hidden-xs-and-down"></v-col>
+      <v-col lg="2" md="3" sm="4" cols="12">
+        <v-text-field
+          v-model.number="perPage"
+          :value="perPage"
+          label="Items per page"
+          type="number"
+          min="0"
+          max="15"
+          class="pa-6"
+          @input="setPerPage"
+        ></v-text-field>
+      </v-col>
+    </v-row>
   </v-card>
 </template>
 <script lang="ts">
@@ -200,9 +206,15 @@ export default Vue.extend({
       this.perPage = Number(localStorage.getItem("histPerPage"))
     if (localStorage.getItem("histPage"))
       this.page = Number(localStorage.getItem("histPage"))
-    this.$store.dispatch("pool/fetchPoolHistory")
+    this.$store.dispatch("pool/fetchPaginatedPoolHistory", {
+      page: this.page,
+      perPage: this.perPage
+    })
   },
   computed: {
+    pages() {
+      return Math.ceil(this.totalHistory / this.perPage)
+    },
     ...mapState("pool", [
       "poolHistory",
       "chemicalConstants",

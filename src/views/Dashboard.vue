@@ -109,7 +109,7 @@ export default Vue.extend({
       localStorage.setItem("dashPerPage", this.perPage)
       this.$store.dispatch("pool/fetchPaginatedPoolHistory", {
         perPage: this.perPage,
-        page: 0
+        page: 1
       })
       //this.$forceUpdate()
     },
