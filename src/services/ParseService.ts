@@ -70,9 +70,15 @@ export default {
     query.descending("date")
     return await query.first()
   },
-  async getPoolHistoryPaginate(page: number, perPage: number) {
+  async getPoolHistoryPaginate(page: number, perPage: number, poolId: string) {
     const PoolHistory = Parse.Object.extend("PoolHistory")
     const query = new Parse.Query(PoolHistory)
+
+    const Pool = Parse.Object.extend("Pool")
+    const pointerToPool = new Pool()
+    pointerToPool.id = poolId
+
+    query.equalTo("pool", pointerToPool)
     query.limit(perPage)
     query.descending("date")
     query.skip(page * perPage)

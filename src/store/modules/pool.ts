@@ -7,6 +7,7 @@ export const namespaced = true
 
 export const state = {
   poolHistory: [{}],
+  paginatedPoolHistory: [{}],
   lastPoolReading: {
     values: {}
   },
@@ -204,6 +205,9 @@ export const mutations = {
   SET_POOL_HISTORY(state, poolHistory) {
     state.poolHistory = poolHistory
   },
+  SET_PAGINATED_POOL_HISTORY(state, poolHistory) {
+    state.poolHistory = poolHistory
+  },
   SET_LAST_POOL_READING(state, reading) {
     state.lastPoolReading = reading
   },
@@ -252,20 +256,30 @@ export const actions = {
       console.error(error)
     }
   },
-  async fetchPoolHistoryPaginate({ commit }, { page, perPage }) {
+  async fetchPoolHistoryPaginate({ commit, state }, { page, perPage }) {
     try {
       //const response = await PoolService.getPoolHistory(perPage, page);
       //commit("SET_POOL_HISTORY", response.data);
       //commit("SET_TOTAL_POOL_HISTORY", response.headers["x-total-count"]);
-      const response = await ParseService.getPoolHistoryPaginate(page, perPage)
+      const response = await ParseService.getPoolHistoryPaginate(
+        page,
+        perPage,
+        state.currentPool.objectId
+      )
       const poolHistory = []
       const length = response.length
       for (let i = 0; i < length; i++) {
-        poolHistory.push(response[i].toJSON())
+        const reading = response[i].toJSON()
+
+        // Get the pool object
+        const pool = await ParseService.getPool(reading.pool.objectId)
+        reading.pool = pool?.toJSON()
+
+        poolHistory.push(reading)
       }
 
-      commit("SET_POOL_HISTORY", poolHistory)
-      commit("SET_TOTAL_POOL_HISTORY", length)
+      commit("SET_PAGINATED_POOL_HISTORY", poolHistory)
+      //commit("SET_TOTAL_POOL_HISTORY", length)
     } catch (error) {
       console.error(error)
     }
