@@ -274,7 +274,7 @@ export const actions = {
         poolHistory.push(reading)
       }
 
-      commit("SET_POOL_HISTORY", poolHistory)
+      commit("SET_POOL_HISTORY", poolHistory.reverse())
       commit("SET_TOTAL_POOL_HISTORY", response.count)
     } catch (error) {
       console.error(error)
