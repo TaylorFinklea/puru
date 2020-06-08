@@ -308,7 +308,7 @@ export const actions = {
   },
   async fetchLastPoolReading({ commit, state, actions }) {
     try {
-      if (state.currentPool) {
+      if (localStorage.getItem("currentPool")) {
         const response = await ParseService.getLastPoolReading(
           state.currentPool.objectId
         )
@@ -467,8 +467,5 @@ export const getters = {
       }
     }
     return _.merge(emptyChems, state.chemicalConstants)
-  },
-  getAllPools: actions => {
-    return actions.fetchAllPools()
   }
 }

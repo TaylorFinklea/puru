@@ -132,9 +132,12 @@
       </template>
     </v-data-table>
     <v-pagination
+      class="pt-6"
       v-model="page"
       :length="pages"
       @input="setPage"
+      circle
+      total-visible="7"
     ></v-pagination>
     <v-row>
       <v-col lg="10" md="9" sm="8" cols="12" class="hidden-xs-and-down"></v-col>
@@ -145,9 +148,12 @@
           label="Items per page"
           type="number"
           min="0"
-          max="15"
-          class="pa-6"
+          max="50"
+          class="pa-6 pt-0"
           @input="setPerPage"
+          outlined
+          dense
+          filled
         ></v-text-field>
       </v-col>
     </v-row>

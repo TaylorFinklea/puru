@@ -18,6 +18,9 @@
             min="1"
             max="100"
             class="pa-6"
+            outlined
+            dense
+            filled
           ></v-text-field>
         </v-col>
       </v-row>
