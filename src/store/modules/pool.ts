@@ -280,14 +280,14 @@ export const actions = {
       console.error(error)
     }
   },
-  async fetchPoolHistory({ commit, state }) {
+  async fetchPoolHistory({ commit, state }, objectId) {
     try {
       //const response = await PoolService.getPoolHistory(perPage, page);
       //commit("SET_POOL_HISTORY", response.data);
       //commit("SET_TOTAL_POOL_HISTORY", response.headers["x-total-count"]);
-
+      console.log(objectId)
       const response = await ParseService.getPoolHistory(
-        state.currentPool.objectId
+        objectId ? objectId : state.currentPool.objectId
       )
       const poolHistory = []
       const length = response.length

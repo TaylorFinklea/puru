@@ -12,14 +12,15 @@
           <v-col cols="12" lg="4" sm="5">
             <v-select
               class="mx-4"
-              label="Pool"
-              placeholder="Select Pool"
+              label="Selected Pool"
+              placeholder="Select a Pool"
               required
               :items="pools"
               v-model="poolId"
               item-text="name"
               item-value="objectId"
               autocomplete
+              @change="updateCurrentPool"
             ></v-select>
             <v-switch
               v-model="calculateLsi"
@@ -509,6 +510,8 @@ export default {
       this.reading = this.createFreshReadingObject()
       this.reading.date = this.currentDate
       this.chemicals = _.cloneDeep(this.getEmptyReadingObject)
+      if (localStorage.getItem("currentPool"))
+        this.poolId = JSON.parse(localStorage.getItem("currentPool")).objectId
     }
   },
   computed: {
@@ -577,7 +580,12 @@ export default {
         errors.push("Required to calculate LSI")
       return errors
     },
-    ...mapState("pool", ["lastPoolReading", "lsiConstants", "pools"]),
+    ...mapState("pool", [
+      "lastPoolReading",
+      "lsiConstants",
+      "pools",
+      "poolHistory"
+    ]),
     ...mapGetters("pool", ["getEmptyReadingObject"])
   },
   watch: {
@@ -586,6 +594,9 @@ export default {
     }
   },
   methods: {
+    updateCurrentPool() {
+      this.$store.dispatch("pool/fetchPoolHistory", this.poolId)
+    },
     resetValidation() {
       this.$v.$reset()
     },
