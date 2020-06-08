@@ -2,7 +2,7 @@
   <v-container>
     <v-card>
       <v-card-title class="headline"
-        ><b>{{ currentPool.name }}</b> - Dashboard</v-card-title
+        >{{ currentPool.name }} - Pool Dashboard</v-card-title
       >
       <v-row>
         <v-col cols="12" md="6">

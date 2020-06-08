@@ -1,5 +1,8 @@
 <template>
   <v-card>
+    <v-card-title class="headline"
+      >{{ currentPool.name }} - History</v-card-title
+    >
     <v-data-table
       :headers="headers"
       :items="poolHistory"
@@ -171,7 +174,7 @@ export default Vue.extend({
     this.$store.dispatch("pool/fetchPoolHistory")
   },
   computed: {
-    ...mapState("pool", ["poolHistory", "chemicalConstants"])
+    ...mapState("pool", ["poolHistory", "chemicalConstants", "currentPool"])
   },
   methods: {
     clickReading(event) {
