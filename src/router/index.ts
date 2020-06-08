@@ -17,13 +17,8 @@ const routes: Array<RouteConfig> = [
       store
         .dispatch("pool/fetchLastPoolReading")
         .then(lastPoolReading => {
-          if (!lastPoolReading) {
-            //if (!store.currentPool)
-            store.dispatch("pool/fetchFirstPool").then(pool => {
-              if (!pool) next({ name: "reading-create" })
-              else next({ name: "home" })
-            })
-          } else {
+          if (!lastPoolReading) next({ name: "reading-create" })
+          else {
             routeTo.params.lastPoolReading = lastPoolReading
             next()
           }
