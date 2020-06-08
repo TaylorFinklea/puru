@@ -58,9 +58,15 @@ export default {
     poolHistory.set("objectId", poolReading.objectId)
     await poolHistory.destroy()
   },
-  async getLastPoolReading() {
+  async getLastPoolReading(poolId: string) {
     const PoolHistory = Parse.Object.extend("PoolHistory")
     const query = new Parse.Query(PoolHistory)
+
+    const Pool = Parse.Object.extend("Pool")
+    const pointerToPool = new Pool()
+    pointerToPool.id = poolId
+
+    query.equalTo("pool", pointerToPool)
     query.descending("date")
     return await query.first()
   },
@@ -73,9 +79,15 @@ export default {
     //query.withCount()
     return await query.find()
   },
-  async getPoolHistory() {
+  async getPoolHistory(poolId: string) {
     const PoolHistory = Parse.Object.extend("PoolHistory")
     const query = new Parse.Query(PoolHistory)
+
+    const Pool = Parse.Object.extend("Pool")
+    const pointerToPool = new Pool()
+    pointerToPool.id = poolId
+
+    query.equalTo("pool", pointerToPool)
     query.ascending("date")
     //query.withCount()
     return await query.find()
@@ -163,6 +175,11 @@ export default {
     const Pool = Parse.Object.extend("Pool")
     const query = new Parse.Query(Pool)
     return await query.find()
+  },
+  async getFirstPool() {
+    const Pool = Parse.Object.extend("Pool")
+    const query = new Parse.Query(Pool)
+    return await query.first()
   },
   //
   // USER

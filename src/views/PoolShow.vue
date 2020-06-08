@@ -12,7 +12,21 @@
       <v-icon>mdi-plus</v-icon>
     </v-btn>
     <v-card class="pa-2">
-      <v-card-title class="headline"><b>Pools</b></v-card-title>
+      <v-card-title class="headline">
+        <b>Pools</b>
+      </v-card-title>
+      <v-select
+        class="mx-4"
+        label="Selected Pool"
+        placeholder="Select A Pool"
+        required
+        :items="pools"
+        v-model="poolId"
+        item-text="name"
+        item-value="objectId"
+        autocomplete
+        @change="updateCurrentPool"
+      ></v-select>
       <v-card
         v-for="pool in pools"
         color="primary"
@@ -56,11 +70,11 @@
                 <v-card-title class="headline"
                   >Delete {{ pool.name.toUpperCase() }}?</v-card-title
                 >
-                <v-card-text
-                  >Are you sure that you want to delete
+                <v-card-text>
+                  Are you sure that you want to delete
                   <b>{{ pool.name.toUpperCase() }}</b
-                  >?</v-card-text
-                >
+                  >?
+                </v-card-text>
                 <v-card-actions>
                   <v-btn color="error" @click="deleteReading(pool.objectId)"
                     >YES</v-btn
@@ -83,19 +97,24 @@ import { mapState } from "vuex"
 export default Vue.extend({
   data() {
     return {
-      confirmDelete: false
+      confirmDelete: false,
+      poolId: null
     }
   },
   created() {
     this.$store.dispatch("pool/fetchAllPools")
+    this.poolId = this.currentPool.objectId
   },
   computed: {
-    ...mapState("pool", ["pools"])
+    ...mapState("pool", ["pools", "currentPool"])
   },
   methods: {
     deleteReading(objectId) {
       this.$store.dispatch("pool/deletePool", objectId)
       this.$router.push("pool-show")
+    },
+    updateCurrentPool() {
+      this.$store.dispatch("pool/fetchPool", this.poolId)
     }
   }
 })

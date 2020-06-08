@@ -13,7 +13,7 @@ export const state = {
   reading: {},
   lastPoolId: 0,
   pools: [],
-  //currentPool: {},
+  currentPool: null,
   totalHistory: 0,
   lsiConstants: {
     dataRange: [-3, 3],
@@ -182,11 +182,11 @@ export const state = {
 }
 
 export const mutations = {
-  //INITIALIZE_STORE(state) {
-  //  if (localStorage.getItem("currentPool")) {
-  //    state.currentPool = JSON.parse(localStorage.getItem("currentPool"))
-  //  }
-  //},
+  INITIALIZE_STORE(state, actions) {
+    if (localStorage.getItem("currentPool")) {
+      state.currentPool = JSON.parse(localStorage.getItem("currentPool"))
+    }
+  },
   ADD_READING(state, reading = {}) {
     state.poolHistory.push(reading)
   },
@@ -217,8 +217,10 @@ export const mutations = {
     state.reading = reading
   },
   SET_POOLS(state, pools) {
-    //localStorage.setItem("pools", JSON.stringify(pools))
     state.pools = pools
+  },
+  SET_CURRENT_POOL(state, pool) {
+    state.currentPool = pool
   }
 }
 
@@ -268,12 +270,15 @@ export const actions = {
       console.error(error)
     }
   },
-  async fetchPoolHistory({ commit }) {
+  async fetchPoolHistory({ commit, state }) {
     try {
       //const response = await PoolService.getPoolHistory(perPage, page);
       //commit("SET_POOL_HISTORY", response.data);
       //commit("SET_TOTAL_POOL_HISTORY", response.headers["x-total-count"]);
-      const response = await ParseService.getPoolHistory()
+
+      const response = await ParseService.getPoolHistory(
+        state.currentPool.objectId
+      )
       const poolHistory = []
       const length = response.length
       for (let i = 0; i < length; i++) {
@@ -291,21 +296,37 @@ export const actions = {
       console.error(error)
     }
   },
-  async fetchLastPoolReading({ commit }) {
+  async fetchLastPoolReading({ commit, state, actions }) {
     try {
-      //const response = await PoolService.getLastPoolReading();
-      //commit("SET_LAST_POOL_READING", response.data[0]);
-      const response = await ParseService.getLastPoolReading()
-      const newReading = response?.toJSON()
+      if (state.currentPool) {
+        const response = await ParseService.getLastPoolReading(
+          state.currentPool.objectId
+        )
+        const newReading = response?.toJSON()
 
-      // Get the pool object
-      const pool = await ParseService.getPool(newReading.pool.objectId)
-      newReading.pool = pool?.toJSON()
+        // Get the pool object
+        const pool = await ParseService.getPool(newReading.pool.objectId)
+        newReading.pool = pool?.toJSON()
 
-      commit("SET_LAST_POOL_READING", newReading)
-      //commit("SET_CURRENT_POOL", pool?.toJSON())
+        commit("SET_LAST_POOL_READING", newReading)
+        //commit("SET_CURRENT_POOL", pool?.toJSON())
 
-      return newReading
+        return newReading
+      } else {
+        const response = await ParseService.getLastPoolReading(
+          state.currentPool.objectId
+        )
+        const newReading = response?.toJSON()
+
+        // Get the pool object
+        const pool = await ParseService.getPool(newReading.pool.objectId)
+        newReading.pool = pool?.toJSON()
+
+        commit("SET_LAST_POOL_READING", newReading)
+        //commit("SET_CURRENT_POOL", pool?.toJSON())
+
+        return newReading
+      }
     } catch (error) {
       console.error(error)
     }
@@ -333,7 +354,7 @@ export const actions = {
   async addPool({ commit }, pool) {
     try {
       await ParseService.addPool(pool)
-      //commit("ADD_POOL", pool)
+      //commit("SET_CURRENT_POOL", pool)
     } catch (error) {
       console.error(error)
     }
@@ -342,7 +363,7 @@ export const actions = {
     try {
       //await PoolService.postPoolReading(reading);
       await ParseService.updatePool(pool)
-      //commit("UPDATE_POOL", pool)
+      //commit("SET_CURRENT_POOL", pool)
     } catch (error) {
       console.error(error)
     }
@@ -359,6 +380,8 @@ export const actions = {
   async fetchPool({ commit }, objectId: string) {
     try {
       const pool = await ParseService.getPool(objectId)
+      localStorage.setItem("currentPool", JSON.stringify(pool?.toJSON()))
+      commit("SET_CURRENT_POOL", pool?.toJSON())
       //commit("SET_CURRENT_POOL", pool?.toJSON())
       return pool?.toJSON()
     } catch (error) {
@@ -376,6 +399,17 @@ export const actions = {
       }
       commit("SET_POOLS", pools)
       return pools
+    } catch (error) {
+      console.error(error)
+    }
+  },
+  async fetchFirstPool({ commit }) {
+    try {
+      const pool = await ParseService.getFirstPool()
+      localStorage.setItem("currentPool", JSON.stringify(pool?.toJSON()))
+      commit("SET_CURRENT_POOL", pool?.toJSON())
+      //commit("SET_CURRENT_POOL", pool?.toJSON())
+      return pool?.toJSON()
     } catch (error) {
       console.error(error)
     }

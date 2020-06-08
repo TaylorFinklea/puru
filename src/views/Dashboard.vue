@@ -1,7 +1,9 @@
 <template>
   <v-container>
     <v-card>
-      <v-card-title class="headline">Dashboard</v-card-title>
+      <v-card-title class="headline"
+        ><b>{{ currentPool.name }}</b> - Dashboard</v-card-title
+      >
       <v-row>
         <v-col cols="12" md="6">
           <v-card>
@@ -50,7 +52,9 @@ export default Vue.extend({
     }
   },
   created() {
-    this.$store.dispatch("pool/fetchPoolHistory", { limit: this.limit })
+    this.$store.dispatch("pool/fetchPoolHistory", {
+      poolId: this.currentPool.objectId
+    })
   },
   computed: {
     chemicalHistory() {
@@ -73,7 +77,12 @@ export default Vue.extend({
     lsiHistory() {
       return this.getLsiHistory()
     },
-    ...mapState("pool", ["poolHistory", "totalHistory", "chemicalConstants"]),
+    ...mapState("pool", [
+      "poolHistory",
+      "totalHistory",
+      "chemicalConstants",
+      "currentPool"
+    ]),
     ...mapState(["perPage"])
   },
   methods: {
