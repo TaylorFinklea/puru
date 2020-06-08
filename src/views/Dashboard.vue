@@ -1,9 +1,26 @@
 <template>
   <v-container>
     <v-card>
-      <v-card-title class="headline"
-        >{{ currentPool.name }} - Pool Dashboard</v-card-title
-      >
+      <v-row>
+        <v-col cols="9">
+          <v-card-title class="headline"
+            >{{ currentPool.name }} - Pool Dashboard</v-card-title
+          >
+        </v-col>
+        <v-col cols="3">
+          <v-text-field
+            type="number"
+            v-model.number="perPage"
+            label="Number of Results"
+            placeholder="Number of Results"
+            @change="setPerPage"
+            @input="setPerPage"
+            min="1"
+            max="100"
+            class="pa-6"
+          ></v-text-field>
+        </v-col>
+      </v-row>
       <v-row>
         <v-col cols="12" md="6">
           <v-card>
@@ -19,7 +36,7 @@
           cols="12"
           md="6"
           v-for="chemical in chemicalHistory"
-          :key="chemical.abb"
+          :key="chemical.name + perPage"
         >
           <v-card>
             <GraphLineChemical :chemical="chemical" />
@@ -48,12 +65,15 @@ export default Vue.extend({
   },
   data() {
     return {
-      limit: 1
+      perPage: 10
     }
   },
   created() {
-    this.$store.dispatch("pool/fetchPoolHistory", {
-      poolId: this.currentPool.objectId
+    if (localStorage.getItem("dashPerPage"))
+      this.perPage = Number(localStorage.getItem("dashPerPage"))
+    this.$store.dispatch("pool/fetchPaginatedPoolHistory", {
+      perPage: this.perPage,
+      page: 0
     })
   },
   computed: {
@@ -82,10 +102,17 @@ export default Vue.extend({
       "totalHistory",
       "chemicalConstants",
       "currentPool"
-    ]),
-    ...mapState(["perPage"])
+    ])
   },
   methods: {
+    setPerPage() {
+      localStorage.setItem("dashPerPage", this.perPage)
+      this.$store.dispatch("pool/fetchPaginatedPoolHistory", {
+        perPage: this.perPage,
+        page: 0
+      })
+      //this.$forceUpdate()
+    },
     getTemperatureHistory() {
       const dates = _.map(this.poolHistory, `date`)
       const temperatures = _.map(this.poolHistory, `temperature`)

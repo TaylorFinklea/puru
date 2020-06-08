@@ -82,7 +82,7 @@ export default {
     query.limit(perPage)
     query.descending("date")
     query.skip(page * perPage)
-    //query.withCount()
+    query.withCount()
     return await query.find()
   },
   async getPoolHistory(poolId: string) {
