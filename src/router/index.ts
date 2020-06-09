@@ -201,6 +201,17 @@ const routes: Array<RouteConfig> = [
       import(/* webpackChunkName: "pool-show" */ "../views/PoolShow.vue")
   },
   {
+    path: "/calculator",
+    name: "calculator",
+    // route level code-splitting
+    // this generates a separate chunk (about.[hash].js) for this route
+    // which is lazy-loaded when the route is visited.
+    component: () =>
+      import(
+        /* webpackChunkName: "pool-show" */ "../views/ManualCalculator.vue"
+      )
+  },
+  {
     path: "/login",
     name: "login",
     // route level code-splitting
