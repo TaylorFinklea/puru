@@ -258,6 +258,7 @@ export default Vue.extend({
   methods: {
     resetValidation() {
       this.$v.$reset()
+      this.$v.$touch()
     }
   },
   computed: {
