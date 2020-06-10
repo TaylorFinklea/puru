@@ -41,7 +41,10 @@
     </v-row>
     <v-container
       class="pa-0"
-      v-if="!chemicalInRange(reading.value, reading.targetRange)"
+      v-if="
+        !chemicalInRange(reading.value, reading.targetRange) ||
+          reading.label === 'chlorine'
+      "
     >
       <RecommendChemical :reading="reading" :pool="pool" />
     </v-container>

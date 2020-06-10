@@ -8,7 +8,7 @@
           <v-card light :color="reading.colorLight">
             <v-card-text
               v-for="(rec, index) in recommendation"
-              :key="`recommend-${index}`"
+              :key="`recommend-${rec}-${index}`"
               class="title py-2 font-weight-bold black--text"
               >{{ rec }}</v-card-text
             >
@@ -118,7 +118,7 @@ export default Vue.extend({
 
       // Chlorine
       if (chemical === "chlorine") {
-        if (value <= low) {
+        if (value < low) {
           const treatment = this.chlorineIncreaseTable[
             this.chlorineSelectedPercent
           ]
@@ -137,7 +137,7 @@ export default Vue.extend({
             " of " +
             this.chlorineSelectedPercent +
             "% chlorine"
-        } else {
+        } else if (value > high) {
           let unit = this.chlorineDecreaseTreatment.unit
           const difference = value - high
           amount =
@@ -155,6 +155,31 @@ export default Vue.extend({
             unit +
             " of Sodium Thiosulfate 5-Hydrate (100%)"
         }
+        // calculate chlorine shock
+        const shockTreatment = this.chlorineIncreaseTable[
+          this.chlorineSelectedPercent
+        ]
+        let shockUnit = shockTreatment.unit
+        let shockAmount = 0
+        const shockDifference = 30 - value
+
+        shockAmount =
+          this.volumeBy500 * shockTreatment.amountPer500 * shockDifference
+        ;[shockAmount, shockUnit] = this.convertUnits(shockAmount, shockUnit)
+
+        recommendation[1] = ""
+
+        recommendation[2] = "To shock your pool to 30 PPM:"
+
+        recommendation[3] =
+          "Add " +
+          shockAmount.toFixed(2) +
+          " " +
+          shockUnit +
+          " of " +
+          this.chlorineSelectedPercent +
+          "% chlorine"
+
         // PH
       } else if (chemical === "ph") {
         if (value <= low) {

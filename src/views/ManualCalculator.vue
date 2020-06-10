@@ -171,9 +171,7 @@
         <v-container v-if="reading.pool.gallons">
           <ChemicalReportCard
             v-for="read in recordedChemicals"
-            :key="
-              `${read.name}_${reading.pool.gallons}gal_${reading.pool.temperature}_temp`
-            "
+            :key="`${read.name}_${reading.pool.gallons}gal_${read.value}`"
             :reading="read"
             :pool="reading.pool"
           />
