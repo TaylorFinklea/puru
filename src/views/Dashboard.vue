@@ -2,26 +2,24 @@
   <v-container>
     <v-card>
       <v-row>
-        <v-col cols="9">
+        <v-col cols="12" md="9">
           <v-card-title class="headline"
             >{{ currentPool.name }} - Pool Dashboard</v-card-title
           >
         </v-col>
-        <v-col cols="3">
-          <v-text-field
-            type="number"
+        <v-col cols="12" md="3">
+          <v-select
             v-model.number="perPage"
-            label="Number of Results"
-            placeholder="Number of Results"
-            @change="setPerPage"
+            :items="perPageItems"
             @input="setPerPage"
-            min="1"
-            max="100"
-            class="pa-6"
             outlined
             dense
             filled
-          ></v-text-field>
+            class="pa-6 pt-0"
+            label="Number of Results"
+            placeholder="Number of Results"
+            type="number"
+          ></v-select>
         </v-col>
       </v-row>
       <v-row>
@@ -80,6 +78,15 @@ export default Vue.extend({
     })
   },
   computed: {
+    perPageItems() {
+      const items = []
+      for (let i = 1; i <= 5; i++) {
+        items.push(i * 5)
+      }
+      items.push(50)
+      items.push(100)
+      return items
+    },
     chemicalHistory() {
       const chems = {}
       for (const chemical of _.keys(this.chemicalConstants)) {
