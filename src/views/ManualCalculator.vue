@@ -12,102 +12,102 @@
       <v-row>
         <v-col class="px-10 py-0" cols="6" md="3">
           <v-text-field
-            v-model.number="reading.values.chlorine.value"
+            v-model.number="chemicals.chlorine.value"
             type="number"
-            :step="reading.values.chlorine.step"
-            :label="reading.values.chlorine.abb"
-            :placeholder="reading.values.chlorine.name"
-            :color="reading.values.chlorine.colorPrimary"
-            @change="reading.values.chlorine.recorded = true"
+            :step="chemicals.chlorine.step"
+            :label="chemicals.chlorine.abb"
+            :placeholder="chemicals.chlorine.name"
+            :color="chemicals.chlorine.colorPrimary"
+            @change="chemicals.chlorine.recorded = true"
             @blur="$v.$touch()"
           ></v-text-field>
         </v-col>
         <v-col class="px-10 py-0" cols="6" md="3">
           <v-text-field
-            v-model.number="reading.values.combinedChlorine.value"
+            v-model.number="chemicals.combinedChlorine.value"
             type="number"
-            :step="reading.values.combinedChlorine.step"
-            :label="reading.values.combinedChlorine.abb"
-            :placeholder="reading.values.combinedChlorine.name"
-            :color="reading.values.combinedChlorine.colorPrimary"
-            @change="reading.values.combinedChlorine.recorded = true"
+            :step="chemicals.combinedChlorine.step"
+            :label="chemicals.combinedChlorine.abb"
+            :placeholder="chemicals.combinedChlorine.name"
+            :color="chemicals.combinedChlorine.colorPrimary"
+            @change="chemicals.combinedChlorine.recorded = true"
             @blur="$v.$touch()"
           ></v-text-field>
         </v-col>
         <v-col class="px-10 py-0" cols="6" md="3">
           <v-text-field
-            v-model.number="reading.values.ph.value"
+            v-model.number="chemicals.ph.value"
             type="number"
-            :step="reading.values.ph.step"
-            :label="reading.values.ph.abb"
+            :step="chemicals.ph.step"
+            :label="chemicals.ph.abb"
             :error-messages="phErrors"
-            :placeholder="reading.values.ph.name"
-            :color="reading.values.ph.colorPrimary"
-            @change="reading.values.ph.recorded = true"
+            :placeholder="chemicals.ph.name"
+            :color="chemicals.ph.colorPrimary"
+            @change="chemicals.ph.recorded = true"
             @blur="$v.$touch()"
           ></v-text-field>
         </v-col>
         <v-col class="px-10 py-0" cols="6" md="3">
           <v-text-field
-            v-model.number="reading.values.cyanuric.value"
+            v-model.number="chemicals.cyanuric.value"
             type="number"
-            :step="reading.values.cyanuric.step"
-            :label="reading.values.cyanuric.abb"
+            :step="chemicals.cyanuric.step"
+            :label="chemicals.cyanuric.abb"
             :error-messages="cyanuricErrors"
-            :placeholder="reading.values.cyanuric.name"
-            :color="reading.values.cyanuric.colorPrimary"
-            @change="reading.values.cyanuric.recorded = true"
+            :placeholder="chemicals.cyanuric.name"
+            :color="chemicals.cyanuric.colorPrimary"
+            @change="chemicals.cyanuric.recorded = true"
             @blur="$v.$touch()"
           ></v-text-field>
         </v-col>
         <v-col class="px-10 py-0" cols="6" md="3">
           <v-text-field
-            v-model.number="reading.values.alkalinity.value"
+            v-model.number="chemicals.alkalinity.value"
             type="number"
-            :step="reading.values.alkalinity.step"
-            :label="reading.values.alkalinity.abb"
+            :step="chemicals.alkalinity.step"
+            :label="chemicals.alkalinity.abb"
             :error-messages="alkalinityErrors"
-            :placeholder="reading.values.alkalinity.name"
-            :color="reading.values.alkalinity.colorPrimary"
-            @change="reading.values.alkalinity.recorded = true"
+            :placeholder="chemicals.alkalinity.name"
+            :color="chemicals.alkalinity.colorPrimary"
+            @change="chemicals.alkalinity.recorded = true"
             @blur="$v.$touch()"
           ></v-text-field>
         </v-col>
         <v-col class="px-10 py-0" cols="6" md="3">
           <v-text-field
-            v-model.number="reading.values.calciumHardness.value"
+            v-model.number="chemicals.calciumHardness.value"
             type="number"
-            :step="reading.values.calciumHardness.step"
-            :label="reading.values.calciumHardness.abb"
+            :step="chemicals.calciumHardness.step"
+            :label="chemicals.calciumHardness.abb"
             :error-messages="calciumHardnessErrors"
-            :placeholder="reading.values.calciumHardness.name"
-            :color="reading.values.calciumHardness.colorPrimary"
-            @change="reading.values.calciumHardness.recorded = true"
+            :placeholder="chemicals.calciumHardness.name"
+            :color="chemicals.calciumHardness.colorPrimary"
+            @change="chemicals.calciumHardness.recorded = true"
             @blur="$v.$touch()"
           ></v-text-field>
         </v-col>
         <v-col class="px-10 py-0" cols="6" md="3">
           <v-text-field
-            v-model.number="reading.values.sodium.value"
+            v-model.number="chemicals.sodium.value"
             type="number"
-            :step="reading.values.sodium.step"
-            :label="reading.values.sodium.abb"
-            :placeholder="reading.values.sodium.name"
-            :color="reading.values.sodium.colorPrimary"
-            @change="reading.values.sodium.recorded = true"
+            :step="chemicals.sodium.step"
+            :label="chemicals.sodium.abb"
+            :placeholder="chemicals.sodium.name"
+            :color="chemicals.sodium.colorPrimary"
+            @change="chemicals.sodium.recorded = true"
             @blur="$v.$touch()"
           ></v-text-field>
         </v-col>
         <v-col class="px-10 py-0" cols="6" md="3">
           <v-text-field
-            v-model.number="reading.values.tds.value"
+            v-model.number="chemicals.tds.value"
             type="number"
-            :step="reading.values.tds.step"
-            :label="reading.values.tds.abb"
+            :step="chemicals.tds.step"
+            :label="chemicals.tds.abb"
             :error-messages="tdsErrors"
-            :placeholder="reading.values.tds.name"
-            :color="reading.values.tds.colorPrimary"
-            @change="reading.values.tds.recorded = true"
+            :placeholder="chemicals.tds.name"
+            :color="chemicals.tds.colorPrimary"
+            @change="chemicals.tds.recorded = true"
             @blur="$v.$touch()"
           ></v-text-field>
         </v-col>
@@ -163,15 +163,21 @@
     <v-card class="mt-10">
       <v-card-title class="headline">Report</v-card-title>
       <v-container class="px-5 pb-5">
-        <LsiReport v-if="calculateLsi" :value="lsiValue" class="px-16" />
-        <ChemicalReportCard
-          v-for="read in reading.values"
-          :key="
-            `${read.name}_${reading.pool.gallons}gal_${reading.pool.temperature}_temp`
-          "
-          :reading="read"
-          :pool="reading.pool"
+        <LsiReport
+          v-if="calculateLsi && lsiValue"
+          :value="lsiValue"
+          class="px-16"
         />
+        <v-container v-if="reading.pool.gallons">
+          <ChemicalReportCard
+            v-for="read in recordedChemicals"
+            :key="
+              `${read.name}_${reading.pool.gallons}gal_${reading.pool.temperature}_temp`
+            "
+            :reading="read"
+            :pool="reading.pool"
+          />
+        </v-container>
       </v-container>
     </v-card>
   </v-container>
@@ -195,6 +201,7 @@ export default Vue.extend({
   data() {
     return {
       calculateLsi: true,
+      chemicals: {},
       reading: {
         temperature: null,
         pool: {
@@ -206,28 +213,36 @@ export default Vue.extend({
         },
         values: {
           chlorine: {
-            value: null
+            value: null,
+            recorded: false
           },
           combinedChlorine: {
-            value: null
+            value: null,
+            recorded: false
           },
           ph: {
-            value: null
+            value: null,
+            recorded: false
           },
           cyanuric: {
-            value: null
+            value: null,
+            recorded: false
           },
           alkalinity: {
-            value: null
+            value: null,
+            recorded: false
           },
           calciumHardness: {
-            value: null
+            value: null,
+            recorded: false
           },
           sodium: {
-            value: null
+            value: null,
+            recorded: false
           },
           tds: {
-            value: null
+            value: null,
+            recorded: false
           }
         }
       }
@@ -238,7 +253,7 @@ export default Vue.extend({
     LsiReport
   },
   created() {
-    this.reading.values = _.merge(this.reading.values, this.chemicalConstants)
+    this.chemicals = _.merge(this.reading.values, this.chemicalConstants)
   },
   methods: {
     resetValidation() {
@@ -246,19 +261,24 @@ export default Vue.extend({
     }
   },
   computed: {
+    recordedChemicals() {
+      return _.pickBy(this.chemicals, "recorded")
+    },
     formattedDate() {
       return moment({}).format("dddd, MMMM Do YYYY")
     },
 
     lsiValue() {
-      return Number(this.lsi(this.reading, this.reading.values))
-    },
-    dateErrors() {
-      const errors = []
-      if (!this.$v.reading.date.$dirty) return errors
-      !this.$v.reading.date.isUnique &&
-        errors.push("There is already a reading on this date")
-      return errors
+      if (
+        this.chemicals.ph.value &&
+        this.chemicals.cyanuric.value &&
+        this.chemicals.alkalinity.value &&
+        this.chemicals.calciumHardness.value &&
+        this.chemicals.tds.value &&
+        this.reading.temperature
+      )
+        return Number(this.lsi(this.reading, this.reading.values))
+      else return null
     },
     gallonErrors() {
       const errors = []
@@ -277,45 +297,44 @@ export default Vue.extend({
     phErrors() {
       const errors = []
       if (!this.calculateLsi) return []
-      if (!this.$v.reading.values.ph.$dirty) return []
-      if (!this.$v.reading.values.ph.$invalid) return errors
-      !this.$v.reading.values.ph.required &&
-        errors.push("Required to calculate LSI")
+      if (!this.$v.chemicals.ph.$dirty) return []
+      if (!this.$v.chemicals.ph.$invalid) return errors
+      !this.$v.chemicals.ph.required && errors.push("Required to calculate LSI")
       return errors
     },
     cyanuricErrors() {
       const errors = []
       if (!this.calculateLsi) return []
-      if (!this.$v.reading.values.cyanuric.$dirty) return []
-      if (!this.$v.reading.values.cyanuric.$invalid) return errors
-      !this.$v.reading.values.cyanuric.required &&
+      if (!this.$v.chemicals.cyanuric.$dirty) return []
+      if (!this.$v.chemicals.cyanuric.$invalid) return errors
+      !this.$v.chemicals.cyanuric.required &&
         errors.push("Required to calculate LSI")
       return errors
     },
     alkalinityErrors() {
       const errors = []
       if (!this.calculateLsi) return []
-      if (!this.$v.reading.values.alkalinity.$dirty) return []
-      if (!this.$v.reading.values.alkalinity.$invalid) return errors
-      !this.$v.reading.values.alkalinity.required &&
+      if (!this.$v.chemicals.alkalinity.$dirty) return []
+      if (!this.$v.chemicals.alkalinity.$invalid) return errors
+      !this.$v.chemicals.alkalinity.required &&
         errors.push("Required to calculate LSI")
       return errors
     },
     calciumHardnessErrors() {
       const errors = []
       if (!this.calculateLsi) return []
-      if (!this.$v.reading.values.calciumHardness.$dirty) return []
-      if (!this.$v.reading.values.calciumHardness.$invalid) return errors
-      !this.$v.reading.values.calciumHardness.required &&
+      if (!this.$v.chemicals.calciumHardness.$dirty) return []
+      if (!this.$v.chemicals.calciumHardness.$invalid) return errors
+      !this.$v.chemicals.calciumHardness.required &&
         errors.push("Required to calculate LSI")
       return errors
     },
     tdsErrors() {
       const errors = []
       if (!this.calculateLsi) return []
-      if (!this.$v.reading.values.tds.$dirty) return []
-      if (!this.$v.reading.values.tds.$invalid) return errors
-      !this.$v.reading.values.tds.required &&
+      if (!this.$v.chemicals.tds.$dirty) return []
+      if (!this.$v.chemicals.tds.$invalid) return errors
+      !this.$v.chemicals.tds.required &&
         errors.push("Required to calculate LSI")
       return errors
     },
@@ -332,42 +351,42 @@ export default Vue.extend({
         gallons: {
           required
         }
+      }
+    },
+    chemicals: {
+      ph: {
+        value: {
+          required: requiredIf(function() {
+            return this.calculateLsi
+          })
+        }
       },
-      values: {
-        ph: {
-          value: {
-            required: requiredIf(function() {
-              return this.calculateLsi
-            })
-          }
-        },
-        cyanuric: {
-          value: {
-            required: requiredIf(function() {
-              return this.calculateLsi
-            })
-          }
-        },
-        alkalinity: {
-          value: {
-            required: requiredIf(function() {
-              return this.calculateLsi
-            })
-          }
-        },
-        calciumHardness: {
-          value: {
-            required: requiredIf(function() {
-              return this.calculateLsi
-            })
-          }
-        },
-        tds: {
-          value: {
-            required: requiredIf(function() {
-              return this.calculateLsi
-            })
-          }
+      cyanuric: {
+        value: {
+          required: requiredIf(function() {
+            return this.calculateLsi
+          })
+        }
+      },
+      alkalinity: {
+        value: {
+          required: requiredIf(function() {
+            return this.calculateLsi
+          })
+        }
+      },
+      calciumHardness: {
+        value: {
+          required: requiredIf(function() {
+            return this.calculateLsi
+          })
+        }
+      },
+      tds: {
+        value: {
+          required: requiredIf(function() {
+            return this.calculateLsi
+          })
         }
       }
     }

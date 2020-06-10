@@ -7,8 +7,6 @@ export default Vue.extend({
     lsi(reading, chemicals) {
       // need to add logic to only calculate if all of these values are present
       // otherwise it should return false
-      console.log(reading)
-      console.log(chemicals)
       let tempIndex = null
       let calIndex = null
       let alkIndex = null
