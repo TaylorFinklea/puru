@@ -11,8 +11,12 @@
               required
               label="Name"
               type="text"
+              :error-messages="nameErrors"
               placeholder="Pool Name"
+              @blur="$v.pool.name.$touch()"
               class="mx-4"
+              counter
+              maxlength="24"
             ></v-text-field>
             <v-text-field
               v-model.number="pool.gallons"
@@ -23,11 +27,15 @@
               placeholder="Gallons"
               @blur="$v.pool.gallons.$touch()"
               class="mx-4"
+              counter
+              maxlength="15"
             ></v-text-field>
             <v-select
               :items="finishes"
               label="Finish"
               placeholder="Pool Finish"
+              :error-messages="finishErrors"
+              @blur="$v.pool.finish.$touch()"
               class="mx-4"
               v-model="pool.finish"
             ></v-select>
@@ -274,7 +282,7 @@
 
 <script>
 // @ is an alias to /src
-import { required } from "vuelidate/lib/validators"
+import { required, minLength, maxLength } from "vuelidate/lib/validators"
 //import * as _ from "lodash"
 
 export default {
@@ -304,7 +312,16 @@ export default {
   },
   validations: {
     pool: {
+      name: {
+        required,
+        minLength: minLength(2),
+        maxLength: maxLength(24)
+      },
       gallons: {
+        required,
+        maxLength: maxLength(15)
+      },
+      finish: {
         required
       }
     }
@@ -317,10 +334,25 @@ export default {
     }
   },
   computed: {
+    nameErrors() {
+      const errors = []
+      if (!this.$v.pool.name.$dirty) return errors
+      !this.$v.pool.name.required && errors.push("Required")
+      !this.$v.pool.name.minLength && errors.push("Minimum Length 2 Characters")
+      !this.$v.pool.name.maxLength && errors.push("Maximum Length Exceeded")
+      return errors
+    },
     gallonsErrors() {
       const errors = []
       if (!this.$v.pool.gallons.$dirty) return errors
-      !this.$v.pool.gallons.required && errors.push("Password Required")
+      !this.$v.pool.gallons.required && errors.push("Required")
+      !this.$v.pool.gallons.maxLength && errors.push("Maximum Length Exceeded")
+      return errors
+    },
+    finishErrors() {
+      const errors = []
+      if (!this.$v.pool.finish.$dirty) return errors
+      !this.$v.pool.finish.required && errors.push("Required")
       return errors
     }
   },
