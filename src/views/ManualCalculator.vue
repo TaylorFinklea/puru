@@ -166,7 +166,7 @@
         <LsiReport
           v-if="calculateLsi && lsiValue"
           :value="lsiValue"
-          class="px-16"
+          class="px-14"
         />
         <v-container v-if="reading.pool.gallons">
           <ChemicalReportCard
@@ -174,6 +174,7 @@
             :key="`${read.name}_${reading.pool.gallons}gal_${read.value}`"
             :reading="read"
             :pool="reading.pool"
+            class="mx-3"
           />
         </v-container>
       </v-container>
