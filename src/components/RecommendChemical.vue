@@ -94,7 +94,7 @@ export default Vue.extend({
       alkalinityDecreaseMuriaticAcid: { amountPer500: 1.28, unit: "fl oz" },
       alkalinityDecreaseDryAcid: { amountPer500: 1.712, unit: "oz" },
       calciumHardnessIncreaseTreatment: { amountPer500: 0.961, unit: "oz" },
-      sodiumIncreaseTreatment: { amountPer500: 1001.6, unit: "oz" }
+      sodiumIncreaseTreatment: { amountPer500: 100.16, unit: "oz" }
     }
   },
 
