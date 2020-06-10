@@ -51,6 +51,14 @@
         </v-tooltip>
         <v-tooltip bottom>
           <template v-slot:activator="{ on }">
+            <v-btn v-on="on" :to="{ name: 'calculator' }" icon>
+              <v-icon>mdi-calculator</v-icon>
+            </v-btn>
+          </template>
+          <span>Manual Calculator</span>
+        </v-tooltip>
+        <v-tooltip bottom>
+          <template v-slot:activator="{ on }">
             <v-btn v-on="on" @click="toggleTheme" icon>
               <v-icon>mdi-invert-colors</v-icon>
             </v-btn>
