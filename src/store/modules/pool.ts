@@ -201,11 +201,15 @@ export const actions = {
       console.error(error)
     }
   },
-  async fetchPaginatedPoolHistory({ commit, state }, { page, perPage }) {
+  async fetchPaginatedPoolHistory(
+    { commit, state, dispatch },
+    { page, perPage }
+  ) {
     try {
       //const response = await PoolService.getPoolHistory(perPage, page);
       //commit("SET_POOL_HISTORY", response.data);
       //commit("SET_TOTAL_POOL_HISTORY", response.headers["x-total-count"]);
+      dispatch("loading/startLoading", null, { root: true })
       const response = await ParseService.getPoolHistoryPaginate(
         page - 1,
         perPage,
@@ -227,6 +231,8 @@ export const actions = {
       commit("SET_TOTAL_POOL_HISTORY", response.count)
     } catch (error) {
       console.error(error)
+    } finally {
+      dispatch("loading/stopLoading", null, { root: true })
     }
   },
   async fetchPoolHistory({ commit, state }, objectId) {
