@@ -188,11 +188,11 @@
           </v-col>
         </v-row>
         <v-card-actions>
+          <v-btn color="error" to="/">Cancel</v-btn>
+          <v-spacer></v-spacer>
           <v-btn :disabled="$v.invalid" type="submit" color="primary"
             >Submit</v-btn
           >
-          <v-spacer></v-spacer>
-          <v-btn color="error" to="/">Cancel</v-btn>
         </v-card-actions>
       </v-form>
     </v-card>
@@ -383,10 +383,6 @@
           </v-col>
         </v-row>
         <v-card-actions>
-          <v-btn :disabled="$v.$invalid" type="submit" color="primary"
-            >Submit</v-btn
-          >
-          <v-spacer></v-spacer>
           <v-btn
             color="error"
             :to="{
@@ -394,6 +390,10 @@
               params: { objectId: reading.objectId }
             }"
             >Cancel</v-btn
+          >
+          <v-spacer></v-spacer>
+          <v-btn :disabled="$v.$invalid" type="submit" color="primary"
+            >Submit</v-btn
           >
         </v-card-actions>
       </v-form>
