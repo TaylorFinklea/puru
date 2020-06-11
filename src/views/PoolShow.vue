@@ -27,10 +27,20 @@
         autocomplete
         @change="updateCurrentPool"
       ></v-select>
+      <v-snackbar
+        v-model="deleteSnackbar"
+        color="error"
+        multi-line
+        top
+        :timeout="10000"
+      >
+        {{ deleteError }}
+        <v-btn dark text @click="deleteSnackbar = false">Close</v-btn>
+      </v-snackbar>
       <v-card
         v-for="pool in pools"
         color="primary"
-        :key="pool.objectId"
+        :key="`${pool.objectId}_${pendingPoolDelete.name}`"
         class="ma-4"
       >
         <v-container class="d-flex justify-space-between pa-0">
@@ -55,11 +65,7 @@
             </v-tooltip>
             <v-tooltip bottom>
               <template v-slot:activator="{ on }">
-                <v-btn
-                  v-on="on"
-                  class="mr-4"
-                  @click.stop="confirmDelete = true"
-                >
+                <v-btn v-on="on" class="mr-4" @click.stop="pendingDelete(pool)">
                   <v-icon>mdi-delete</v-icon>
                 </v-btn>
               </template>
@@ -68,19 +74,22 @@
             <v-dialog v-model="confirmDelete" max-width="300">
               <v-card>
                 <v-card-title class="headline"
-                  >Delete {{ pool.name.toUpperCase() }}?</v-card-title
+                  >Delete
+                  {{ pendingPoolDelete.name.toUpperCase() }}?</v-card-title
                 >
                 <v-card-text>
                   Are you sure that you want to delete
-                  <b>{{ pool.name.toUpperCase() }}</b
+                  <b>{{ pendingPoolDelete.name.toUpperCase() }}</b
                   >?
                 </v-card-text>
                 <v-card-actions>
-                  <v-btn color="error" @click="deleteReading(pool.objectId)"
+                  <v-btn
+                    color="error"
+                    @click="deleteReading(pendingPoolDelete.objectId)"
                     >YES</v-btn
                   >
                   <v-spacer></v-spacer>
-                  <v-btn color="info" @click="confirmDelete = false">NO</v-btn>
+                  <v-btn color="info" @click="stopPendingDelete()">NO</v-btn>
                 </v-card-actions>
               </v-card>
             </v-dialog>
@@ -98,7 +107,11 @@ export default Vue.extend({
   data() {
     return {
       confirmDelete: false,
-      poolId: null
+      pendingPoolDelete: { name: "", objectId: "" },
+      poolId: null,
+      deleteError:
+        "This pool has readings associated with it, delete or move readings to another pool",
+      deleteSnackbar: false
     }
   },
   created() {
@@ -106,12 +119,34 @@ export default Vue.extend({
     this.poolId = this.currentPool.objectId
   },
   computed: {
-    ...mapState("pool", ["pools", "currentPool"])
+    ...mapState("pool", ["pools", "currentPool", "poolHistory"])
   },
   methods: {
-    deleteReading(objectId) {
-      this.$store.dispatch("pool/deletePool", objectId)
-      this.$router.push("pool-show")
+    pendingDelete(pool) {
+      this.pendingPoolDelete = pool
+      this.confirmDelete = true
+    },
+    stopPendingDelete() {
+      this.pendingPoolDelete = { name: "", objectId: "" }
+      this.confirmDelete = false
+    },
+    async deleteReading(objectId) {
+      const history = await this.$store.dispatch(
+        "pool/fetchPoolHistory",
+        objectId
+      )
+      if (history.length === 0) {
+        await this.$store.dispatch("pool/deletePool", objectId)
+        this.pendingPoolDelete = { name: "", objectId: "" }
+        this.confirmDelete = false
+        // NEED TO RERENDER COMPONENTS
+
+        //this.$router.push({ name: "pool-show" })
+      } else {
+        this.pendingPoolDelete = { name: "", objectId: "" }
+        this.confirmDelete = false
+        this.deleteSnackbar = true
+      }
     },
     updateCurrentPool() {
       this.$store.dispatch("pool/fetchPool", this.poolId)

@@ -250,6 +250,7 @@ export const actions = {
       }
       commit("SET_POOL_HISTORY", poolHistory)
       commit("SET_TOTAL_POOL_HISTORY", length)
+      return poolHistory
     } catch (error) {
       console.error(error)
     }
