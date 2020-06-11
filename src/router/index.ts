@@ -253,6 +253,7 @@ const router = new VueRouter({
 })
 
 router.beforeEach((routeTo, routeFrom, next) => {
+  store.dispatch("loading/startLoading")
   if (routeTo.name != "login") {
     if (routeTo.name != "register") {
       if (!localStorage.getItem("Parse/purucalc/currentUser"))
@@ -271,8 +272,8 @@ router.beforeResolve((routeTo, routeFrom, next) => {
   next()
 })
 
-//router.afterEach(() => {
-//
-//})
+router.afterEach(() => {
+  store.dispatch("loading/stopLoading")
+})
 
 export default router

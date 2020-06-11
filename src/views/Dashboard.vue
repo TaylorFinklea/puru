@@ -72,10 +72,13 @@ export default Vue.extend({
   created() {
     if (localStorage.getItem("dashPerPage"))
       this.perPage = Number(localStorage.getItem("dashPerPage"))
-    this.$store.dispatch("pool/fetchPaginatedPoolHistory", {
-      perPage: this.perPage,
-      page: 1
-    })
+    this.$store.dispatch("loading/startLoading")
+    this.$store
+      .dispatch("pool/fetchPaginatedPoolHistory", {
+        perPage: this.perPage,
+        page: 1
+      })
+      .then(this.$store.dispatch("loading/stopLoading"))
   },
   computed: {
     perPageItems() {
