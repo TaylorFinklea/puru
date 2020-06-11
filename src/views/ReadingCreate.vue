@@ -7,11 +7,16 @@
         ref="newReadingForm"
         v-if="!editMode"
         @submit.prevent="createReading"
+        class="mx-4"
       >
+        <v-switch
+          v-model="calculateLsi"
+          label="Calculate LSI"
+          @change="resetValidation"
+        ></v-switch>
         <v-row>
-          <v-col cols="12" lg="4" sm="5">
+          <v-col cols="12" md="4">
             <v-select
-              class="mx-4"
               label="Selected Pool"
               placeholder="Select a Pool"
               required
@@ -20,14 +25,11 @@
               item-text="name"
               item-value="objectId"
               autocomplete
+              prepend-icon="mdi-pool"
               @change="updateCurrentPool"
             ></v-select>
-            <v-switch
-              v-model="calculateLsi"
-              class="mx-4"
-              label="Calculate LSI"
-              @change="resetValidation"
-            ></v-switch>
+          </v-col>
+          <v-col cols="12" md="4">
             <v-menu
               ref="menu"
               v-model="menu"
@@ -38,7 +40,6 @@
             >
               <template v-slot:activator="{ on }">
                 <v-text-field
-                  class="mx-4"
                   v-model="reading.date"
                   label="Reading Date"
                   prepend-icon="mdi-calendar"
@@ -50,7 +51,6 @@
                 ></v-text-field>
               </template>
               <v-date-picker
-                class="mx-4"
                 ref="picker"
                 v-model="reading.date"
                 :max="new Date().toISOString().substr(0, 10)"
@@ -58,8 +58,9 @@
                 @change="save"
               ></v-date-picker>
             </v-menu>
+          </v-col>
+          <v-col cols="12" md="4">
             <v-text-field
-              class="mx-4"
               type="number"
               step=".1"
               v-model.number="reading.temperature"
@@ -69,123 +70,140 @@
               placeholder="Pool Temperature"
               @blur="$v.reading.temperature.$touch()"
             ></v-text-field>
-            <v-text-field
-              class="mx-4"
-              v-model.number="chemicals.chlorine.value"
-              type="number"
-              :step="chemicals.chlorine.step"
-              :label="chemicals.chlorine.abb"
-              prepend-icon="mdi-circle-double"
-              :placeholder="chemicals.chlorine.name"
-              :color="chemicals.chlorine.colorPrimary"
-              @change="chemicals.chlorine.recorded = true"
-            ></v-text-field>
-            <v-text-field
-              class="mx-4"
-              v-model.number="chemicals.combinedChlorine.value"
-              type="number"
-              :step="chemicals.combinedChlorine.step"
-              :label="chemicals.combinedChlorine.abb"
-              prepend-icon="mdi-circle-double"
-              :placeholder="chemicals.combinedChlorine.name"
-              :color="chemicals.combinedChlorine.colorPrimary"
-              @change="chemicals.combinedChlorine.recorded = true"
-            ></v-text-field>
-            <v-row>
-              <v-col>
-                <v-text-field
-                  class="mx-4"
-                  v-model.number="chemicals.ph.value"
-                  type="number"
-                  :step="chemicals.ph.step"
-                  :label="chemicals.ph.abb"
-                  :error-messages="phErrors"
-                  prepend-icon="mdi-circle-double"
-                  :placeholder="chemicals.ph.name"
-                  :color="chemicals.ph.colorPrimary"
-                  @change="chemicals.ph.recorded = true"
-                  @blur="$v.chemicals.ph.$touch()"
-                ></v-text-field>
-              </v-col>
-              <v-col>
-                <v-text-field
-                  class="mx-4"
-                  type="number"
-                  step="1"
-                  v-model.number="phReagent"
-                  label="pH Reagent"
-                  prepend-icon="mdi-water"
-                  placeholder="Drops"
-                ></v-text-field>
-              </v-col>
-            </v-row>
-            <v-text-field
-              class="mx-4"
-              v-model.number="chemicals.cyanuric.value"
-              type="number"
-              :step="chemicals.cyanuric.step"
-              :label="chemicals.cyanuric.abb"
-              :error-messages="cyanuricErrors"
-              prepend-icon="mdi-circle-double"
-              :placeholder="chemicals.cyanuric.name"
-              :color="chemicals.cyanuric.colorPrimary"
-              @change="chemicals.cyanuric.recorded = true"
-              @blur="$v.chemicals.cyanuric.$touch()"
-            ></v-text-field>
-            <v-text-field
-              class="mx-4"
-              v-model.number="chemicals.alkalinity.value"
-              type="number"
-              :step="chemicals.alkalinity.step"
-              :label="chemicals.alkalinity.abb"
-              :error-messages="alkalinityErrors"
-              prepend-icon="mdi-circle-double"
-              :placeholder="chemicals.alkalinity.name"
-              :color="chemicals.alkalinity.colorPrimary"
-              @change="chemicals.alkalinity.recorded = true"
-              @blur="$v.chemicals.alkalinity.$touch()"
-            ></v-text-field>
-            <v-text-field
-              class="mx-4"
-              v-model.number="chemicals.calciumHardness.value"
-              type="number"
-              :step="chemicals.calciumHardness.step"
-              :label="chemicals.calciumHardness.abb"
-              :error-messages="calciumHardnessErrors"
-              prepend-icon="mdi-circle-double"
-              :placeholder="chemicals.calciumHardness.name"
-              :color="chemicals.calciumHardness.colorPrimary"
-              @change="chemicals.calciumHardness.recorded = true"
-              @blur="$v.chemicals.calciumHardness.$touch()"
-            ></v-text-field>
-            <v-text-field
-              class="mx-4"
-              v-model.number="chemicals.sodium.value"
-              type="number"
-              :step="chemicals.sodium.step"
-              :label="chemicals.sodium.abb"
-              prepend-icon="mdi-circle-double"
-              :placeholder="chemicals.sodium.name"
-              :color="chemicals.sodium.colorPrimary"
-              @change="chemicals.sodium.recorded = true"
-            ></v-text-field>
-            <v-text-field
-              class="mx-4"
-              v-model.number="chemicals.tds.value"
-              type="number"
-              :step="chemicals.tds.step"
-              :label="chemicals.tds.abb"
-              :error-messages="tdsErrors"
-              prepend-icon="mdi-circle-double"
-              :placeholder="chemicals.tds.name"
-              :color="chemicals.tds.colorPrimary"
-              @change="chemicals.tds.recorded = true"
-              @blur="$v.chemicals.tds.$touch()"
-            ></v-text-field>
           </v-col>
-          <v-col cols="12" lg="8" sm="7">
-            <ChemicalsTable :chemicals="chemicals" :readonly="false" />
-          </v-col>
+        </v-row>
+        <v-row>
+          <v-row>
+            <v-col cols="12" md="3">
+              <v-text-field
+                class="mx-4"
+                v-model.number="chemicals.chlorine.value"
+                type="number"
+                :step="chemicals.chlorine.step"
+                :label="chemicals.chlorine.abb"
+                prepend-icon="mdi-circle-double"
+                :placeholder="chemicals.chlorine.name"
+                :color="chemicals.chlorine.colorPrimary"
+                @change="chemicals.chlorine.recorded = true"
+              ></v-text-field>
+            </v-col>
+            <v-col cols="12" md="3">
+              <v-text-field
+                class="mx-4"
+                v-model.number="chemicals.combinedChlorine.value"
+                type="number"
+                :step="chemicals.combinedChlorine.step"
+                :label="chemicals.combinedChlorine.abb"
+                prepend-icon="mdi-circle-double"
+                :placeholder="chemicals.combinedChlorine.name"
+                :color="chemicals.combinedChlorine.colorPrimary"
+                @change="chemicals.combinedChlorine.recorded = true"
+              ></v-text-field>
+            </v-col>
+            <v-col cols="12" md="3">
+              <v-text-field
+                class="mx-4"
+                v-model.number="chemicals.ph.value"
+                type="number"
+                :step="chemicals.ph.step"
+                :label="chemicals.ph.abb"
+                :error-messages="phErrors"
+                prepend-icon="mdi-circle-double"
+                :placeholder="chemicals.ph.name"
+                :color="chemicals.ph.colorPrimary"
+                @change="chemicals.ph.recorded = true"
+                @blur="$v.chemicals.ph.$touch()"
+              ></v-text-field>
+            </v-col>
+            <v-col cols="12" md="3">
+              <v-text-field
+                class="mx-4"
+                type="number"
+                step="1"
+                v-model.number="phReagent"
+                label="pH Reagent"
+                prepend-icon="mdi-water"
+                placeholder="Drops"
+              ></v-text-field>
+            </v-col>
+          </v-row>
+          <v-row>
+            <v-col cols="12" md="3">
+              <v-text-field
+                class="mx-4"
+                v-model.number="chemicals.cyanuric.value"
+                type="number"
+                :step="chemicals.cyanuric.step"
+                :label="chemicals.cyanuric.abb"
+                :error-messages="cyanuricErrors"
+                prepend-icon="mdi-circle-double"
+                :placeholder="chemicals.cyanuric.name"
+                :color="chemicals.cyanuric.colorPrimary"
+                @change="chemicals.cyanuric.recorded = true"
+                @blur="$v.chemicals.cyanuric.$touch()"
+              ></v-text-field>
+            </v-col>
+            <v-col cols="12" md="3">
+              <v-text-field
+                class="mx-4"
+                v-model.number="chemicals.alkalinity.value"
+                type="number"
+                :step="chemicals.alkalinity.step"
+                :label="chemicals.alkalinity.abb"
+                :error-messages="alkalinityErrors"
+                prepend-icon="mdi-circle-double"
+                :placeholder="chemicals.alkalinity.name"
+                :color="chemicals.alkalinity.colorPrimary"
+                @change="chemicals.alkalinity.recorded = true"
+                @blur="$v.chemicals.alkalinity.$touch()"
+              ></v-text-field>
+            </v-col>
+            <v-col cols="12" md="3">
+              <v-text-field
+                class="mx-4"
+                v-model.number="chemicals.calciumHardness.value"
+                type="number"
+                :step="chemicals.calciumHardness.step"
+                :label="chemicals.calciumHardness.abb"
+                :error-messages="calciumHardnessErrors"
+                prepend-icon="mdi-circle-double"
+                :placeholder="chemicals.calciumHardness.name"
+                :color="chemicals.calciumHardness.colorPrimary"
+                @change="chemicals.calciumHardness.recorded = true"
+                @blur="$v.chemicals.calciumHardness.$touch()"
+              ></v-text-field>
+            </v-col>
+            <v-col cols="12" md="3">
+              <v-text-field
+                class="mx-4"
+                v-model.number="chemicals.sodium.value"
+                type="number"
+                :step="chemicals.sodium.step"
+                :label="chemicals.sodium.abb"
+                prepend-icon="mdi-circle-double"
+                :placeholder="chemicals.sodium.name"
+                :color="chemicals.sodium.colorPrimary"
+                @change="chemicals.sodium.recorded = true"
+              ></v-text-field>
+            </v-col>
+          </v-row>
+          <v-row>
+            <v-col cols="12" md="3">
+              <v-text-field
+                class="mx-4"
+                v-model.number="chemicals.tds.value"
+                type="number"
+                :step="chemicals.tds.step"
+                :label="chemicals.tds.abb"
+                :error-messages="tdsErrors"
+                prepend-icon="mdi-circle-double"
+                :placeholder="chemicals.tds.name"
+                :color="chemicals.tds.colorPrimary"
+                @change="chemicals.tds.recorded = true"
+                @blur="$v.chemicals.tds.$touch()"
+              ></v-text-field>
+            </v-col>
+          </v-row>
         </v-row>
         <v-card-actions>
           <v-btn color="error" to="/">Cancel</v-btn>
@@ -204,26 +222,29 @@
         ref="newReadingForm"
         v-if="editMode"
         @submit.prevent="saveReading"
+        class="mx-4"
       >
+        <v-switch
+          v-model="calculateLsi"
+          label="Calculate LSI"
+          @change="resetValidation"
+        ></v-switch>
         <v-row>
-          <v-col cols="12" lg="4" sm="5">
+          <v-col cols="12" md="4">
             <v-select
-              class="mx-4"
-              label="Pool"
-              placeholder="Select Pool"
+              label="Selected Pool"
+              placeholder="Select a Pool"
               required
               :items="pools"
               v-model="poolId"
               item-text="name"
               item-value="objectId"
               autocomplete
+              prepend-icon="mdi-pool"
               @change="updateCurrentPool"
             ></v-select>
-            <v-switch
-              v-model="calculateLsi"
-              class="mx-4"
-              label="Calculate LSI"
-            ></v-switch>
+          </v-col>
+          <v-col cols="12" md="4">
             <v-menu
               ref="menu"
               v-model="menu"
@@ -234,7 +255,6 @@
             >
               <template v-slot:activator="{ on }">
                 <v-text-field
-                  class="mx-4"
                   v-model="reading.date"
                   label="Reading Date"
                   prepend-icon="mdi-calendar"
@@ -246,7 +266,6 @@
                 ></v-text-field>
               </template>
               <v-date-picker
-                class="mx-4"
                 ref="picker"
                 v-model="reading.date"
                 :max="new Date().toISOString().substr(0, 10)"
@@ -254,145 +273,157 @@
                 @change="save"
               ></v-date-picker>
             </v-menu>
+          </v-col>
+          <v-col cols="12" md="4">
             <v-text-field
-              class="mx-4"
               type="number"
               step=".1"
               v-model.number="reading.temperature"
               label="Temperature °F"
+              :error-messages="temperatureErrors"
               prepend-icon="mdi-thermometer"
               placeholder="Pool Temperature"
               @blur="$v.reading.temperature.$touch()"
             ></v-text-field>
-            <v-text-field
-              class="mx-4"
-              v-model.number="chemicals.chlorine.value"
-              type="number"
-              :step="chemicals.chlorine.step"
-              :label="chemicals.chlorine.abb"
-              prepend-icon="mdi-circle-double"
-              :placeholder="chemicals.chlorine.name"
-              :color="chemicals.chlorine.colorPrimary"
-              @change="chemicals.chlorine.recorded = true"
-            ></v-text-field>
-            <v-text-field
-              class="mx-4"
-              v-model.number="chemicals.combinedChlorine.value"
-              type="number"
-              :step="chemicals.combinedChlorine.step"
-              :label="chemicals.combinedChlorine.abb"
-              prepend-icon="mdi-circle-double"
-              :placeholder="chemicals.combinedChlorine.name"
-              :color="chemicals.combinedChlorine.colorPrimary"
-              @change="chemicals.combinedChlorine.recorded = true"
-            ></v-text-field>
-            <v-row>
-              <v-col>
-                <v-text-field
-                  class="ml-4"
-                  v-model.number="chemicals.ph.value"
-                  type="number"
-                  :step="chemicals.ph.step"
-                  :label="chemicals.ph.abb"
-                  :error-messages="phErrors"
-                  prepend-icon="mdi-circle-double"
-                  :placeholder="chemicals.ph.name"
-                  :color="chemicals.ph.colorPrimary"
-                  @change="chemicals.ph.recorded = true"
-                  @blur="$v.chemicals.ph.$touch()"
-                ></v-text-field>
-              </v-col>
-              <v-col>
-                <v-text-field
-                  class="mr-4"
-                  type="number"
-                  step="1"
-                  v-model.number="phReagent"
-                  label="pH Reagent"
-                  prepend-icon="mdi-water"
-                  placeholder="Drops"
-                ></v-text-field>
-              </v-col>
-            </v-row>
-            <v-text-field
-              class="mx-4"
-              v-model.number="chemicals.cyanuric.value"
-              type="number"
-              :step="chemicals.cyanuric.step"
-              :label="chemicals.cyanuric.abb"
-              :error-messages="cyanuricErrors"
-              prepend-icon="mdi-circle-double"
-              :placeholder="chemicals.cyanuric.name"
-              :color="chemicals.cyanuric.colorPrimary"
-              @change="chemicals.cyanuric.recorded = true"
-              @blur="$v.chemicals.cyanuric.$touch()"
-            ></v-text-field>
-            <v-text-field
-              class="mx-4"
-              v-model.number="chemicals.alkalinity.value"
-              type="number"
-              :step="chemicals.alkalinity.step"
-              :label="chemicals.alkalinity.abb"
-              :error-messages="alkalinityErrors"
-              prepend-icon="mdi-circle-double"
-              :placeholder="chemicals.alkalinity.name"
-              :color="chemicals.alkalinity.colorPrimary"
-              @change="chemicals.alkalinity.recorded = true"
-              @blur="$v.chemicals.alkalinity.$touch()"
-            ></v-text-field>
-            <v-text-field
-              class="mx-4"
-              v-model.number="chemicals.calciumHardness.value"
-              type="number"
-              :step="chemicals.calciumHardness.step"
-              :label="chemicals.calciumHardness.abb"
-              :error-messages="calciumHardnessErrors"
-              prepend-icon="mdi-circle-double"
-              :placeholder="chemicals.calciumHardness.name"
-              :color="chemicals.calciumHardness.colorPrimary"
-              @change="chemicals.calciumHardness.recorded = true"
-              @blur="$v.chemicals.calciumHardness.$touch()"
-            ></v-text-field>
-            <v-text-field
-              class="mx-4"
-              v-model.number="chemicals.sodium.value"
-              type="number"
-              :step="chemicals.sodium.step"
-              :label="chemicals.sodium.abb"
-              prepend-icon="mdi-circle-double"
-              :placeholder="chemicals.sodium.name"
-              :color="chemicals.sodium.colorPrimary"
-              @change="chemicals.sodium.recorded = true"
-            ></v-text-field>
-            <v-text-field
-              class="mx-4"
-              v-model.number="chemicals.tds.value"
-              type="number"
-              :step="chemicals.tds.step"
-              :label="chemicals.tds.abb"
-              :error-messages="tdsErrors"
-              prepend-icon="mdi-circle-double"
-              :placeholder="chemicals.tds.name"
-              :color="chemicals.tds.colorPrimary"
-              @change="chemicals.tds.recorded = true"
-              @blur="$v.chemicals.tds.$touch()"
-            ></v-text-field>
-          </v-col>
-          <v-col cols="12" lg="8" sm="7">
-            <ChemicalsTable :chemicals="chemicals" :readonly="false" />
           </v-col>
         </v-row>
+        <v-row>
+          <v-row>
+            <v-col cols="12" md="3">
+              <v-text-field
+                class="mx-4"
+                v-model.number="chemicals.chlorine.value"
+                type="number"
+                :step="chemicals.chlorine.step"
+                :label="chemicals.chlorine.abb"
+                prepend-icon="mdi-circle-double"
+                :placeholder="chemicals.chlorine.name"
+                :color="chemicals.chlorine.colorPrimary"
+                @change="chemicals.chlorine.recorded = true"
+              ></v-text-field>
+            </v-col>
+            <v-col cols="12" md="3">
+              <v-text-field
+                class="mx-4"
+                v-model.number="chemicals.combinedChlorine.value"
+                type="number"
+                :step="chemicals.combinedChlorine.step"
+                :label="chemicals.combinedChlorine.abb"
+                prepend-icon="mdi-circle-double"
+                :placeholder="chemicals.combinedChlorine.name"
+                :color="chemicals.combinedChlorine.colorPrimary"
+                @change="chemicals.combinedChlorine.recorded = true"
+              ></v-text-field>
+            </v-col>
+            <v-col cols="12" md="3">
+              <v-text-field
+                class="mx-4"
+                v-model.number="chemicals.ph.value"
+                type="number"
+                :step="chemicals.ph.step"
+                :label="chemicals.ph.abb"
+                :error-messages="phErrors"
+                prepend-icon="mdi-circle-double"
+                :placeholder="chemicals.ph.name"
+                :color="chemicals.ph.colorPrimary"
+                @change="chemicals.ph.recorded = true"
+                @blur="$v.chemicals.ph.$touch()"
+              ></v-text-field>
+            </v-col>
+            <v-col cols="12" md="3">
+              <v-text-field
+                class="mx-4"
+                type="number"
+                step="1"
+                v-model.number="phReagent"
+                label="pH Reagent"
+                prepend-icon="mdi-water"
+                placeholder="Drops"
+              ></v-text-field>
+            </v-col>
+          </v-row>
+          <v-row>
+            <v-col cols="12" md="3">
+              <v-text-field
+                class="mx-4"
+                v-model.number="chemicals.cyanuric.value"
+                type="number"
+                :step="chemicals.cyanuric.step"
+                :label="chemicals.cyanuric.abb"
+                :error-messages="cyanuricErrors"
+                prepend-icon="mdi-circle-double"
+                :placeholder="chemicals.cyanuric.name"
+                :color="chemicals.cyanuric.colorPrimary"
+                @change="chemicals.cyanuric.recorded = true"
+                @blur="$v.chemicals.cyanuric.$touch()"
+              ></v-text-field>
+            </v-col>
+            <v-col cols="12" md="3">
+              <v-text-field
+                class="mx-4"
+                v-model.number="chemicals.alkalinity.value"
+                type="number"
+                :step="chemicals.alkalinity.step"
+                :label="chemicals.alkalinity.abb"
+                :error-messages="alkalinityErrors"
+                prepend-icon="mdi-circle-double"
+                :placeholder="chemicals.alkalinity.name"
+                :color="chemicals.alkalinity.colorPrimary"
+                @change="chemicals.alkalinity.recorded = true"
+                @blur="$v.chemicals.alkalinity.$touch()"
+              ></v-text-field>
+            </v-col>
+            <v-col cols="12" md="3">
+              <v-text-field
+                class="mx-4"
+                v-model.number="chemicals.calciumHardness.value"
+                type="number"
+                :step="chemicals.calciumHardness.step"
+                :label="chemicals.calciumHardness.abb"
+                :error-messages="calciumHardnessErrors"
+                prepend-icon="mdi-circle-double"
+                :placeholder="chemicals.calciumHardness.name"
+                :color="chemicals.calciumHardness.colorPrimary"
+                @change="chemicals.calciumHardness.recorded = true"
+                @blur="$v.chemicals.calciumHardness.$touch()"
+              ></v-text-field>
+            </v-col>
+            <v-col cols="12" md="3">
+              <v-text-field
+                class="mx-4"
+                v-model.number="chemicals.sodium.value"
+                type="number"
+                :step="chemicals.sodium.step"
+                :label="chemicals.sodium.abb"
+                prepend-icon="mdi-circle-double"
+                :placeholder="chemicals.sodium.name"
+                :color="chemicals.sodium.colorPrimary"
+                @change="chemicals.sodium.recorded = true"
+              ></v-text-field>
+            </v-col>
+          </v-row>
+          <v-row>
+            <v-col cols="12" md="3">
+              <v-text-field
+                class="mx-4"
+                v-model.number="chemicals.tds.value"
+                type="number"
+                :step="chemicals.tds.step"
+                :label="chemicals.tds.abb"
+                :error-messages="tdsErrors"
+                prepend-icon="mdi-circle-double"
+                :placeholder="chemicals.tds.name"
+                :color="chemicals.tds.colorPrimary"
+                @change="chemicals.tds.recorded = true"
+                @blur="$v.chemicals.tds.$touch()"
+              ></v-text-field>
+            </v-col>
+          </v-row>
+        </v-row>
         <v-card-actions>
-          <v-btn
-            color="error"
-            :to="{
-              name: 'reading-show',
-              params: { objectId: reading.objectId }
-            }"
-            >Cancel</v-btn
-          >
+          <v-btn color="error" to="/">Cancel</v-btn>
           <v-spacer></v-spacer>
-          <v-btn :disabled="$v.$invalid" type="submit" color="primary"
+          <v-btn :disabled="$v.invalid" type="submit" color="primary"
             >Submit</v-btn
           >
         </v-card-actions>
@@ -408,7 +439,6 @@
 import Vue from "vue"
 import { required, requiredIf } from "vuelidate/lib/validators"
 import { mapState, mapGetters } from "vuex"
-import ChemicalsTable from "@/components/ChemicalsTable.vue"
 import lsi from "@/mixins/lsi.ts"
 import * as moment from "moment"
 import * as _ from "lodash"
@@ -421,9 +451,6 @@ export default Vue.extend({
       type: Boolean,
       default: false
     }
-  },
-  components: {
-    ChemicalsTable
   },
   data() {
     return {
