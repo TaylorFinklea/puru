@@ -3,6 +3,7 @@
     :active="isLoading"
     value="loading"
     indeterminate
+    app
     color="secondary"
   ></v-progress-linear>
 </template>
