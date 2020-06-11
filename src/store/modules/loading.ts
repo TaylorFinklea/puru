@@ -17,11 +17,9 @@ export const mutations = {
 
 export const actions = {
   startLoading({ commit }) {
-    console.log("loading")
     commit("ADD_LOADING")
   },
   stopLoading({ commit }) {
-    console.log("not loading")
     commit("REMOVE_LOADING")
   }
 }
