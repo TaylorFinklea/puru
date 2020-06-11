@@ -43,6 +43,9 @@ export default Vue.extend({
       return {
         chart: {
           type: "area",
+          animations: {
+            enabled: false
+          },
           stacked: false,
           id: this.chemical.abb,
           zoom: {
@@ -82,7 +85,7 @@ export default Vue.extend({
           show: false
         },
         markers: {
-          size: 6,
+          size: 3,
           colors: [this.chemical.constants.colorPrimaryHex]
         },
         title: {

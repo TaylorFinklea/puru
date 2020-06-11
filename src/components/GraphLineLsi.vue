@@ -38,6 +38,9 @@ export default Vue.extend({
       return {
         chart: {
           type: "area",
+          animations: {
+            enabled: false
+          },
           stacked: false,
           id: "lsi",
           zoom: {
@@ -75,7 +78,7 @@ export default Vue.extend({
           show: false
         },
         markers: {
-          size: 6,
+          size: 3,
           colors: ["#388E3C"]
         },
         title: {
