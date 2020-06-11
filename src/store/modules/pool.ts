@@ -235,11 +235,12 @@ export const actions = {
       dispatch("loading/stopLoading", null, { root: true })
     }
   },
-  async fetchPoolHistory({ commit, state }, objectId) {
+  async fetchPoolHistory({ commit, state, dispatch }, objectId) {
     try {
       //const response = await PoolService.getPoolHistory(perPage, page);
       //commit("SET_POOL_HISTORY", response.data);
       //commit("SET_TOTAL_POOL_HISTORY", response.headers["x-total-count"]);
+      dispatch("loading/startLoading", null, { root: true })
       const response = await ParseService.getPoolHistory(
         objectId ? objectId : state.currentPool.objectId
       )
@@ -259,10 +260,13 @@ export const actions = {
       return poolHistory
     } catch (error) {
       console.error(error)
+    } finally {
+      dispatch("loading/stopLoading", null, { root: true })
     }
   },
-  async fetchLastPoolReading({ commit, state }) {
+  async fetchLastPoolReading({ commit, state, dispatch }) {
     try {
+      dispatch("loading/startLoading", null, { root: true })
       if (localStorage.getItem("currentPool")) {
         const curPool = JSON.parse(localStorage.getItem("currentPool"))
         const response = await ParseService.getLastPoolReading(curPool.objectId)
@@ -293,6 +297,8 @@ export const actions = {
       }
     } catch (error) {
       console.error(error)
+    } finally {
+      dispatch("loading/stopLoading", null, { root: true })
     }
   },
   async fetchReading({ commit, getters, state }, objectId: string) {
