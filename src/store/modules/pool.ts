@@ -217,8 +217,9 @@ export const actions = {
         const reading = response.results[i].toJSON()
 
         // Get the pool object
-        const pool = await ParseService.getPool(reading.pool.objectId)
-        reading.pool = pool?.toJSON()
+        //const pool = await ParseService.getPool(reading.pool.objectId)
+        //reading.pool = pool?.toJSON()
+        reading.pool = state.currentPool
 
         poolHistory.push(reading)
       }
