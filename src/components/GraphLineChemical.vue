@@ -43,9 +43,6 @@ export default Vue.extend({
       return {
         chart: {
           type: "area",
-          animations: {
-            enabled: false
-          },
           stacked: false,
           id: this.chemical.abb,
           zoom: {
@@ -58,6 +55,7 @@ export default Vue.extend({
             show: false
           }
         },
+
         xaxis: {
           //categories: this.chemical.dates,
           type: "timedate"
