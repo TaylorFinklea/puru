@@ -1,0 +1,10 @@
+version: '3.7'
+
+services:
+        puru-prod:
+                container_name: puru-prod
+                build: 
+                        context: .
+                        dockerfile: Dockerfile
+                ports:
+                        - "8888:80"
