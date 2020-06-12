@@ -1,10 +1,10 @@
 <template>
   <v-app>
     <AppBar />
-    <v-content>
+    <v-main>
       <LoadingBar />
       <router-view></router-view>
-    </v-content>
+    </v-main>
   </v-app>
 </template>
 
