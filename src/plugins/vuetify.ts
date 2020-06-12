@@ -1,9 +1,9 @@
 // comment out the below line to use the cdn instead
-import "@mdi/font/css/materialdesignicons.css";
-import Vue from "vue";
-import Vuetify, { colors } from "vuetify/lib";
+import "@mdi/font/css/materialdesignicons.css"
+import Vue from "vue"
+import Vuetify, { colors } from "vuetify/lib"
 
-Vue.use(Vuetify);
+Vue.use(Vuetify)
 
 export default new Vuetify({
   theme: {
@@ -25,4 +25,4 @@ export default new Vuetify({
       }
     }
   }
-});
+})
