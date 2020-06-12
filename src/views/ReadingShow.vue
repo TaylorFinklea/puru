@@ -2,9 +2,9 @@
   <v-container>
     <v-card>
       <div class="d-flex justify-space-between">
-        <v-card-title class="d-flex headline"
-          >{{ reading.pool.name }} | {{ formattedDate }}</v-card-title
-        >
+        <v-card-title class="d-flex headline">{{
+          reading.pool.name
+        }}</v-card-title>
         <v-card-actions class="d-flex">
           <v-tooltip bottom>
             <template v-slot:activator="{ on }">
@@ -60,6 +60,7 @@
           </v-tooltip>
         </v-card-actions>
       </div>
+      <v-card-title class="title py-0">{{ formattedDate }}</v-card-title>
       <v-card-text class="subtitle-1" v-if="reading.temperature"
         >Temperature {{ reading.temperature }}°F</v-card-text
       >
