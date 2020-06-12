@@ -64,11 +64,7 @@
         >Temperature {{ reading.temperature }}°F</v-card-text
       >
 
-      <LsiReport
-        v-if="reading.lsi.value"
-        :value="reading.lsi.value"
-        class="px-16"
-      />
+      <LsiReport v-if="reading.lsi.value" :value="reading.lsi.value" />
 
       <ChemicalsTable :chemicals="reading.values" :readonly="true" />
     </v-card>

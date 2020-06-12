@@ -58,7 +58,6 @@
       <LsiReport
         v-if="lastPoolReading.lsi.value"
         :value="lastPoolReading.lsi.value"
-        class="px-16"
       />
 
       <ChemicalsTable :chemicals="getLatestReading" :readonly="true" />
