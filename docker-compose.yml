@@ -3,6 +3,7 @@ version: '3.7'
 services:
         puru-prod:
                 container_name: puru-prod
+                restart: unless-stopped
                 build: 
                         context: .
                         dockerfile: Dockerfile
