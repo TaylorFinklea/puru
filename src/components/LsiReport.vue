@@ -6,8 +6,10 @@
       </v-card-title>
       <v-row>
         <v-col cols="3">
-          <v-card flat :color="gradient" width="120">
+          <v-card data-testid="card-lsi" flat :color="gradient" width="120">
             <v-card-text
+              data-testid="card-lsi-text01"
+              label="card-lsi-text01"
               class="d-flex align-center justify-center title black--text"
               >{{ lsi.value }}</v-card-text
             >
@@ -33,8 +35,8 @@ export default Vue.extend({
   props: {
     value: {
       type: Number,
-      required: true
-    }
+      required: true,
+    },
   },
   data() {
     return {
@@ -51,8 +53,8 @@ export default Vue.extend({
         "light-blue darken-1",
         "blue darken-1",
         "indigo darken-1",
-        "deep-purple darken-1"
-      ]
+        "deep-purple darken-1",
+      ],
     }
   },
   computed: {
@@ -85,8 +87,8 @@ export default Vue.extend({
       else if (this.lsi.value < 0.55) return this.gradients[11]
       else return this.gradients[12]
     },
-    ...mapState("pool", ["lsiConstants"])
-  }
+    ...mapState("pool", ["lsiConstants"]),
+  },
 })
 </script>
 
