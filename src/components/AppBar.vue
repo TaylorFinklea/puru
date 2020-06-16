@@ -1,22 +1,26 @@
 <template>
   <v-container>
     <v-app-bar color="primary" dark app src="../assets/background.png">
+      <!-- Load background image -->
       <template v-slot:img="{ props }">
         <v-img
           v-bind="props"
           gradient="to top right, rgba(19,84,122,.5), rgba(128,208,199,.4)"
         ></v-img>
       </template>
-
+      <!-- Left drawer icon if on small screen -->
       <v-app-bar-nav-icon
         class="hidden-md-and-up"
         @click="leftDrawer = !leftDrawer"
       ></v-app-bar-nav-icon>
-      <router-link to="/" class="toolbar-title">
+      <!-- Make title a link to home -->
+      <router-link :to="{ name: 'home' }" class="toolbar-title">
         <v-toolbar-title>Puru Pool Calculator</v-toolbar-title>
       </router-link>
 
       <v-spacer></v-spacer>
+
+      <!-- Create a button for each item in links -->
       <v-btn
         v-for="link in links"
         :key="`${link.label}-header-link`"
@@ -26,51 +30,18 @@
         class="mt-1 hidden-sm-and-down"
         >{{ link.label }}</v-btn
       >
+
+      <!-- Right Drawer Button-->
       <v-btn icon @click="rightDrawer = !rightDrawer">
         <v-icon>mdi-dots-vertical</v-icon>
       </v-btn>
     </v-app-bar>
 
-    <v-navigation-drawer app v-model="rightDrawer" temporary mini-variant right>
-      <v-list nav expand>
-        <v-tooltip bottom>
-          <template v-slot:activator="{ on }">
-            <v-btn v-on="on" @click="logout" icon>
-              <v-icon>{{ iconLogInOut }}</v-icon>
-            </v-btn>
-          </template>
-          <span>{{ labelLogInOut }}</span>
-        </v-tooltip>
-        <v-tooltip bottom>
-          <template v-slot:activator="{ on }">
-            <v-btn v-on="on" :to="{ name: 'pool-show' }" icon>
-              <v-icon>mdi-pool</v-icon>
-            </v-btn>
-          </template>
-          <span>Manage Pools</span>
-        </v-tooltip>
-        <v-tooltip bottom>
-          <template v-slot:activator="{ on }">
-            <v-btn v-on="on" :to="{ name: 'calculator' }" icon>
-              <v-icon>mdi-calculator</v-icon>
-            </v-btn>
-          </template>
-          <span>Manual Calculator</span>
-        </v-tooltip>
-        <v-tooltip bottom>
-          <template v-slot:activator="{ on }">
-            <v-btn v-on="on" @click="toggleTheme" icon>
-              <v-icon>mdi-invert-colors</v-icon>
-            </v-btn>
-          </template>
-          <span>Toggle Theme</span>
-        </v-tooltip>
-      </v-list>
-    </v-navigation-drawer>
-
+    <!-- Left Navigation Drawer - only visible on small screens -->
     <v-navigation-drawer v-model="leftDrawer" app temporary>
       <v-list nav dense>
         <v-list-item-group v-model="leftGroup" active-class="secondary">
+          <!-- Create button for each item in links -->
           <v-list-item
             v-for="link in links"
             :key="`${link.label}-leftDrawer-link`"
@@ -82,6 +53,51 @@
             <v-list-item-title v-text="link.label"></v-list-item-title>
           </v-list-item>
         </v-list-item-group>
+      </v-list>
+    </v-navigation-drawer>
+
+    <!-- Right Navigation Drawer -->
+    <v-navigation-drawer app v-model="rightDrawer" temporary mini-variant right>
+      <v-list nav expand>
+        <!-- Login/Logout -->
+        <v-tooltip bottom>
+          <template v-slot:activator="{ on }">
+            <v-btn v-on="on" @click="logout" icon>
+              <v-icon>{{ iconLogInOut }}</v-icon>
+            </v-btn>
+          </template>
+          <span>{{ labelLogInOut }}</span>
+        </v-tooltip>
+
+        <!-- Pool Show -->
+        <v-tooltip bottom>
+          <template v-slot:activator="{ on }">
+            <v-btn v-on="on" :to="{ name: 'pool-show' }" icon>
+              <v-icon>mdi-pool</v-icon>
+            </v-btn>
+          </template>
+          <span>Manage Pools</span>
+        </v-tooltip>
+
+        <!-- Manual Calculator -->
+        <v-tooltip bottom>
+          <template v-slot:activator="{ on }">
+            <v-btn v-on="on" :to="{ name: 'calculator' }" icon>
+              <v-icon>mdi-calculator</v-icon>
+            </v-btn>
+          </template>
+          <span>Manual Calculator</span>
+        </v-tooltip>
+
+        <!-- Toggle Theme -->
+        <v-tooltip bottom>
+          <template v-slot:activator="{ on }">
+            <v-btn v-on="on" @click="toggleTheme" icon>
+              <v-icon>mdi-invert-colors</v-icon>
+            </v-btn>
+          </template>
+          <span>Toggle Theme</span>
+        </v-tooltip>
       </v-list>
     </v-navigation-drawer>
   </v-container>
@@ -157,12 +173,18 @@ export default {
     },
   },
   computed: {
+    //@vuese
+    // Change logout icon depending on whether or not the user is logged in
     iconLogInOut() {
       return this.currentUser ? "mdi-logout-variant" : "mdi-login-variant"
     },
+    //@vuese
+    // Change logout label depending on whether or not the user is logged in
     labelLogInOut() {
       return this.currentUser ? "Logout" : "Login"
     },
+    //@vuese
+    // Set current user to the local storage item generated by Parse
     currentUser() {
       return JSON.parse(localStorage.getItem("Parse/purucalc/currentUser"))
     },
@@ -170,6 +192,9 @@ export default {
 }
 </script>
 <style scoped>
+/* 
+allows the title to be clicked as a link
+*/
 .toolbar-title {
   color: inherit;
   text-decoration: inherit;
