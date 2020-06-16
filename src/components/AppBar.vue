@@ -92,30 +92,47 @@
 //@ts-nocheck
 import Vue from "vue"
 import Parse from "parse"
-export default Vue.extend({
+
+// App Bar for Application. Displays site name and navigation.
+export default {
   name: "AppBar",
   data() {
     return {
+      // @vuese
+      // Links for nagivation
       links: [
-        { label: "Home", url: "/", icon: "mdi-waves" },
+        {
+          label: "Home",
+          url: { name: "home" },
+          icon: "mdi-waves",
+        },
         {
           label: "Dashboard",
           url: { name: "dashboard" },
-          icon: "mdi-view-dashboard-variant"
+          icon: "mdi-view-dashboard-variant",
         },
         {
           label: "History",
           url: { name: "history" },
-          icon: "mdi-chart-areaspline"
-        }
+          icon: "mdi-chart-areaspline",
+        },
       ],
+      // @vuese
+      // Switch for whether drawer is visible or not
       rightDrawer: false,
+      // @vuese
+      // Switch for whether drawer is visible or not
       leftDrawer: false,
+      // @vuese
+      // Used by v-list-item-group
       rightGroup: 1,
-      leftGroup: 1
+      // @vuese
+      // Used by v-list-item-group
+      leftGroup: 1,
     }
   },
   mounted() {
+    // If the theme exists in local storage, set it to that value. Otherwise default to light.
     const theme = localStorage.getItem("darkTheme")
     if (theme) {
       if (theme == "true") this.$vuetify.theme.dark = true
@@ -123,15 +140,21 @@ export default Vue.extend({
     }
   },
   methods: {
+    // @vuese
+    // When a user clicks the icon in the right nav drawer.
+    // Toggle the theme and set the local storage variable.
     toggleTheme(): void {
       this.$vuetify.theme.dark = !this.$vuetify.theme.dark
       localStorage.setItem("darkTheme", this.$vuetify.theme.dark.toString())
     },
+    // @vuese
+    // When a user clicks the icon in the right nav drawer.
+    // Log out the user from parse and clear local storage.
     logout(): void {
       localStorage.clear()
       this.$store.dispatch("user/logout")
       this.$router.push({ name: "login" })
-    }
+    },
   },
   computed: {
     iconLogInOut() {
@@ -142,9 +165,9 @@ export default Vue.extend({
     },
     currentUser() {
       return JSON.parse(localStorage.getItem("Parse/purucalc/currentUser"))
-    }
-  }
-})
+    },
+  },
+}
 </script>
 <style scoped>
 .toolbar-title {
