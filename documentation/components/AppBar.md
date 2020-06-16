@@ -30,7 +30,7 @@ App Bar for Application. Displays site name and navigation.
 <!-- @vuese:AppBar:data:start -->
 |Name|Type|Description|Default|
 |---|---|---|---|
-|links|`Array`|Links for nagivation `Array of Navigation Objects`|[]|
+|links|`Array`|Links for nagivation|[]|
 |rightDrawer|`Boolean`|Switch for whether drawer is visible or not|false|
 |leftDrawer|`Boolean`|Switch for whether drawer is visible or not|false|
 |rightGroup|`Number`|Used by v-list-item-group|1|
