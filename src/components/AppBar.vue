@@ -109,6 +109,7 @@
 import Vue from "vue"
 import Parse from "parse"
 
+// @group Components
 // App Bar for Application. Displays site name and navigation.
 export default {
   name: "AppBar",

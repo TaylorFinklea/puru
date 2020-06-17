@@ -48,7 +48,7 @@
 </template>
 
 <script lang="ts">
-// @vuese
+// @group Components
 // Renders a card to show the abbreviation of the chemical, followed by it's value on a silder.
 // If the value is within the target range, the marker is the chemical's color.
 // Otherwise, the marker will be red.

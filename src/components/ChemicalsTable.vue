@@ -15,11 +15,11 @@
 import ChemicalRow from "@/components/ChemicalRow.vue"
 import * as _ from "lodash"
 
+// @group Components
+// Renders a table of ChemicalRows.
+// It passes a list of recorded chemicals to ChemicalRow and doesn't display any chemicals that weren't recorded.
 export default {
   name: "ChemicalsTable",
-  // @vuese
-  // Renders a table of ChemicalRows.
-  // It passes a list of recorded chemicals to ChemicalRow and doesn't display any chemicals that weren't recorded.
   components: {
     ChemicalRow,
   },
