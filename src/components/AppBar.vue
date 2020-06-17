@@ -120,7 +120,8 @@ export default {
       links: [
         {
           label: "Home",
-          url: { name: "home" },
+          // needs to be "/" or else naviation doesn't work right
+          url: "/",
           icon: "mdi-waves",
         },
         {
