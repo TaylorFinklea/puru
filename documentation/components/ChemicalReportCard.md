@@ -1,6 +1,6 @@
 # ChemicalReportCard
 
-Card that renders a RecommendChemical for the Reading.
+Card that renders a RecommendChemical for the Reading. `Vuex Store - none`
 
 ## Props
 

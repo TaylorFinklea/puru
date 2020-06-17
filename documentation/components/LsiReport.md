@@ -1,6 +1,6 @@
 # LsiReport
 
-Renders a card to show the LSI value and whether or not it's balanced.
+Renders a card to show the LSI value and whether or not it's balanced. `Vuex Store - pool/lsiContants`
 
 ## Props
 

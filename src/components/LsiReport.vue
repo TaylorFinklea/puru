@@ -37,7 +37,7 @@ import * as _ from "lodash"
 
 // @group Components
 // Renders a card to show the LSI value and whether or not it's balanced.
-// Vuex Store - pool/lsiContants
+// `Vuex Store - pool/lsiContants`
 export default {
   name: "LsiReport",
   props: {

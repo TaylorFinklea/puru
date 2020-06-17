@@ -16,7 +16,7 @@ import VueApexCharts from "vue-apexcharts"
 // @group Components
 // Line Graph for displaying Chemicals dynamically.
 // Takes in the chemical and uses it's values to display the graph.
-// Vuex Store - none
+// `Vuex Store - none`
 export default {
   name: "GraphLineChemical",
   components: {

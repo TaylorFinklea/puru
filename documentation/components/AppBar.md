@@ -1,6 +1,6 @@
 # AppBar
 
-App Bar for Application. Displays site name and navigation.
+App Bar for Application. Displays site name and navigation. `Vuex Store - none`
 
 ## Methods
 

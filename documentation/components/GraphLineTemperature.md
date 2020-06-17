@@ -1,6 +1,6 @@
 # GraphLineTemperature
 
-Line Graph for displaying Temperature. Takes in the temperature and uses it's values to display the graph.
+Line Graph for displaying Temperature. Takes in the temperature and uses it's values to display the graph. `Vuex Store - none`
 
 ## Props
 

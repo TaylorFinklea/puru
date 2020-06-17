@@ -12,6 +12,7 @@ import VueApexCharts from "vue-apexcharts"
 // @group Components
 // Line Graph for displaying Lsi.
 // Takes in the lsi object and uses it's values to display the graph.
+// `Vuex Store - none`
 export default {
   name: "GraphLineLsi",
   components: {

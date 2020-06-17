@@ -15,7 +15,7 @@ import { mapState } from "vuex"
 
 // @group Components
 // Loading bar for application. Provided by Vuetify Progress Linear.
-// Vuex Store - loading/loading
+// `Vuex Store - loading/loading`
 export default {
   computed: {
     // @vuese

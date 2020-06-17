@@ -1,6 +1,6 @@
 # LoadingBar
 
-Loading bar for application. Provided by Vuetify Progress Linear.
+Loading bar for application. Provided by Vuetify Progress Linear. `Vuex Store - loading/loading`
 
 ## Computed
 

@@ -1,6 +1,6 @@
 # GraphLineChemical
 
-Line Graph for displaying Chemicals dynamically. Takes in the chemical and uses it's values to display the graph.
+Line Graph for displaying Chemicals dynamically. Takes in the chemical and uses it's values to display the graph. `Vuex Store - none`
 
 ## Props
 

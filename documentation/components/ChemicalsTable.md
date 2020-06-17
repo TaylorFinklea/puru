@@ -1,6 +1,6 @@
 # ChemicalsTable
 
-Renders a table of ChemicalRows. It passes a list of recorded chemicals to ChemicalRow and doesn't display any chemicals that weren't recorded.
+Renders a table of ChemicalRows. It passes a list of recorded chemicals to ChemicalRow and doesn't display any chemicals that weren't recorded. `Vuex Store - none`
 
 ## Props
 

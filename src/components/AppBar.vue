@@ -111,7 +111,7 @@ import Parse from "parse"
 
 // @group Components
 // App Bar for Application. Displays site name and navigation.
-// Vuex Store - none
+// `Vuex Store - none`
 export default {
   name: "AppBar",
   data() {
