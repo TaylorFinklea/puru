@@ -56,19 +56,26 @@
 //@ts-nocheck
 import Vue from "vue"
 import { mapState } from "vuex"
-export default Vue.extend({
+
+// Renders recommendations for the passed in chemical
+// Vuex Store - pool/lsiContants
+export default {
   props: {
+    // Reading for a single chemical
     reading: {
       type: Object,
-      required: true
+      required: true,
     },
+    // Standard pool object
     pool: {
       type: Object,
-      required: true
-    }
+      required: true,
+    },
   },
   data() {
     return {
+      // optional intro
+      // @type String
       intro: "",
       recommendation: [],
       notes: [],
@@ -83,7 +90,7 @@ export default Vue.extend({
         65: { amountPer500: 0.103, unit: "oz" },
         75: { amountPer500: 0.095, unit: "oz" },
         90: { amountPer500: 0.074, unit: "oz" },
-        100: { amountPer500: 0.067, unit: "oz" }
+        100: { amountPer500: 0.067, unit: "oz" },
       },
       chlorineDecreaseTreatment: { amountPer500: 0.207, unit: "oz" },
       phIncreaseTreatment: { amountPer500: 0.256, unit: "oz" },
@@ -94,7 +101,7 @@ export default Vue.extend({
       alkalinityDecreaseMuriaticAcid: { amountPer500: 1.28, unit: "fl oz" },
       alkalinityDecreaseDryAcid: { amountPer500: 1.712, unit: "oz" },
       calciumHardnessIncreaseTreatment: { amountPer500: 0.961, unit: "oz" },
-      sodiumIncreaseTreatment: { amountPer500: 100.16, unit: "oz" }
+      sodiumIncreaseTreatment: { amountPer500: 100.16, unit: "oz" },
     }
   },
 
@@ -105,7 +112,7 @@ export default Vue.extend({
   computed: {
     volumeBy500() {
       return this.pool.gallons / 500
-    }
+    },
   },
 
   methods: {
@@ -395,7 +402,7 @@ export default Vue.extend({
       }
 
       return [amount, unit]
-    }
-  }
-})
+    },
+  },
+}
 </script>

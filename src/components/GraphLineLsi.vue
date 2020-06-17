@@ -39,6 +39,7 @@ export default {
     // @vuese
     // Used by Apex Charts to display the series. Returns an object with the series data.
     // @type Object
+    // Vuex Store - none
     lsiSeries() {
       return [
         {

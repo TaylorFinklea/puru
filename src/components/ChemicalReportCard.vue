@@ -67,6 +67,7 @@ import RecommendChemical from "@/components/RecommendChemical.vue"
 
 // @group Components
 // Card that renders a RecommendChemical for the Reading.
+// Vuex Store - none
 export default {
   components: {
     RecommendChemical,

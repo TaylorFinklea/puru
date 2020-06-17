@@ -16,6 +16,7 @@ import VueApexCharts from "vue-apexcharts"
 // @group Components
 // Line Graph for displaying Temperature.
 // Takes in the temperature and uses it's values to display the graph.
+// Vuex Store - none
 export default {
   name: "GraphLineTemperature",
   components: {

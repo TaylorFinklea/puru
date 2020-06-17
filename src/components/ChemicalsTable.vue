@@ -18,6 +18,7 @@ import * as _ from "lodash"
 // @group Components
 // Renders a table of ChemicalRows.
 // It passes a list of recorded chemicals to ChemicalRow and doesn't display any chemicals that weren't recorded.
+// Vuex Store - none
 export default {
   name: "ChemicalsTable",
   components: {
