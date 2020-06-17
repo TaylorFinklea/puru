@@ -1,19 +1,24 @@
 <template>
+  <!-- Set background to the chemical's color -->
   <v-card :color="chemical.colorSecondary">
     <v-row class="flex-child">
       <v-col cols="3" class="d-flex py-0">
+        <!-- Card with the abbreviation of the chemical -->
         <v-card
           :color="chemical.colorPrimary"
           width="90"
           class="d-flex justify-center align-center"
         >
-          <v-card-text class="d-flex title justify-center black--text">
-            {{ chemical.abb }}
-          </v-card-text>
+          <v-card-text class="d-flex title justify-center black--text">{{
+            chemical.abb
+          }}</v-card-text>
         </v-card>
       </v-col>
       <v-col cols="9" class="py-0">
+        <!-- I couldn't get the slilder to position correctly without this image tag, for some reason this works -->
+        <!-- Should probably fix this so it's no longer needed -->
         <v-img height="55">
+          <!-- Slider to visualize the value of the chemical -->
           <v-slider
             class="mt-8 ml-2"
             v-model="chemical.value"
@@ -42,24 +47,34 @@
   </v-card>
 </template>
 
-<script>
+<script lang="ts">
+// @vuese
+// Renders a card to show the abbreviation of the chemical, followed by it's value on a silder.
+// If the value is within the target range, the marker is the chemical's color.
+// Otherwise, the marker will be red.
 export default {
   name: "ChemicalRow",
   props: {
+    // A single chemical from a reading
     chemical: {
       type: Object,
-      required: true
+      required: true,
     },
+    // Whether or not it should be read only, so the slider can't change the value
     readonly: {
       type: Boolean,
-      required: true
-    }
+      required: true,
+    },
   },
   methods: {
+    //@vuese
+    // Used to determine whether or not the chemical value is within the recommended range
+    // @arg Value (`String`) - the chemical's value
+    // @arg Range (`Array`) - the recommended range of the chemical. [0] is low, [1] is high
     chemicalInRange(value, range) {
       return value >= range[0] && value <= range[1]
-    }
-  }
+    },
+  },
 }
 </script>
 
