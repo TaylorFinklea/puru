@@ -2,10 +2,12 @@
   <v-card>
     <v-row>
       <v-col cols="12" md="9">
+        <!-- Shows name of the selected pool -->
         <v-card-title class="headline"
           >{{ currentPool.name }} - History</v-card-title
         >
       </v-col>
+      <!-- Allows user to select the number of results per page -->
       <v-col cols="12" md="3">
         <v-select
           v-model.number="perPage"
@@ -20,6 +22,10 @@
         ></v-select>
       </v-col>
     </v-row>
+    <!-- Display the data table for the current page and number of results per page -->
+    <!-- For larger screens -->
+    <!-- All of the following template sections are to insert chits instead of numbers-->
+    <!-- For chemical and LSI values -->
     <v-data-table
       :headers="headers"
       :items="poolHistory"
@@ -126,6 +132,11 @@
         </v-chip>
       </template>
     </v-data-table>
+
+    <!-- Display the data table for the current page and number of results per page -->
+    <!-- For smaller screens -->
+    <!-- The following template section is to insert chits instead of numbers-->
+    <!-- LSI values -->
     <v-data-table
       :headers="smallHeaders"
       :items="poolHistory"
@@ -158,15 +169,23 @@
     </v-row>
   </v-card>
 </template>
+
 <script lang="ts">
 // suppressing ts errors for now until vue 3
 //@ts-nocheck
 import Vue from "vue"
 import { mapState } from "vuex"
 
+// @group Views
+// Displays a table of reading history for the current pool.
+// When a row is selected, ReadingShow is opened for that entry.
+// `Vuex Store - pool/poolHistory, pool/totalHistory, pool/chemicalConstants, pool/currentPool `
 export default {
   data() {
     return {
+      // @vuese
+      // Headers to display in the table.
+      // For larger screens.
       headers: [
         { text: "Pool", align: "start", value: "pool.name" },
         { text: "Date", align: "start", value: "date" },
@@ -181,15 +200,27 @@ export default {
         { text: "NA", value: "values.sodium.value" },
         { text: "TDS", value: "values.tds.value" },
       ],
+
+      // @vuese
+      // Headers to display in the table.
+      // For smaller screens.
       smallHeaders: [
         { text: "Pool", align: "start", value: "pool.name" },
         { text: "Date", align: "start", value: "date" },
         { text: "°F", align: "start", value: "temperature" },
         { text: "LSI", align: "start", value: "lsi.value" },
       ],
+
+      // @vuese
+      // How many results to display per page
       perPage: 5,
+
+      // @vuese
+      // The current page
       page: 1,
 
+      // @vuese
+      // Colors used for LSI chit
       gradients: [
         "deep-orange darken-1",
         "orange darken-1",
@@ -208,20 +239,29 @@ export default {
     }
   },
   created() {
-    //this.$store.dispatch("fetchPoolHistoryPaginate", {page: this.page, perPage: this.itemsPerPage});
+    // If the user has selected a perPage value, set the local storage
     if (localStorage.getItem("histPerPage"))
       this.perPage = Number(localStorage.getItem("histPerPage"))
+    // If the user has changed pages, set the local storage
     if (localStorage.getItem("histPage"))
       this.page = Number(localStorage.getItem("histPage"))
+    // Fetch pool history for the current page and for the amount per page
     this.$store.dispatch("pool/fetchPaginatedPoolHistory", {
       page: this.page,
       perPage: this.perPage,
     })
   },
   computed: {
+    // @vuese
+    // Returns the total number of pages, rounded up
     pages() {
       return Math.ceil(this.totalHistory / this.perPage)
     },
+
+    // @vuese
+    // Generate the numbers that a user can select for number of results.
+    // Returns an Array of numbers
+    // @type Array
     perPageItems() {
       const items = []
       for (let i = 1; i <= 5; i++) {
@@ -229,6 +269,7 @@ export default {
       }
       return items
     },
+
     ...mapState("pool", [
       "poolHistory",
       "chemicalConstants",
@@ -237,6 +278,9 @@ export default {
     ]),
   },
   methods: {
+    // @vuese
+    // Sets the local storage histPerPage to match what the user selects,
+    // then fetches the pool history with the new value for perPage
     setPerPage() {
       localStorage.setItem("histPerPage", parseInt(this.perPage))
       this.$store.dispatch("pool/fetchPaginatedPoolHistory", {
@@ -244,6 +288,10 @@ export default {
         page: this.page,
       })
     },
+
+    // @vuese
+    // Sets the local storage histPage to match what the user selects,
+    // then fetches the pool history with the new value for page
     setPage() {
       localStorage.setItem("histPage", parseInt(this.page))
       this.$store.dispatch("pool/fetchPaginatedPoolHistory", {
@@ -251,12 +299,24 @@ export default {
         page: this.page,
       })
     },
+
+    // @vuese
+    // When a user clicks on a row, they are redirected to the Reading Show page for that reading
     clickReading(event) {
       this.$router.push({
         name: "reading-show",
         params: { objectId: String(event.objectId) },
       })
     },
+
+    // @vuese
+    // Returns the color for the LSI chit.
+    // The first value up to 'green darken-1' is for various corosive levels
+    // Green darken-1 is perfectly balanced
+    // 'green darken-1' to the last is for various levels of balanced then scale forming.
+    // Bascially, deep orange is most corosive, and deep purple is most scale forming.
+    // @arg Value `(Number)` - the lsi value
+    // @type String
     getColor(value) {
       if (value < -0.5) return this.gradients[0]
       else if (value < -0.4) return this.gradients[1]
@@ -272,6 +332,9 @@ export default {
       else if (value < 0.55) return this.gradients[11]
       else return this.gradients[12]
     },
+
+    // @vuese
+    // Returns the color to be used for chemical chit
     getChemicalColor(value, range) {
       if (value < range[0]) return "red lighten-1"
       else if (value > range[1]) return "red lighten-1"
