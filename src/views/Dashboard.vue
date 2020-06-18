@@ -3,11 +3,13 @@
     <v-card>
       <v-row>
         <v-col cols="12" md="9">
+          <!-- Title for page -->
           <v-card-title class="headline"
             >{{ currentPool.name }} - Pool Dashboard</v-card-title
           >
         </v-col>
         <v-col cols="12" md="3">
+          <!-- Allows user to select how many results to display on the graphs -->
           <v-select
             v-model.number="perPage"
             :items="perPageItems"
@@ -25,14 +27,17 @@
       <v-row>
         <v-col cols="12" md="6">
           <v-card>
+            <!-- LSI Graph -->
             <GraphLineLsi :lsi="lsiHistory" />
           </v-card>
         </v-col>
         <v-col cols="12" md="6">
           <v-card>
+            <!-- Temperature Graph -->
             <GraphLineTemperature :temperature="temperatureHistory" />
           </v-card>
         </v-col>
+        <!-- Create a row for each chemical that has history -->
         <v-col
           cols="12"
           md="6"
@@ -40,6 +45,7 @@
           :key="chemical.name + perPage"
         >
           <v-card>
+            <!-- Chemical Graph -->
             <GraphLineChemical :chemical="chemical" />
           </v-card>
         </v-col>
@@ -107,8 +113,9 @@ export default {
       items.push(100)
       return items
     },
+
     // @vuese
-    // For every chemical in the pool history, creates a series to be used to make the chart series.
+    // Using getChemicalHistory, creates a series for each chemical to be used to make the chart series.
     // If there are no recorded entries, the chemical will not be added to the chemicalHistory.
     // Returns an Object of chemicals and their history.
     // @type Object
@@ -126,6 +133,7 @@ export default {
       }
       return chems
     },
+
     // @vuese
     // uses getTemperatureHistory to generate an Object of temperature history.
     // Returns an Object of temperature history.
@@ -133,6 +141,7 @@ export default {
     temperatureHistory() {
       return this.getTemperatureHistory()
     },
+
     // @vuese
     // uses getLsiHistory to generate an Object of lsi history.
     // Returns an Object of lsi history.
@@ -159,6 +168,7 @@ export default {
       })
       //this.$forceUpdate()
     },
+
     // @vuese
     // For every temperature in the pool history, creates a series to be used to make the chart series.
     // Returns an Object of temperature history.
@@ -180,6 +190,7 @@ export default {
         tempSeries: tempSeries,
       }
     },
+
     // @vuese
     // For every lsi in the pool history, creates a series to be used to make the chart series.
     // Returns an Object of lsi history.
@@ -201,10 +212,12 @@ export default {
         lsiSeries: lsiSeries,
       }
     },
+
     // @vuese
-    // For every chemical in the pool history, creates a series to be used to make the chart series.
+    // For the passed in chemical, creates a series from pool history
     // Returns an Object of chemical history.
     // @type Object
+    // @arg Chemical `(String)` - Name of the chemical
     getChemicalHistory(chemical) {
       const values = _.map(this.poolHistory, `values.${chemical}.value`)
       const dates = _.map(this.poolHistory, `date`)
