@@ -5,7 +5,7 @@
 <!-- @vuese:Home:props:start -->
 |Name|Description|Type|Required|Default|
 |---|---|---|---|---|
-|lastPoolReading|-|`Object`|`true`|-|
+|lastPoolReading|The last reading for the current pool|`Object`|`true`|-|
 
 <!-- @vuese:Home:props:end -->
 

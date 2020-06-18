@@ -164,7 +164,7 @@
 import Vue from "vue"
 import { mapState } from "vuex"
 
-export default Vue.extend({
+export default {
   data() {
     return {
       headers: [
@@ -179,13 +179,13 @@ export default Vue.extend({
         { text: "ALK", value: "values.alkalinity.value" },
         { text: "CA", value: "values.calciumHardness.value" },
         { text: "NA", value: "values.sodium.value" },
-        { text: "TDS", value: "values.tds.value" }
+        { text: "TDS", value: "values.tds.value" },
       ],
       smallHeaders: [
         { text: "Pool", align: "start", value: "pool.name" },
         { text: "Date", align: "start", value: "date" },
         { text: "°F", align: "start", value: "temperature" },
-        { text: "LSI", align: "start", value: "lsi.value" }
+        { text: "LSI", align: "start", value: "lsi.value" },
       ],
       perPage: 5,
       page: 1,
@@ -203,8 +203,8 @@ export default Vue.extend({
         "light-blue darken-1",
         "blue darken-1",
         "indigo darken-1",
-        "deep-purple darken-1"
-      ]
+        "deep-purple darken-1",
+      ],
     }
   },
   created() {
@@ -215,7 +215,7 @@ export default Vue.extend({
       this.page = Number(localStorage.getItem("histPage"))
     this.$store.dispatch("pool/fetchPaginatedPoolHistory", {
       page: this.page,
-      perPage: this.perPage
+      perPage: this.perPage,
     })
   },
   computed: {
@@ -233,28 +233,28 @@ export default Vue.extend({
       "poolHistory",
       "chemicalConstants",
       "currentPool",
-      "totalHistory"
-    ])
+      "totalHistory",
+    ]),
   },
   methods: {
     setPerPage() {
       localStorage.setItem("histPerPage", parseInt(this.perPage))
       this.$store.dispatch("pool/fetchPaginatedPoolHistory", {
         perPage: this.perPage,
-        page: this.page
+        page: this.page,
       })
     },
     setPage() {
       localStorage.setItem("histPage", parseInt(this.page))
       this.$store.dispatch("pool/fetchPaginatedPoolHistory", {
         perPage: this.perPage,
-        page: this.page
+        page: this.page,
       })
     },
     clickReading(event) {
       this.$router.push({
         name: "reading-show",
-        params: { objectId: String(event.objectId) }
+        params: { objectId: String(event.objectId) },
       })
     },
     getColor(value) {
@@ -276,7 +276,7 @@ export default Vue.extend({
       if (value < range[0]) return "red lighten-1"
       else if (value > range[1]) return "red lighten-1"
       else return "green accent-3"
-    }
-  }
-})
+    },
+  },
+}
 </script>

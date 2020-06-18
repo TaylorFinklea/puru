@@ -23,7 +23,7 @@
                 v-on="on"
                 :to="{
                   name: 'reading-edit',
-                  params: { objectId: lastPoolReading.objectId }
+                  params: { objectId: lastPoolReading.objectId },
                 }"
                 class="mr-4"
               >
@@ -39,7 +39,7 @@
                 v-on="on"
                 :to="{
                   name: 'reading-report',
-                  params: { objectId: lastPoolReading.objectId }
+                  params: { objectId: lastPoolReading.objectId },
                 }"
               >
                 <v-icon>mdi-file</v-icon>
@@ -65,24 +65,26 @@
   </v-container>
 </template>
 
-<script>
+<script lang="ts">
 // @ is an alias to /src
 import { mapGetters } from "vuex"
 import ChemicalsTable from "@/components/ChemicalsTable.vue"
 import LsiReport from "@/components/LsiReport.vue"
 import moment from "moment"
 
+//@group Views
 export default {
   name: "Home",
   props: {
+    // The last reading for the current pool
     lastPoolReading: {
       type: Object,
-      required: true
-    }
+      required: true,
+    },
   },
   components: {
     ChemicalsTable,
-    LsiReport
+    LsiReport,
   },
   computed: {
     formattedDate() {
@@ -93,7 +95,7 @@ export default {
         return JSON.parse(localStorage.getItem("Parse/purucalc/currentUser"))
       else return { username: "" }
     },
-    ...mapGetters("pool", ["getLatestReading"])
-  }
+    ...mapGetters("pool", ["getLatestReading"]),
+  },
 }
 </script>
