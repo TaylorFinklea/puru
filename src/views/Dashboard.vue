@@ -201,27 +201,24 @@ export default {
         lsiSeries: lsiSeries,
       }
     },
+    // @vuese
+    // For every chemical in the pool history, creates a series to be used to make the chart series.
+    // Returns an Object of chemical history.
+    // @type Object
     getChemicalHistory(chemical) {
       const values = _.map(this.poolHistory, `values.${chemical}.value`)
       const dates = _.map(this.poolHistory, `date`)
-      //const temperatures = _.map(this.poolHistory, `temperature`)
-      //const series = _.zipWith(dates, values, (x, y) => ({ x, y }));
 
       // series is used by Apex Charts, must be in this format for blank entries to show correctly
       const series = []
-      //const tempSeries = []
       for (const i in values) {
         series.push({ x: dates[i], y: values[i] })
       }
-      //for (const t in temperatures) {
-      //  tempSeries.push({ x: dates[t], y: temperatures[t] })
-      //}
       return {
         values: values,
         dates: dates,
         constants: this.chemicalConstants[chemical],
         series: series,
-        //tempSeries: tempSeries,
         name: chemical,
       }
     },
