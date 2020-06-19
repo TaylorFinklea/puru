@@ -1,15 +1,19 @@
 <template>
   <v-container>
     <v-card>
+      <!-- Title -->
       <v-card-title class="headline">Manual Calculator</v-card-title>
+      <!-- Switch for calculating LSI or not -->
       <v-switch
         v-model="calculateLsi"
         class="mx-4"
         label="Calculate LSI"
         @change="resetValidation"
       ></v-switch>
+      <!-- Section for Chemicals -->
       <v-card-title class="title">Chemicals</v-card-title>
       <v-row>
+        <!-- Chlorine -->
         <v-col class="px-10 py-0" cols="6" md="3">
           <v-text-field
             v-model.number="chemicals.chlorine.value"
@@ -22,6 +26,7 @@
             @blur="$v.$touch()"
           ></v-text-field>
         </v-col>
+        <!-- Combined Chlorine -->
         <v-col class="px-10 py-0" cols="6" md="3">
           <v-text-field
             v-model.number="chemicals.combinedChlorine.value"
@@ -34,6 +39,7 @@
             @blur="$v.$touch()"
           ></v-text-field>
         </v-col>
+        <!-- pH -->
         <v-col class="px-10 py-0" cols="6" md="3">
           <v-text-field
             v-model.number="chemicals.ph.value"
@@ -47,6 +53,7 @@
             @blur="$v.$touch()"
           ></v-text-field>
         </v-col>
+        <!-- Cyanuric Acid -->
         <v-col class="px-10 py-0" cols="6" md="3">
           <v-text-field
             v-model.number="chemicals.cyanuric.value"
@@ -60,6 +67,7 @@
             @blur="$v.$touch()"
           ></v-text-field>
         </v-col>
+        <!-- Alkalinity -->
         <v-col class="px-10 py-0" cols="6" md="3">
           <v-text-field
             v-model.number="chemicals.alkalinity.value"
@@ -73,6 +81,7 @@
             @blur="$v.$touch()"
           ></v-text-field>
         </v-col>
+        <!-- Calcium Hardness -->
         <v-col class="px-10 py-0" cols="6" md="3">
           <v-text-field
             v-model.number="chemicals.calciumHardness.value"
@@ -86,6 +95,7 @@
             @blur="$v.$touch()"
           ></v-text-field>
         </v-col>
+        <!-- Sodium -->
         <v-col class="px-10 py-0" cols="6" md="3">
           <v-text-field
             v-model.number="chemicals.sodium.value"
@@ -98,6 +108,7 @@
             @blur="$v.$touch()"
           ></v-text-field>
         </v-col>
+        <!-- TDS -->
         <v-col class="px-10 py-0" cols="6" md="3">
           <v-text-field
             v-model.number="chemicals.tds.value"
@@ -112,8 +123,11 @@
           ></v-text-field>
         </v-col>
       </v-row>
+
+      <!-- Section for Pool -->
       <v-card-title class="title">Pool</v-card-title>
       <v-row>
+        <!-- Gallons -->
         <v-col class="px-10 py-0" cols="6" md="3">
           <v-text-field
             v-model.number="reading.pool.gallons"
@@ -124,6 +138,7 @@
             @blur="$v.$touch()"
           ></v-text-field>
         </v-col>
+        <!-- Temperature -->
         <v-col class="px-10 py-0" cols="6" md="3">
           <v-text-field
             v-model.number="reading.temperature"
@@ -134,6 +149,7 @@
             @blur="$v.$touch()"
           ></v-text-field>
         </v-col>
+        <!-- In Ground -->
         <v-col class="px-10 py-0" cols="6" md="3">
           <v-switch
             inset
@@ -141,6 +157,7 @@
             v-model="reading.pool.inGround"
           ></v-switch>
         </v-col>
+        <!-- Outdoors -->
         <v-col class="px-10 py-0" cols="6" md="3">
           <v-switch
             inset
@@ -148,6 +165,7 @@
             v-model="reading.pool.outdoors"
           ></v-switch>
         </v-col>
+        <!-- Pool RX -->
         <v-col class="px-10 py-0" cols="6" md="3">
           <v-switch
             inset
@@ -155,19 +173,24 @@
             v-model="reading.pool.poolRX"
           ></v-switch>
         </v-col>
+        <!-- Spa -->
         <v-col class="px-10 py-0" cols="6" md="3">
           <v-switch inset label="Spa" v-model="reading.pool.spa"></v-switch>
         </v-col>
       </v-row>
     </v-card>
+
+    <!-- Report Section -->
     <v-card class="mt-10">
       <v-card-title class="headline">Report</v-card-title>
       <v-container class="px-5 pb-5">
+        <!-- If LSI is set, show the report -->
         <LsiReport
           v-if="calculateLsi && lsiValue"
           :value="lsiValue"
           class="px-14"
         />
+        <!-- If gallons has been filled out, show the report for recorded chemicals -->
         <v-container v-if="reading.pool.gallons">
           <ChemicalReportCard
             v-for="read in recordedChemicals"
@@ -194,13 +217,21 @@ import lsi from "@/mixins/lsi.ts"
 import * as _ from "lodash"
 import moment from "moment"
 
-export default Vue.extend({
+// @group Views
+// A manual calculator that mirrors the functionality of the Report for a reading.
+// This does not create a reading and will not be saved to the backend.
+// Shows the same information as the ReadingReport, while being able to enter the reading and pool information manually.
+export default {
   name: "ManualCalculator",
   mixins: [lsi],
   data() {
     return {
+      // Whether or not to calculate LSI
       calculateLsi: true,
+      // Holds all of the chemicals and their values, merged with the chemical constants.
+      // Vmodel for the chemical inputs in the form
       chemicals: {},
+      // Blank reading object, vmodel for the form, except for Values, which is handled by Chemicals
       reading: {
         temperature: null,
         pool: {
@@ -208,66 +239,80 @@ export default Vue.extend({
           inGround: false,
           outdoors: false,
           poolRX: false,
-          spa: false
+          spa: false,
         },
         values: {
           chlorine: {
             value: null,
-            recorded: false
+            recorded: false,
           },
           combinedChlorine: {
             value: null,
-            recorded: false
+            recorded: false,
           },
           ph: {
             value: null,
-            recorded: false
+            recorded: false,
           },
           cyanuric: {
             value: null,
-            recorded: false
+            recorded: false,
           },
           alkalinity: {
             value: null,
-            recorded: false
+            recorded: false,
           },
           calciumHardness: {
             value: null,
-            recorded: false
+            recorded: false,
           },
           sodium: {
             value: null,
-            recorded: false
+            recorded: false,
           },
           tds: {
             value: null,
-            recorded: false
-          }
-        }
-      }
+            recorded: false,
+          },
+        },
+      },
     }
   },
   components: {
     ChemicalReportCard,
-    LsiReport
+    LsiReport,
   },
   created() {
+    // Merge the reading.values with the chemical contants
     this.chemicals = _.merge(this.reading.values, this.chemicalConstants)
   },
   methods: {
+    // @vuese
+    // Reset validation for vuelidate, then touch everything.
     resetValidation() {
       this.$v.$reset()
       this.$v.$touch()
-    }
+    },
   },
   computed: {
+    // @vuese
+    // Returns only the chemicals that were marked as recorded.
+    // @type Object
     recordedChemicals() {
       return _.pickBy(this.chemicals, "recorded")
     },
+
+    // @vuese
+    // Returns the date formatted to human readable
+    // @type String
     formattedDate() {
       return moment({}).format("dddd, MMMM Do YYYY")
     },
 
+    // @vuese
+    // Returns the lsi value, if all required chemicals have been entered.
+    // Otherwise returns null
+    // @type `Number / Null`
     lsiValue() {
       if (
         this.chemicals.ph.value &&
@@ -280,12 +325,22 @@ export default Vue.extend({
         return Number(this.lsi(this.reading, this.reading.values))
       else return null
     },
+
+    // @vuese
+    // Returns an array of errors, if there are errors caught by Vuelidate
+    // otherwise, returns an empty array.
+    // @type Array
     gallonErrors() {
       const errors = []
       if (!this.$v.reading.pool.gallons.$dirty) return errors
       !this.$v.reading.pool.gallons.required && errors.push("Required")
       return errors
     },
+
+    // @vuese
+    // Returns an array of errors, if there are errors caught by Vuelidate
+    // otherwise, returns an empty array.
+    // @type Array
     temperatureErrors() {
       const errors = []
       if (!this.calculateLsi) return []
@@ -294,6 +349,11 @@ export default Vue.extend({
         errors.push("Required to calculate LSI")
       return errors
     },
+
+    // @vuese
+    // Returns an array of errors, if there are errors caught by Vuelidate
+    // otherwise, returns an empty array.
+    // @type Array
     phErrors() {
       const errors = []
       if (!this.calculateLsi) return []
@@ -302,6 +362,11 @@ export default Vue.extend({
       !this.$v.chemicals.ph.required && errors.push("Required to calculate LSI")
       return errors
     },
+
+    // @vuese
+    // Returns an array of errors, if there are errors caught by Vuelidate
+    // otherwise, returns an empty array.
+    // @type Array
     cyanuricErrors() {
       const errors = []
       if (!this.calculateLsi) return []
@@ -311,6 +376,11 @@ export default Vue.extend({
         errors.push("Required to calculate LSI")
       return errors
     },
+
+    // @vuese
+    // Returns an array of errors, if there are errors caught by Vuelidate
+    // otherwise, returns an empty array.
+    // @type Array
     alkalinityErrors() {
       const errors = []
       if (!this.calculateLsi) return []
@@ -320,6 +390,11 @@ export default Vue.extend({
         errors.push("Required to calculate LSI")
       return errors
     },
+
+    // @vuese
+    // Returns an array of errors, if there are errors caught by Vuelidate
+    // otherwise, returns an empty array.
+    // @type Array
     calciumHardnessErrors() {
       const errors = []
       if (!this.calculateLsi) return []
@@ -329,6 +404,11 @@ export default Vue.extend({
         errors.push("Required to calculate LSI")
       return errors
     },
+
+    // @vuese
+    // Returns an array of errors, if there are errors caught by Vuelidate
+    // otherwise, returns an empty array.
+    // @type Array
     tdsErrors() {
       const errors = []
       if (!this.calculateLsi) return []
@@ -338,58 +418,58 @@ export default Vue.extend({
         errors.push("Required to calculate LSI")
       return errors
     },
-    ...mapState("pool", ["chemicalConstants", "lsiConstants"])
+    ...mapState("pool", ["chemicalConstants", "lsiConstants"]),
   },
   validations: {
     reading: {
       temperature: {
-        required: requiredIf(function() {
+        required: requiredIf(function () {
           return this.calculateLsi
-        })
+        }),
       },
       pool: {
         gallons: {
-          required
-        }
-      }
+          required,
+        },
+      },
     },
     chemicals: {
       ph: {
         value: {
-          required: requiredIf(function() {
+          required: requiredIf(function () {
             return this.calculateLsi
-          })
-        }
+          }),
+        },
       },
       cyanuric: {
         value: {
-          required: requiredIf(function() {
+          required: requiredIf(function () {
             return this.calculateLsi
-          })
-        }
+          }),
+        },
       },
       alkalinity: {
         value: {
-          required: requiredIf(function() {
+          required: requiredIf(function () {
             return this.calculateLsi
-          })
-        }
+          }),
+        },
       },
       calciumHardness: {
         value: {
-          required: requiredIf(function() {
+          required: requiredIf(function () {
             return this.calculateLsi
-          })
-        }
+          }),
+        },
       },
       tds: {
         value: {
-          required: requiredIf(function() {
+          required: requiredIf(function () {
             return this.calculateLsi
-          })
-        }
-      }
-    }
-  }
-})
+          }),
+        },
+      },
+    },
+  },
+}
 </script>

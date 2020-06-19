@@ -1,5 +1,7 @@
 # NotFound
 
+Standard 404 page, with a link back to the home page.
+
 ## Props
 
 <!-- @vuese:NotFound:props:start -->
