@@ -12,9 +12,11 @@
 // Standard 404 page, with a link back to the home page.
 export default {
   props: {
+    // The resource the user was trying to access
     resource: {
       type: String,
       required: true,
+      default: "Page",
     },
   },
 }

@@ -7,7 +7,7 @@ Standard 404 page, with a link back to the home page.
 <!-- @vuese:NotFound:props:start -->
 |Name|Description|Type|Required|Default|
 |---|---|---|---|---|
-|resource|-|`String`|`true`|-|
+|resource|The resource the user was trying to access|`String`|`true`|Page|
 
 <!-- @vuese:NotFound:props:end -->
 
