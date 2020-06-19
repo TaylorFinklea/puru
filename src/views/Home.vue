@@ -60,17 +60,20 @@
           </v-tooltip>
         </v-card-actions>
       </v-container>
+      <!-- Pool name and date -->
       <v-card-subtitle class="title py-0" v-if="lastPoolReading"
         >{{ lastPoolReading.pool.name }} | {{ formattedDate }}</v-card-subtitle
       >
+      <!-- Reading temperature -->
       <v-card-text class="subtitle-1" v-if="lastPoolReading.temperature"
         >Temperature {{ lastPoolReading.temperature }}°F</v-card-text
       >
+      <!-- Lsi Report -->
       <LsiReport
         v-if="lastPoolReading.lsi.value"
         :value="lastPoolReading.lsi.value"
       />
-
+      <!-- Chemical Table -->
       <ChemicalsTable :chemicals="getLatestReading" :readonly="true" />
     </v-card>
   </v-container>
