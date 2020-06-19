@@ -54,7 +54,7 @@
                   v-on="on"
                   :to="{
                     name: 'pool-edit',
-                    params: { objectId: pool.objectId }
+                    params: { objectId: pool.objectId },
                   }"
                   class="mr-4"
                 >
@@ -103,15 +103,32 @@
 <script lang="ts">
 import Vue from "vue"
 import { mapState } from "vuex"
-export default Vue.extend({
+
+// @group Views
+export default {
   data() {
     return {
+      //@vuese
+      // When true, the pool will be deleted from the backend
       confirmDelete: false,
+
+      //@vuese
+      // Defaults to blank object for pool deletion,
+      // Replaced with pool to be deleted when delete icon is clicked
       pendingPoolDelete: { name: "", objectId: "" },
+
+      //@vuese
+      // ID of the selected current pool
       poolId: null,
+
+      //@vuese
+      // Error message when user tries to delete a pool with associated readings
       deleteError:
         "This pool has readings associated with it, delete or move readings to another pool",
-      deleteSnackbar: false
+
+      //@vuese
+      // Show the Delete Snackbar
+      deleteSnackbar: false,
     }
   },
   created() {
@@ -119,7 +136,7 @@ export default Vue.extend({
     this.poolId = this.currentPool.objectId
   },
   computed: {
-    ...mapState("pool", ["pools", "currentPool", "poolHistory"])
+    ...mapState("pool", ["pools", "currentPool", "poolHistory"]),
   },
   methods: {
     pendingDelete(pool) {
@@ -150,9 +167,9 @@ export default Vue.extend({
     },
     updateCurrentPool() {
       this.$store.dispatch("pool/fetchPool", this.poolId)
-    }
-  }
-})
+    },
+  },
+}
 </script>
 
 <style></style>
