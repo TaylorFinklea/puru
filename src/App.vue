@@ -18,11 +18,7 @@ export default Vue.extend({
 
   components: {
     AppBar,
-    LoadingBar
+    LoadingBar,
   },
-
-  data: () => ({
-    showPassword: false
-  })
 })
 </script>

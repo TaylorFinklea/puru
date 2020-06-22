@@ -1,4 +1,5 @@
 <template>
+  <!-- Render the chart -->
   <apexchart
     type="area"
     :options="chemicalOptions"
@@ -6,23 +7,33 @@
   ></apexchart>
 </template>
 
-<script>
-// @ is an alias to /src
+<script lang="ts">
+// suppressing ts errors for now until vue 3
+//@ts-nocheck
 import Vue from "vue"
 import VueApexCharts from "vue-apexcharts"
 
-export default Vue.extend({
-  name: "GraphLine",
+// @group Components
+// Line Graph for displaying Chemicals dynamically.
+// Takes in the chemical and uses it's values to display the graph.
+// `Vuex Store - none`
+export default {
+  name: "GraphLineChemical",
   components: {
-    apexchart: VueApexCharts
+    apexchart: VueApexCharts,
   },
   props: {
+    // A single chemical from a reading
     chemical: {
       type: Object,
-      required: true
-    }
+      required: true,
+    },
   },
   computed: {
+    // @vuese
+    // Used to set the Apex Charts theme to either dark or light.
+    // Gets its value from Vuetify
+    // @type String
     theme() {
       if (this.$vuetify.theme.dark) {
         return "dark"
@@ -30,15 +41,20 @@ export default Vue.extend({
         return "light"
       }
     },
+    // @vuese
+    // Used by Apex Charts to display the series. Returns an object with the series data.
+    // @type Object
     chemicalSeries() {
       return [
         {
           name: `${this.chemical.name} Series`,
-          data: this.chemical.series
-          //data: this.chemical.values
-        }
+          data: this.chemical.series,
+        },
       ]
     },
+    // @vuese
+    // Options used by Apex Charts. Returns object with settings for chart.
+    // @type Object
     chemicalOptions() {
       return {
         chart: {
@@ -48,50 +64,50 @@ export default Vue.extend({
           zoom: {
             type: "x",
             enabled: false,
-            autoScaleYaxis: true
+            autoScaleYaxis: true,
           },
           toolbar: {
             autoSelected: "zoom",
-            show: false
-          }
+            show: false,
+          },
         },
 
         xaxis: {
           //categories: this.chemical.dates,
-          type: "timedate"
+          type: "timedate",
         },
         theme: {
-          mode: this.theme
+          mode: this.theme,
         },
         yaxis: {
           min: this.chemical.constants.dataRange[0],
           //max: this.chemical.constants.dataRange[1],
           title: {
-            text: "PPM"
-          }
+            text: "PPM",
+          },
         },
         fill: {
-          colors: [this.chemical.constants.colorSecondaryHex]
+          colors: [this.chemical.constants.colorSecondaryHex],
         },
         stroke: {
-          colors: [this.chemical.constants.colorPrimaryHex]
+          colors: [this.chemical.constants.colorPrimaryHex],
         },
         dataLabels: {
-          enabled: false
+          enabled: false,
         },
         legend: {
-          show: false
+          show: false,
         },
         markers: {
           size: 3,
-          colors: [this.chemical.constants.colorPrimaryHex]
+          colors: [this.chemical.constants.colorPrimaryHex],
         },
         title: {
           text: `${this.chemical.constants.name} (${this.chemical.constants.abb})`,
-          align: "left"
-        }
+          align: "left",
+        },
       }
-    }
-  }
-})
+    },
+  },
+}
 </script>

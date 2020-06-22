@@ -1,6 +1,7 @@
 <template>
   <v-container>
     <v-card>
+      <!-- This card is self explaintory -->
       <v-card-title class="headline"
         >{{ reading.pool.name }} - Reading Report</v-card-title
       >
@@ -29,24 +30,34 @@ import ChemicalReportCard from "@/components/ChemicalReportCard.vue"
 import * as _ from "lodash"
 import moment from "moment"
 
-export default Vue.extend({
+// @group Views
+// Report to show the values of each chemical and any adjustments that are needed.
+// If a chemical is out of range, the ChemicalReportCard will suggest a correction.
+// `Vuex Store - None`
+export default {
   name: "ReadingReport",
   props: {
+    // Reading to show in the report
     reading: {
       type: Object,
-      required: true
-    }
+      required: true,
+    },
   },
   components: {
-    ChemicalReportCard
+    ChemicalReportCard,
   },
   computed: {
+    // @vuese
+    // Return all recarded readings
     recordedReadings() {
       return _.pickBy(this.reading.values, "recorded")
     },
+
+    // @vuese
+    // Return date in human readable format
     formattedDate() {
       return moment(this.reading.date).format("dddd, MMMM Do YYYY")
-    }
-  }
-})
+    },
+  },
+}
 </script>

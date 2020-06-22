@@ -6,13 +6,18 @@
     <router-link to="/">Back to the home page</router-link>
   </v-card>
 </template>
-<script>
+
+<script lang="ts">
+// @group Views
+// Standard 404 page, with a link back to the home page.
 export default {
   props: {
+    // The resource the user was trying to access
     resource: {
       type: String,
-      required: true
-    }
-  }
+      required: true,
+      default: "Page",
+    },
+  },
 }
 </script>
