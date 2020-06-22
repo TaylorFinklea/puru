@@ -38,7 +38,10 @@ export const actions = {
   async register({ commit }, { username, password }) {
     try {
       await ParseService.registerUser(username, password)
-      //commit("SET_CURRENT_USER", null)
+      commit(
+        "SET_CURRENT_USER",
+        JSON.parse(localStorage.getItem("Parse/purucalc/currentUser"))
+      )
     } catch (error) {
       console.error(error)
     }
@@ -46,7 +49,10 @@ export const actions = {
   async update({ commit }, { userObject }) {
     try {
       await ParseService.updateUser(userObject)
-      //commit("SET_CURRENT_USER", null)
+      commit(
+        "SET_CURRENT_USER",
+        JSON.parse(localStorage.getItem("Parse/purucalc/currentUser"))
+      )
     } catch (error) {
       console.error(error)
     }
