@@ -18,7 +18,6 @@ Default page, shows the latest reading results for the current pool. `Vuex Store
 |Computed|Type|Description|From Store|
 |---|---|---|---|
 |formattedDate|`String`|Returns the date formatted to human readable|No|
-|currentUser|`Object`|Returns the user object of the logged in user.|No|
 
 <!-- @vuese:Home:computed:end -->
 
