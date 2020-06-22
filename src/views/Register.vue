@@ -71,7 +71,7 @@ import { required, email, sameAs, minLength } from "vuelidate/lib/validators"
 // Logs in the user after registration
 // `Vuex Store - None`
 export default {
-  name: "LoginMain",
+  name: "RegisterUser",
 
   data() {
     return {
