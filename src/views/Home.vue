@@ -82,7 +82,7 @@
 <script lang="ts">
 // suppressing ts errors for now until vue 3
 //@ts-nocheck
-import { mapGetters } from "vuex"
+import { mapState, mapGetters } from "vuex"
 import ChemicalsTable from "@/components/ChemicalsTable.vue"
 import LsiReport from "@/components/LsiReport.vue"
 import moment from "moment"
@@ -111,14 +111,7 @@ export default {
       return moment(this.lastPoolReading.date).format("ddd, MMM Do YYYY")
     },
 
-    // @vuese
-    // Returns the user object of the logged in user.
-    // @type Object
-    currentUser() {
-      if (localStorage.getItem("Parse/purucalc/currentUser"))
-        return JSON.parse(localStorage.getItem("Parse/purucalc/currentUser"))
-      else return { username: "" }
-    },
+    ...mapState("user", ["currentUser"]),
     ...mapGetters("pool", ["getLatestReading"]),
   },
 }
