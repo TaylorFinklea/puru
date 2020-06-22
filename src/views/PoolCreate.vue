@@ -310,6 +310,7 @@ import { required, minLength, maxLength } from "vuelidate/lib/validators"
 // @group Views
 // Create a new Pool. Upon submit, pool object is saved to the backend
 // and assigned to the current user.
+// `Vuex Store - None`
 export default {
   name: "PoolCreate",
   props: {

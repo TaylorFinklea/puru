@@ -1,6 +1,6 @@
 # PoolCreate
 
-Create a new Pool. Upon submit, pool object is saved to the backend and assigned to the current user.
+Create a new Pool. Upon submit, pool object is saved to the backend and assigned to the current user. `Vuex Store - None`
 
 ## Props
 
