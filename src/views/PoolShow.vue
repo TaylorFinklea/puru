@@ -40,7 +40,7 @@
       <v-card
         v-for="pool in pools"
         color="primary"
-        :key="`${pool.objectId}_${pendingPoolDelete.name}`"
+        :key="pool.objectId"
         class="ma-4"
       >
         <v-container class="d-flex justify-space-between pa-0">
@@ -73,10 +73,10 @@
             </v-tooltip>
             <v-dialog v-model="confirmDelete" max-width="300">
               <v-card>
-                <v-card-title class="headline"
-                  >Delete
-                  {{ pendingPoolDelete.name.toUpperCase() }}?</v-card-title
-                >
+                <v-card-title class="headline">
+                  Delete
+                  {{ pendingPoolDelete.name.toUpperCase() }}?
+                </v-card-title>
                 <v-card-text>
                   Are you sure that you want to delete
                   <b>{{ pendingPoolDelete.name.toUpperCase() }}</b
@@ -85,7 +85,7 @@
                 <v-card-actions>
                   <v-btn
                     color="error"
-                    @click="deleteReading(pendingPoolDelete.objectId)"
+                    @click="deletePool(pendingPoolDelete.objectId)"
                     >YES</v-btn
                   >
                   <v-spacer></v-spacer>
@@ -101,10 +101,15 @@
 </template>
 
 <script lang="ts">
+// suppressing ts errors for now until vue 3
+//@ts-nocheck
 import Vue from "vue"
 import { mapState } from "vuex"
 
 // @group Views
+// Shows all pools assigned to the current user, with the option to edit, delete or create pools.
+// Select the Current Pool from list of available pools.
+// `Vuex Store - pool/pools, pool/poolHistory, pool/currentPool `
 export default {
   data() {
     return {
@@ -132,6 +137,7 @@ export default {
     }
   },
   created() {
+    // Featch all pools for current user, then set the local poolId to the current pool's objectId
     this.$store.dispatch("pool/fetchAllPools")
     this.poolId = this.currentPool.objectId
   },
@@ -139,15 +145,31 @@ export default {
     ...mapState("pool", ["pools", "currentPool", "poolHistory"]),
   },
   methods: {
+    // @vuese
+    // When a user clicks on button to delete a pool,
+    // sets the pendingPoolDelete
+    // variable and shows the confirmDelete dialog box.
+    // @arg Pool (`Object`) - pool pending deletion
     pendingDelete(pool) {
       this.pendingPoolDelete = pool
       this.confirmDelete = true
     },
+
+    // @vuese
+    // When a user clicks NO in the confirmDelete dialog box,
+    // sets the pendingPoolDelete variable to a blank pool object
+    // and removes the confirmDelete dialog box
     stopPendingDelete() {
       this.pendingPoolDelete = { name: "", objectId: "" }
       this.confirmDelete = false
     },
-    async deleteReading(objectId) {
+
+    // @vuese
+    // Deletes a pool from the backend. Fetches the pool history for the selected pool
+    // and returns an error if there are readings associated with that pool.
+    // Otherwise, it requests to delete the pool from the backend.
+    // @arg ObjectId (`String`) - the object ID of the pool to be deleted
+    async deletePool(objectId) {
       const history = await this.$store.dispatch(
         "pool/fetchPoolHistory",
         objectId
@@ -156,7 +178,6 @@ export default {
         await this.$store.dispatch("pool/deletePool", objectId)
         this.pendingPoolDelete = { name: "", objectId: "" }
         this.confirmDelete = false
-        // NEED TO RERENDER COMPONENTS
 
         //this.$router.push({ name: "pool-show" })
       } else {
@@ -165,6 +186,9 @@ export default {
         this.deleteSnackbar = true
       }
     },
+
+    // @vuese
+    // Updates the current pool to the newly selected pool.
     updateCurrentPool() {
       this.$store.dispatch("pool/fetchPool", this.poolId)
     },
