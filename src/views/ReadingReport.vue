@@ -25,6 +25,8 @@
 </template>
 
 <script lang="ts">
+// suppressing ts errors for now until vue 3
+//@ts-nocheck
 import Vue from "vue"
 import ChemicalReportCard from "@/components/ChemicalReportCard.vue"
 import * as _ from "lodash"
