@@ -1,15 +1,27 @@
 # LoginMain
 
-import { mapActions } from "vuex" import { required } from "vuelidate/lib/validators" Main login screen.
+Register a new user. Validation with vuelidate, then sent to the backend. Logs in the user after registration `Vuex Store - None`
 
 ## Methods
 
 <!-- @vuese:LoginMain:methods:start -->
 |Method|Description|Parameters|
 |---|---|---|
-|loginUser|Attempts to log in the user with the provided username and password. Catches any errors from Parse and displays it to the user. Only continues to home screen if there aren't any errors.|-|
+|registerUser|Register new user to the backend if there are no validation errors. Then send the user to the home screen.|-|
 
 <!-- @vuese:LoginMain:methods:end -->
+
+
+## Computed
+
+<!-- @vuese:LoginMain:computed:start -->
+|Computed|Type|Description|From Store|
+|---|---|---|---|
+|usernameErrors|`Array`|Returns an array of errors, if there are errors caught by Vuelidate otherwise, returns an empty array.|No|
+|passwordErrors|`Array`|Returns an array of errors, if there are errors caught by Vuelidate otherwise, returns an empty array.|No|
+|confirmPasswordErrors|`Array`|Returns an array of errors, if there are errors caught by Vuelidate otherwise, returns an empty array.|No|
+
+<!-- @vuese:LoginMain:computed:end -->
 
 
 ## Data
@@ -17,11 +29,10 @@ import { mapActions } from "vuex" import { required } from "vuelidate/lib/valida
 <!-- @vuese:LoginMain:data:start -->
 |Name|Type|Description|Default|
 |---|---|---|---|
-|showPassword|`Boolean`|Switch for showing password|false|
-|username|`String`|Model for username|-|
-|password|`String`|Model for password|-|
-|hasError|`Boolean`|Switch for whether or not there is an error. If so, shows the error in the vcard|false|
-|loginError|`String`|Model for the error message|-|
+|showPassword|`Boolean`|Show the password|false|
+|username|`String`|Vmodel for username|-|
+|password|`String`|Vmodel for password|-|
+|confirmPassword|`String`|Vmodel for confirm password|-|
 
 <!-- @vuese:LoginMain:data:end -->
 
