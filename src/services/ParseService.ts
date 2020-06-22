@@ -224,5 +224,5 @@ export default {
     user.set("firstName", userObject.firstName)
     user.set("lastName", userObject.lastName)
     return true
-  }
+  },
 }

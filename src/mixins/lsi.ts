@@ -113,6 +113,6 @@ export default Vue.extend({
       else if (tds >= 3800 && tds < 3900) return 12.4
       else if (tds >= 3900 && tds < 4500) return 12.4
       else if (tds >= 4500) return 12.41
-    }
-  }
+    },
+  },
 })
