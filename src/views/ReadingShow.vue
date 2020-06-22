@@ -2,9 +2,9 @@
   <v-container>
     <v-card>
       <div class="d-flex justify-space-between">
-        <v-card-title class="d-flex headline">{{
-          reading.pool.name
-        }}</v-card-title>
+        <v-card-title class="d-flex headline">
+          {{ reading.pool.name }}
+        </v-card-title>
         <v-card-actions class="d-flex">
           <v-tooltip bottom>
             <template v-slot:activator="{ on }">
@@ -34,7 +34,7 @@
                 v-on="on"
                 :to="{
                   name: 'reading-edit',
-                  params: { objectId: $route.params.objectId }
+                  params: { objectId: $route.params.objectId },
                 }"
                 class="mr-4"
               >
@@ -50,7 +50,7 @@
                 v-on="on"
                 :to="{
                   name: 'reading-report',
-                  params: { reading: reading }
+                  params: { reading: reading },
                 }"
               >
                 <v-icon>mdi-file</v-icon>
@@ -72,41 +72,49 @@
   </v-container>
 </template>
 
-<script>
-// @ is an alias to /src
+<script lang="ts">
+// suppressing ts errors for now until vue 3
+//@ts-nocheck
 import ChemicalsTable from "@/components/ChemicalsTable.vue"
 import LsiReport from "@/components/LsiReport.vue"
 import moment from "moment"
-//import { mapGetters, mapState } from "vuex";
-//import * as _ from "lodash";
 
+// @group Views
+// Shows the selected reading, with all of it's values.
+// Buttons for editing, deleting or viewing report.
+// `Vuex Store - None`
 export default {
   name: "ReadingShow",
   props: {
+    // Reading to show.
     reading: {
       type: Object,
-      required: true
-    }
+      required: true,
+    },
   },
   data() {
     return {
-      confirmDelete: false
+      confirmDelete: false,
     }
   },
   components: {
     ChemicalsTable,
-    LsiReport
+    LsiReport,
   },
   computed: {
+    // @vuese
+    // Returns date in human readable
     formattedDate() {
       return moment(this.reading.date).format("ddd, MMM Do YYYY")
-    }
+    },
   },
   methods: {
+    // @vuese
+    // Delete the current reading from the backend, then go to home screen.
     deleteReading() {
       this.$store.dispatch("pool/deletePoolReading", this.reading)
       this.$router.push("/")
-    }
-  }
+    },
+  },
 }
 </script>

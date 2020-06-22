@@ -501,7 +501,6 @@
 <script lang="ts">
 // suppressing ts errors for now until vue 3
 //@ts-nocheck
-// @ is an alias to /src
 import Vue from "vue"
 import { required, requiredIf } from "vuelidate/lib/validators"
 import { mapState, mapGetters } from "vuex"
