@@ -1,5 +1,6 @@
 <template>
   <v-container>
+    <!-- Create New Pool button -->
     <v-btn
       :to="{ name: 'pool-create' }"
       color="secondary"
@@ -11,6 +12,8 @@
     >
       <v-icon>mdi-plus</v-icon>
     </v-btn>
+
+    <!-- Select Current Pool dropdown -->
     <v-card class="pa-2">
       <v-card-title class="headline">
         <b>Pools</b>
@@ -37,6 +40,8 @@
         {{ deleteError }}
         <v-btn dark text @click="deleteSnackbar = false">Close</v-btn>
       </v-snackbar>
+
+      <!-- Generate a card for all pools, with edit and delete buttons -->
       <v-card
         v-for="pool in pools"
         color="primary"
@@ -44,10 +49,13 @@
         class="ma-4"
       >
         <v-container class="d-flex justify-space-between pa-0">
+          <!-- Title -->
           <v-card-title class="d-flex headline">
             <b>{{ pool.name }}</b>
           </v-card-title>
+          <!-- Card actions -->
           <v-card-actions class="d-flex">
+            <!-- Edit -->
             <v-tooltip bottom>
               <template v-slot:activator="{ on }">
                 <v-btn
@@ -61,16 +69,21 @@
                   <v-icon>mdi-pencil</v-icon>
                 </v-btn>
               </template>
+              <!-- Tooltip text -->
               <span>Edit Pool</span>
             </v-tooltip>
+            <!-- Delete -->
             <v-tooltip bottom>
               <template v-slot:activator="{ on }">
                 <v-btn v-on="on" class="mr-4" @click.stop="pendingDelete(pool)">
                   <v-icon>mdi-delete</v-icon>
                 </v-btn>
               </template>
+              <!-- Tooltip text -->
               <span>Delete Pool</span>
             </v-tooltip>
+
+            <!-- Pool Delete Dialog Box -->
             <v-dialog v-model="confirmDelete" max-width="300">
               <v-card>
                 <v-card-title class="headline">
@@ -82,13 +95,16 @@
                   <b>{{ pendingPoolDelete.name.toUpperCase() }}</b
                   >?
                 </v-card-text>
+                <!-- Actions -->
                 <v-card-actions>
+                  <!-- YES -->
                   <v-btn
                     color="error"
                     @click="deletePool(pendingPoolDelete.objectId)"
                     >YES</v-btn
                   >
                   <v-spacer></v-spacer>
+                  <!-- NO -->
                   <v-btn color="info" @click="stopPendingDelete()">NO</v-btn>
                 </v-card-actions>
               </v-card>
@@ -142,10 +158,11 @@ export default {
     this.poolId = this.currentPool.objectId
   },
   computed: {
+    // @vuese
     ...mapState("pool", ["pools", "currentPool", "poolHistory"]),
   },
   methods: {
-    // @vuese
+    //@vuese
     // When a user clicks on button to delete a pool,
     // sets the pendingPoolDelete
     // variable and shows the confirmDelete dialog box.
