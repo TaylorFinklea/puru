@@ -1,6 +1,6 @@
 # Home
 
-Default page, shows the latest reading results for the current pool.
+Default page, shows the latest reading results for the current pool. `Vuex Store - pool/getLatestReading`
 
 ## Props
 

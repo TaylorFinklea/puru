@@ -89,6 +89,7 @@ import moment from "moment"
 
 // @group Views
 // Default page, shows the latest reading results for the current pool.
+// `Vuex Store - pool/getLatestReading`
 export default {
   name: "Home",
   components: {

@@ -221,6 +221,7 @@ import moment from "moment"
 // A manual calculator that mirrors the functionality of the Report for a reading.
 // This does not create a reading and will not be saved to the backend.
 // Shows the same information as the ReadingReport, while being able to enter the reading and pool information manually.
+// `Vuex Store - None`
 export default {
   name: "ManualCalculator",
   mixins: [lsi],
