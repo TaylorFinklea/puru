@@ -32,3 +32,13 @@ Shows the selected reading, with all of it's values. Buttons for editing, deleti
 <!-- @vuese:ReadingShow:computed:end -->
 
 
+## Data
+
+<!-- @vuese:ReadingShow:data:start -->
+|Name|Type|Description|Default|
+|---|---|---|---|
+|confirmDelete|`Boolean`|Dialog box to confirm deletion of reading|false|
+
+<!-- @vuese:ReadingShow:data:end -->
+
+
