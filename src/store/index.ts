@@ -13,12 +13,12 @@ export default new Vuex.Store({
   modules: {
     pool,
     user,
-    loading
+    loading,
   },
   state: {
-    perPage: 3
+    perPage: 3,
   },
   mutations: {},
   actions: {},
-  getters: {}
+  getters: {},
 })

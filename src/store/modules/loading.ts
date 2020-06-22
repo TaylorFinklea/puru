@@ -3,7 +3,7 @@
 export const namespaced = true
 
 export const state = {
-  loading: 0
+  loading: 0,
 }
 
 export const mutations = {
@@ -12,7 +12,7 @@ export const mutations = {
   },
   REMOVE_LOADING(state: { loading: number }) {
     state.loading--
-  }
+  },
 }
 
 export const actions = {
@@ -21,5 +21,5 @@ export const actions = {
   },
   stopLoading({ commit }) {
     commit("REMOVE_LOADING")
-  }
+  },
 }

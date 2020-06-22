@@ -5,9 +5,9 @@ const apiClient = axios.create({
   withCredentials: false,
   headers: {
     Accept: "application/json",
-    "Content-Type": "application/json"
+    "Content-Type": "application/json",
   },
-  timeout: 10000
+  timeout: 10000,
 })
 
 export default {
@@ -30,5 +30,5 @@ export default {
   },
   deletePoolReading(id: number) {
     return apiClient.delete("/poolHistory/" + id)
-  }
+  },
 }

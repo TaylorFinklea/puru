@@ -22,5 +22,5 @@ new Vue({
     this.$store.commit("pool/INITIALIZE_STORE")
   },
   vuetify,
-  render: h => h(App)
+  render: (h) => h(App),
 }).$mount("#app")

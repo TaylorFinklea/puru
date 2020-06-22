@@ -387,7 +387,7 @@
             color="error"
             :to="{
               name: 'reading-show',
-              params: { objectId: reading.objectId }
+              params: { objectId: reading.objectId },
             }"
             >Cancel</v-btn
           >
@@ -419,11 +419,11 @@ export default Vue.extend({
   props: {
     editMode: {
       type: Boolean,
-      default: false
-    }
+      default: false,
+    },
   },
   components: {
-    ChemicalsTable
+    ChemicalsTable,
   },
   data() {
     return {
@@ -432,7 +432,7 @@ export default Vue.extend({
       chemicals: {},
       phReagent: null,
       calculateLsi: true,
-      poolId: null
+      poolId: null,
     }
   },
   validations: {
@@ -453,51 +453,51 @@ export default Vue.extend({
           return this.$store.getters["pool/getExistingReading"](value)
             ? false
             : true
-        }
+        },
       },
       temperature: {
-        required: requiredIf(function() {
+        required: requiredIf(function () {
           return this.calculateLsi
-        })
-      }
+        }),
+      },
     },
     chemicals: {
       ph: {
         value: {
-          required: requiredIf(function() {
+          required: requiredIf(function () {
             return this.calculateLsi
-          })
-        }
+          }),
+        },
       },
       cyanuric: {
         value: {
-          required: requiredIf(function() {
+          required: requiredIf(function () {
             return this.calculateLsi
-          })
-        }
+          }),
+        },
       },
       alkalinity: {
         value: {
-          required: requiredIf(function() {
+          required: requiredIf(function () {
             return this.calculateLsi
-          })
-        }
+          }),
+        },
       },
       calciumHardness: {
         value: {
-          required: requiredIf(function() {
+          required: requiredIf(function () {
             return this.calculateLsi
-          })
-        }
+          }),
+        },
       },
       tds: {
         value: {
-          required: requiredIf(function() {
+          required: requiredIf(function () {
             return this.calculateLsi
-          })
-        }
-      }
-    }
+          }),
+        },
+      },
+    },
   },
   created() {
     //this.$store.dispatch("pool/fetchLastPoolReading")
@@ -588,14 +588,14 @@ export default Vue.extend({
       "lastPoolReading",
       "lsiConstants",
       "pools",
-      "poolHistory"
+      "poolHistory",
     ]),
-    ...mapGetters("pool", ["getEmptyReadingObject"])
+    ...mapGetters("pool", ["getEmptyReadingObject"]),
   },
   watch: {
     menu(val) {
       val && setTimeout(() => (this.$refs.picker.activePicker = "YEAR"))
-    }
+    },
   },
   methods: {
     updateCurrentPool() {
@@ -610,20 +610,20 @@ export default Vue.extend({
       this.$v.$touch()
       if (!this.$v.$invalid) {
         const chems = {}
-        _.forOwn(this.chemicals, function(value, key) {
+        _.forOwn(this.chemicals, function (value, key) {
           chems[key] = {
             value: value.value,
-            recorded: value.recorded
+            recorded: value.recorded,
           }
         })
         this.reading.values = chems
         this.reading.values.ph.reagent = this.phReagent
         this.reading.pool = this.pools.find(
-          pool => pool.objectId === this.poolId
+          (pool) => pool.objectId === this.poolId
         )
         if (this.calculateLsi) {
           this.reading.lsi = {
-            value: Number(this.lsi(this.reading, this.chemicals))
+            value: Number(this.lsi(this.reading, this.chemicals)),
           }
         } else {
           this.reading.lsi = { value: null }
@@ -638,20 +638,20 @@ export default Vue.extend({
       this.$v.$touch()
       if (!this.$v.$invalid) {
         const chems = {}
-        _.forOwn(this.chemicals, function(value, key) {
+        _.forOwn(this.chemicals, function (value, key) {
           chems[key] = {
             value: value.value,
-            recorded: value.recorded
+            recorded: value.recorded,
           }
         })
         this.reading.values = chems
         this.reading.values.ph.reagent = this.phReagent
         this.reading.pool = this.pools.find(
-          pool => pool.objectId === this.poolId
+          (pool) => pool.objectId === this.poolId
         )
         if (this.calculateLsi) {
           this.reading.lsi = {
-            value: Number(this.lsi(this.reading, this.chemicals))
+            value: Number(this.lsi(this.reading, this.chemicals)),
           }
         } else {
           this.reading.lsi = { value: null }
@@ -660,7 +660,7 @@ export default Vue.extend({
         this.$store.dispatch("pool/updatePoolReading", this.reading).then(() =>
           this.$router.push({
             name: "reading-show",
-            params: { objectId: String(this.reading.objectId) }
+            params: { objectId: String(this.reading.objectId) },
           })
         )
       }
@@ -677,9 +677,9 @@ export default Vue.extend({
         id: id,
         date: date,
         temperature: temperature,
-        values: {}
+        values: {},
       }
-    }
-  }
+    },
+  },
 })
 </script>
