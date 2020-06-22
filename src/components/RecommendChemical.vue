@@ -5,6 +5,7 @@
         <v-card-text class="headline py-0">Recommendation</v-card-text>
         <v-divider></v-divider>
         <v-container class="px-5">
+          <!-- Show recommendations -->
           <v-card light :color="reading.colorLight">
             <v-card-text
               v-for="(rec, index) in recommendation"
@@ -12,6 +13,7 @@
               class="title py-2 font-weight-bold black--text"
               >{{ rec }}</v-card-text
             >
+            <!-- Show any notes -->
             <v-card-text
               class="subtitle-2 py-0"
               v-for="(note, index) in notes"
@@ -21,6 +23,8 @@
           </v-card>
         </v-container>
       </v-col>
+
+      <!-- Extra Input Depending on Chemical -->
       <v-col class="py-0">
         <!-- CHLORINE -->
         <v-select
@@ -55,25 +59,50 @@
 // suppressing ts errors for now until vue 3
 //@ts-nocheck
 import Vue from "vue"
-import { mapState } from "vuex"
-export default Vue.extend({
+
+// @group Components
+// Renders recommendations for the passed in chemical.
+// `Vuex Store - None`
+export default {
   props: {
+    // Reading for a single chemical
     reading: {
       type: Object,
-      required: true
+      required: true,
     },
+    // Standard pool object
     pool: {
       type: Object,
-      required: true
-    }
+      required: true,
+    },
   },
   data() {
     return {
+      // @vuese
+      // optional intro, has different formatting from recommendation
       intro: "",
+
+      // @vuese
+      // This is the array where recommendations are sent, then displayed recursively to the user
       recommendation: [],
+
+      // @vuese
+      // This is for subnotes underneath the recommendation, text is smaller than for recommendation
       notes: [],
+
+      // @vuese
+      // Options for chlorine percent level that the user can select
+      // Recommended amounts are recalculated depending on this value in chlorineIncreaseTable
       chlorinePercentAvailable: [10, 12, 35, 45, 60, 65, 75, 90, 100],
+
+      // @vuese
+      // Model for the selected percentage, defaults to 12
       chlorineSelectedPercent: 12,
+
+      // @vuese
+      // Table for increasing chlorine depending on the % of available chlorine
+      // `amountPer500` is the amount required per 500 gallons.
+      // `unit` is the unit of measurement
       chlorineIncreaseTable: {
         10: { amountPer500: 0.64, unit: "fl oz" },
         12: { amountPer500: 0.533, unit: "fl oz" },
@@ -83,32 +112,89 @@ export default Vue.extend({
         65: { amountPer500: 0.103, unit: "oz" },
         75: { amountPer500: 0.095, unit: "oz" },
         90: { amountPer500: 0.074, unit: "oz" },
-        100: { amountPer500: 0.067, unit: "oz" }
+        100: { amountPer500: 0.067, unit: "oz" },
       },
+
+      // @vuese
+      // Treatment for decreasing chlorine
+      // `amountPer500` is the amount required per 500 gallons.
+      // `unit` is the unit of measurement
       chlorineDecreaseTreatment: { amountPer500: 0.207, unit: "oz" },
+
+      // @vuese
+      // Treatment for increasing pH
+      // `amountPer500` is the amount required per 500 gallons.
+      // `unit` is the unit of measurement
       phIncreaseTreatment: { amountPer500: 0.256, unit: "oz" },
+
+      // @vuese
+      // Treatment for decreasing pH with Muriatic Acid
+      // `amountPer500` is the amount required per 500 gallons.
+      // `unit` is the unit of measurement
       phDecreaseMuriaticAcid: { amountPer500: 0.458, unit: "fl oz" },
+
+      // @vuese
+      // Treatment for decreasing pH with Dry Acid
+      // `amountPer500` is the amount required per 500 gallons.
+      // `unit` is the unit of measurement
       phDecreaseDryAcid: { amountPer500: 0.616, unit: "oz" },
+
+      // @vuese
+      // Treatment for increasing Cyanuric Acid
+      // `amountPer500` is the amount required per 500 gallons.
+      // `unit` is the unit of measurement
       cyanuricIncreaseTreatment: { amountPer500: 0.672, unit: "oz" },
+
+      // @vuese
+      // Treatment for increasing Alkalinity
+      // `amountPer500` is the amount required per 500 gallons.
+      // `unit` is the unit of measurement
       alkalinityIncreaseTreatment: { amountPer500: 1.12, unit: "oz" },
+
+      // @vuese
+      // Treatment for decreasing Alkalinity with Muriatic Acid
+      // `amountPer500` is the amount required per 500 gallons.
+      // `unit` is the unit of measurement
       alkalinityDecreaseMuriaticAcid: { amountPer500: 1.28, unit: "fl oz" },
+
+      // @vuese
+      // Treatment for decreasing Alkalinity with Dry Acid
+      // `amountPer500` is the amount required per 500 gallons.
+      // `unit` is the unit of measurement
       alkalinityDecreaseDryAcid: { amountPer500: 1.712, unit: "oz" },
+
+      // @vuese
+      // Treatment for increasing Calcium Hardness
+      // `amountPer500` is the amount required per 500 gallons.
+      // `unit` is the unit of measurement
       calciumHardnessIncreaseTreatment: { amountPer500: 0.961, unit: "oz" },
-      sodiumIncreaseTreatment: { amountPer500: 100.16, unit: "oz" }
+
+      // @vuese
+      // Treatment for increasing Sodium
+      // `amountPer500` is the amount required per 500 gallons.
+      // `unit` is the unit of measurement
+      sodiumIncreaseTreatment: { amountPer500: 100.16, unit: "oz" },
     }
   },
 
   mounted() {
+    // @vuese
+    // Set recommendation to the recommendation associated with the passed in chemical
     this.recommendation = this.recommend(this.reading.label)
   },
 
   computed: {
+    // @vuese
+    // Divide the pool volume by 500 for calculations
     volumeBy500() {
       return this.pool.gallons / 500
-    }
+    },
   },
 
   methods: {
+    // @vuese
+    // Large method that takes the chemical, and sets recommendations depending on the value.
+    // Uses data section to calculate recommendations
     recommend(chemical) {
       const recommendation = []
       const value = this.reading.value
@@ -119,6 +205,7 @@ export default Vue.extend({
       // Chlorine
       if (chemical === "chlorine") {
         if (value < low) {
+          // set the treatment depending on selected available % chlorine
           const treatment = this.chlorineIncreaseTable[
             this.chlorineSelectedPercent
           ]
@@ -127,8 +214,6 @@ export default Vue.extend({
           amount = this.volumeBy500 * treatment.amountPer500 * difference
           ;[amount, unit] = this.convertUnits(amount, unit)
 
-          //recommendation[0] =
-          //  "To raise your levels from " + value + " ppm to " + low + " ppm:";
           recommendation[0] =
             "Add " +
             amount.toFixed(2) +
@@ -146,8 +231,6 @@ export default Vue.extend({
             difference
           ;[amount, unit] = this.convertUnits(amount, unit)
 
-          //recommendation[0] =
-          //  "To raise your levels from " + value + " ppm to " + low + " ppm:";
           recommendation[0] =
             "Add " +
             amount.toFixed(2) +
@@ -193,7 +276,6 @@ export default Vue.extend({
           amount = convert[0]
           unit = convert[1]
 
-          //recommendation[0] = "To correct your pH levels:";
           recommendation[0] =
             "Add " +
             amount.toFixed(2) +
@@ -219,7 +301,6 @@ export default Vue.extend({
           amount2 = convert2[0]
           unit2 = convert2[1]
 
-          //recommendation[0] = "To correct your pH levels";
           recommendation[0] =
             "Add " +
             amount1.toFixed(2) +
@@ -235,12 +316,16 @@ export default Vue.extend({
             unit2 +
             " of Dry Acid (Sodium Bisulfate, 93.2%)"
         }
+
+        // Combined Chlorine
       } else if (chemical === "combinedChlorine") {
         this.intro = "You can reduce Combined Chlorine with one of two methods:"
         recommendation[0] =
           "Superchlorination- raising chlorination above 30 ppm will destroy chloramines"
         recommendation[1] =
           "Secondary Sanitation Systems- UV and Ozone can break down chloramines"
+
+        // Cynauric Acid
       } else if (chemical === "cyanuric") {
         if (value <= low) {
           let unit = this.cyanuricIncreaseTreatment.unit
@@ -271,6 +356,8 @@ export default Vue.extend({
           recommendation[1] =
             "Drain and refill pool if stabilzer is too high to dilute."
         }
+
+        // Alkalinity
       } else if (chemical === "alkalinity") {
         if (value <= low) {
           let unit = this.alkalinityIncreaseTreatment.unit
@@ -281,8 +368,6 @@ export default Vue.extend({
             difference
           ;[amount, unit] = this.convertUnits(amount, unit)
 
-          //recommendation[0] =
-          //  "To raise your levels from " + value + " ppm to " + low + " ppm:";
           recommendation[0] =
             "Add " +
             amount.toFixed(2) +
@@ -306,8 +391,6 @@ export default Vue.extend({
             difference
           ;[amount2, unit2] = this.convertUnits(amount2, unit2)
 
-          //recommendation[0] =
-          //  "To raise your levels from " + value + " ppm to " + low + " ppm:";
           recommendation[0] =
             "Add " +
             amount1.toFixed(2) +
@@ -323,6 +406,8 @@ export default Vue.extend({
             unit2 +
             " of Dry Acid (Sodium Bisulfate, 93.2%)"
         }
+
+        // Calcium Hardness
       } else if (chemical === "calciumHardness") {
         if (value <= low) {
           let unit = this.calciumHardnessIncreaseTreatment.unit
@@ -347,6 +432,8 @@ export default Vue.extend({
           recommendation[0] =
             "Try to dilute over time. Drain and refill pool if Calcium Hardness is too high to dilute."
         }
+
+        // Sodium
       } else if (chemical === "sodium") {
         if (value <= low) {
           let unit = this.sodiumIncreaseTreatment.unit
@@ -367,6 +454,8 @@ export default Vue.extend({
           recommendation[0] =
             "Try to dilute over time. Drain and refill pool if Sodium is too high to dilute."
         }
+
+        // TDS
       } else if (chemical === "tds") {
         if (value >= high) {
           recommendation[0] =
@@ -375,6 +464,11 @@ export default Vue.extend({
       }
       return recommendation
     },
+    // @vuese
+    // Converts the units to larger units if they exceed a certain threshold.
+    // Returns an array with the new amount and unit.
+    // @arg Amount `(Number)` - amount of treatment.
+    // @arg Unit `(String)` - unit of measurement for the treatment.
     convertUnits(amount, unit) {
       if (amount >= 16) {
         if (unit === "fl oz") {
@@ -395,7 +489,7 @@ export default Vue.extend({
       }
 
       return [amount, unit]
-    }
-  }
-})
+    },
+  },
+}
 </script>

@@ -16,21 +16,21 @@ const routes: Array<RouteConfig> = [
     beforeEnter(routeTo, routeFrom, next) {
       store
         .dispatch("pool/fetchLastPoolReading")
-        .then(lastPoolReading => {
+        .then((lastPoolReading) => {
           if (!lastPoolReading) next({ name: "reading-create" })
           else {
             routeTo.params.lastPoolReading = lastPoolReading
             next()
           }
         })
-        .catch(error => {
+        .catch((error) => {
           if (error.response && error.response.status == 404) {
             next({ name: "404", params: { resource: "home" } })
           } else {
             next({ name: "network-issue" })
           }
         })
-    }
+    },
   },
   {
     path: "/dashboard",
@@ -39,7 +39,7 @@ const routes: Array<RouteConfig> = [
     // this generates a separate chunk (about.[hash].js) for this route
     // which is lazy-loaded when the route is visited.
     component: () =>
-      import(/* webpackChunkName: "dashboard" */ "../views/Dashboard.vue")
+      import(/* webpackChunkName: "dashboard" */ "../views/Dashboard.vue"),
   },
   {
     path: "/history",
@@ -48,7 +48,7 @@ const routes: Array<RouteConfig> = [
     // this generates a separate chunk (about.[hash].js) for this route
     // which is lazy-loaded when the route is visited.
     component: () =>
-      import(/* webpackChunkName: "history" */ "../views/History.vue")
+      import(/* webpackChunkName: "history" */ "../views/History.vue"),
   },
   {
     path: "/reading/:objectId",
@@ -62,18 +62,18 @@ const routes: Array<RouteConfig> = [
     beforeEnter(routeTo, routeFrom, next) {
       store
         .dispatch("pool/fetchReading", routeTo.params.objectId)
-        .then(reading => {
+        .then((reading) => {
           routeTo.params.reading = reading
           next()
         })
-        .catch(error => {
+        .catch((error) => {
           if (error.response && error.response.status == 404) {
             next({ name: "404", params: { resource: "reading" } })
           } else {
             next({ name: "network-issue" })
           }
         })
-    }
+    },
   },
   {
     path: "/report/:objectId",
@@ -89,18 +89,18 @@ const routes: Array<RouteConfig> = [
     beforeEnter(routeTo, routeFrom, next) {
       store
         .dispatch("pool/fetchReading", routeTo.params.objectId)
-        .then(reading => {
+        .then((reading) => {
           routeTo.params.reading = reading
           next()
         })
-        .catch(error => {
+        .catch((error) => {
           if (error.response && error.response.status == 404) {
             next({ name: "404", params: { resource: "reading" } })
           } else {
             next({ name: "network-issue" })
           }
         })
-    }
+    },
   },
   {
     path: "/edit/:objectId",
@@ -116,18 +116,18 @@ const routes: Array<RouteConfig> = [
     beforeEnter(routeTo, routeFrom, next) {
       store
         .dispatch("pool/fetchReading", routeTo.params.objectId)
-        .then(reading => {
+        .then((reading) => {
           routeTo.params.reading = reading
           next()
         })
-        .catch(error => {
+        .catch((error) => {
           if (error.response && error.response.status == 404) {
             next({ name: "404", params: { resource: "reading" } })
           } else {
             next({ name: "network-issue" })
           }
         })
-    }
+    },
   },
   {
     path: "/create",
@@ -142,20 +142,20 @@ const routes: Array<RouteConfig> = [
     beforeEnter(routeTo, routeFrom, next) {
       store
         .dispatch("pool/fetchAllPools")
-        .then(pools => {
+        .then((pools) => {
           if (pools.length === 0) next({ name: "pool-create" })
           else {
             next()
           }
         })
-        .catch(error => {
+        .catch((error) => {
           if (error.response && error.response.status == 404) {
             next({ name: "404", params: { resource: "home" } })
           } else {
             next({ name: "network-issue" })
           }
         })
-    }
+    },
   },
   {
     path: "/editPool/:objectId",
@@ -169,18 +169,18 @@ const routes: Array<RouteConfig> = [
     beforeEnter(routeTo, routeFrom, next) {
       store
         .dispatch("pool/fetchPool", routeTo.params.objectId)
-        .then(pool => {
+        .then((pool) => {
           routeTo.params.pool = pool
           next()
         })
-        .catch(error => {
+        .catch((error) => {
           if (error.response && error.response.status == 404) {
             next({ name: "404", params: { resource: "pool" } })
           } else {
             next({ name: "network-issue" })
           }
         })
-    }
+    },
   },
   {
     path: "/createPool",
@@ -189,7 +189,7 @@ const routes: Array<RouteConfig> = [
     // this generates a separate chunk (about.[hash].js) for this route
     // which is lazy-loaded when the route is visited.
     component: () =>
-      import(/* webpackChunkName: "pool-create" */ "../views/PoolCreate.vue")
+      import(/* webpackChunkName: "pool-create" */ "../views/PoolCreate.vue"),
   },
   {
     path: "/pools",
@@ -198,7 +198,7 @@ const routes: Array<RouteConfig> = [
     // this generates a separate chunk (about.[hash].js) for this route
     // which is lazy-loaded when the route is visited.
     component: () =>
-      import(/* webpackChunkName: "pool-show" */ "../views/PoolShow.vue")
+      import(/* webpackChunkName: "pool-show" */ "../views/PoolShow.vue"),
   },
   {
     path: "/calculator",
@@ -209,7 +209,7 @@ const routes: Array<RouteConfig> = [
     component: () =>
       import(
         /* webpackChunkName: "pool-show" */ "../views/ManualCalculator.vue"
-      )
+      ),
   },
   {
     path: "/login",
@@ -218,7 +218,7 @@ const routes: Array<RouteConfig> = [
     // this generates a separate chunk (about.[hash].js) for this route
     // which is lazy-loaded when the route is visited.
     component: () =>
-      import(/* webpackChunkName: "login" */ "../views/Login.vue")
+      import(/* webpackChunkName: "login" */ "../views/Login.vue"),
   },
   {
     path: "/register",
@@ -227,38 +227,39 @@ const routes: Array<RouteConfig> = [
     // this generates a separate chunk (about.[hash].js) for this route
     // which is lazy-loaded when the route is visited.
     component: () =>
-      import(/* webpackChunkName: "register" */ "../views/Register.vue")
+      import(/* webpackChunkName: "register" */ "../views/Register.vue"),
   },
   {
     path: "/404",
     name: "404",
     component: NotFound,
-    props: true
+    props: true,
   },
   {
     path: "/network-issue",
     name: "network-issue",
-    component: NetworkIssue
+    component: NetworkIssue,
   },
   {
     path: "*",
-    redirect: { name: "404", params: { resource: "page" } }
-  }
+    redirect: { name: "404", params: { resource: "page" } },
+  },
 ]
 
 const router = new VueRouter({
   mode: "history",
   base: process.env.BASE_URL,
-  routes
+  routes,
 })
 
 router.beforeEach((routeTo, routeFrom, next) => {
   store.dispatch("loading/startLoading")
   if (routeTo.name != "login") {
     if (routeTo.name != "register") {
-      if (!localStorage.getItem("Parse/purucalc/currentUser"))
+      if (!localStorage.getItem("Parse/purucalc/currentUser")) {
+        store.dispatch("loading/stopLoading")
         next({ name: "login" })
-      else next()
+      } else next()
     } else {
       next()
     }

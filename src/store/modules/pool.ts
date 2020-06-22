@@ -8,7 +8,7 @@ export const namespaced = true
 export const state = {
   poolHistory: [{}],
   lastPoolReading: {
-    values: {}
+    values: {},
   },
   reading: {},
   lastPoolId: 0,
@@ -20,7 +20,7 @@ export const state = {
     targetRange: [-0.3, 0.3],
     name: "Water Balance Index (LSI)",
     label: "lsi",
-    abb: "LSI"
+    abb: "LSI",
   },
   chemicalConstants: {
     chlorine: {
@@ -34,7 +34,7 @@ export const state = {
       colorSecondary: "yellow accent-1",
       colorSecondaryHex: "#FFFF8D",
       colorLight: "yellow lighten-5",
-      step: ".1"
+      step: ".1",
     },
     combinedChlorine: {
       dataRange: [0, 10],
@@ -47,7 +47,7 @@ export const state = {
       colorSecondary: "amber accent-1",
       colorSecondaryHex: "#FFE57F",
       colorLight: "amber lighten-5",
-      step: ".1"
+      step: ".1",
     },
     ph: {
       dataRange: [6, 9],
@@ -60,7 +60,7 @@ export const state = {
       colorSecondary: "pink lighten-4",
       colorSecondaryHex: "#F8BBD0",
       colorLight: "pink lighten-5",
-      step: ".1"
+      step: ".1",
     },
     cyanuric: {
       dataRange: [0, 300],
@@ -73,7 +73,7 @@ export const state = {
       colorSecondary: "grey lighten-4",
       colorSecondaryHex: "#F5F5F5",
       colorLight: "grey lighten-5",
-      step: "1"
+      step: "1",
     },
     alkalinity: {
       dataRange: [0, 400],
@@ -86,7 +86,7 @@ export const state = {
       colorSecondary: "green lighten-4",
       colorSecondaryHex: "#C8E6C9",
       colorLight: "green lighten-5",
-      step: "1"
+      step: "1",
     },
     calciumHardness: {
       dataRange: [0, 600],
@@ -99,7 +99,7 @@ export const state = {
       colorSecondary: "blue lighten-4",
       colorSecondaryHex: "#BBDEFB",
       colorLight: "blue lighten-5",
-      step: "1"
+      step: "1",
     },
     sodium: {
       dataRange: [0, 10000],
@@ -112,7 +112,7 @@ export const state = {
       colorSecondary: "deep-orange lighten-4",
       colorSecondaryHex: "#FFCCBC",
       colorLight: "deep-orange lighten-5",
-      step: "1"
+      step: "1",
     },
     tds: {
       dataRange: [0, 10000],
@@ -125,9 +125,9 @@ export const state = {
       colorSecondary: "brown lighten-4",
       colorSecondaryHex: "#D7CCC8",
       colorLight: "brown lighten-5",
-      step: "1"
-    }
-  }
+      step: "1",
+    },
+  },
 }
 
 export const mutations = {
@@ -141,13 +141,13 @@ export const mutations = {
   },
   UPDATE_READING(state, reading = {}) {
     const index = state.poolHistory.findIndex(
-      r => r.objectId === reading.objectId
+      (r) => r.objectId === reading.objectId
     )
     state.poolHistory.splice(index, 1, reading)
   },
   DELETE_READING(state, reading = {}) {
     state.poolHistory = [
-      ...state.poolHistory.filter(r => r.objectId !== reading.objectId)
+      ...state.poolHistory.filter((r) => r.objectId !== reading.objectId),
     ]
   },
   SET_POOL_HISTORY(state, poolHistory) {
@@ -170,7 +170,10 @@ export const mutations = {
   },
   SET_CURRENT_POOL(state, pool) {
     state.currentPool = pool
-  }
+  },
+  DELETE_POOL(state, objectId) {
+    state.pools = [...state.pools.filter((p) => p.objectId !== objectId)]
+  },
 }
 
 export const actions = {
@@ -342,6 +345,7 @@ export const actions = {
     try {
       //await PoolService.postPoolReading(reading);
       await ParseService.deletePool(objectId)
+      commit("DELETE_POOL", objectId)
       //commit("UPDATE_POOL", pool)
     } catch (error) {
       console.error(error)
@@ -372,57 +376,57 @@ export const actions = {
     } catch (error) {
       console.error(error)
     }
-  }
+  },
 }
 
 export const getters = {
-  getLatestReading: state => {
+  getLatestReading: (state) => {
     return _.merge(state.lastPoolReading.values, state.chemicalConstants)
   },
-  getExistingReading: state => date => {
-    return state.poolHistory.find(reading => reading.date === date)
+  getExistingReading: (state) => (date) => {
+    return state.poolHistory.find((reading) => reading.date === date)
   },
-  getReading: state => {
+  getReading: (state) => {
     return _.merge(state.reading.values, state.chemicalConstants)
   },
-  getReadingById: state => objectId => {
-    return state.poolHistory.find(reading => reading.objectId === objectId)
+  getReadingById: (state) => (objectId) => {
+    return state.poolHistory.find((reading) => reading.objectId === objectId)
   },
-  getEmptyReadingObject: state => {
+  getEmptyReadingObject: (state) => {
     const emptyChems = {
       chlorine: {
         value: null,
-        recorded: false
+        recorded: false,
       },
       combinedChlorine: {
         value: null,
-        recorded: false
+        recorded: false,
       },
       ph: {
         value: null,
-        recorded: false
+        recorded: false,
       },
       cyanuric: {
         value: null,
-        recorded: false
+        recorded: false,
       },
       alkalinity: {
         value: null,
-        recorded: false
+        recorded: false,
       },
       calciumHardness: {
         value: null,
-        recorded: false
+        recorded: false,
       },
       sodium: {
         value: null,
-        recorded: false
+        recorded: false,
       },
       tds: {
         value: null,
-        recorded: false
-      }
+        recorded: false,
+      },
     }
     return _.merge(emptyChems, state.chemicalConstants)
-  }
+  },
 }

@@ -1,19 +1,26 @@
 <template>
   <v-card class="px-6 py-0" flat>
+    <!-- Top level card -->
     <v-card color="grey lighten-3">
-      <v-card-title class="d-flex title black--text" width="150">
-        {{ lsi.name }}
-      </v-card-title>
+      <!-- Display LSI name from contants -->
+      <v-card-title class="d-flex title black--text" width="150">{{
+        lsi.name
+      }}</v-card-title>
       <v-row>
         <v-col cols="3">
-          <v-card flat :color="gradient" width="120">
+          <!-- Card to show the LSI value with the colored background -->
+          <v-card data-testid="card-lsi" flat :color="gradient" width="120">
+            <!-- Shows LSI value -->
             <v-card-text
+              data-testid="card-lsi-text01"
+              label="card-lsi-text01"
               class="d-flex align-center justify-center title black--text"
               >{{ lsi.value }}</v-card-text
             >
           </v-card>
         </v-col>
         <v-col>
+          <!-- Text showing the status of the LSI value -->
           <v-card-text class="title black--text">{{ status }}</v-card-text>
         </v-col>
       </v-row>
@@ -28,16 +35,22 @@ import Vue from "vue"
 import { mapState } from "vuex"
 import * as _ from "lodash"
 
-export default Vue.extend({
+// @group Components
+// Renders a card to show the LSI value and whether or not it's balanced.
+// `Vuex Store - pool/lsiContants`
+export default {
   name: "LsiReport",
   props: {
+    // The LSI value
     value: {
       type: Number,
-      required: true
-    }
+      required: true,
+    },
   },
   data() {
     return {
+      //@vuese
+      // Colors used for the background behind the LSI value.
       gradients: [
         "deep-orange darken-1",
         "orange darken-1",
@@ -51,14 +64,21 @@ export default Vue.extend({
         "light-blue darken-1",
         "blue darken-1",
         "indigo darken-1",
-        "deep-purple darken-1"
-      ]
+        "deep-purple darken-1",
+      ],
     }
   },
   computed: {
+    // @vuese
+    // Combines the LSI value passed in, with the LSI contants from Vuex store
+    // and returns it as an object
+    // @type Object
     lsi() {
       return _.merge({ value: this.value }, this.lsiConstants)
     },
+    // @vuese
+    // Depending on the value, it will return either corrosive, balanced or scale forming
+    // @type String
     status() {
       if (this.lsi.value < -0.5) return "Extreamely Corrosive"
       else if (this.lsi.value < -0.4) return "Very Corrosive"
@@ -70,6 +90,13 @@ export default Vue.extend({
       else if (this.lsi.value < 0.5) return "High Scale Forming"
       else return "Extream Scale Forming"
     },
+    // @vuese
+    // Returns the color for the LSI background.
+    // The first value up to 'green darken-1' is for various corosive levels
+    // Green darken-1 is perfectly balanced
+    // 'green darken-1' to the last is for various levels of balanced then scale forming.
+    // Bascially, deep orange is most corosive, and deep purple is most scale forming.
+    // @type String
     gradient() {
       if (this.lsi.value < -0.5) return this.gradients[0]
       else if (this.lsi.value < -0.4) return this.gradients[1]
@@ -85,9 +112,10 @@ export default Vue.extend({
       else if (this.lsi.value < 0.55) return this.gradients[11]
       else return this.gradients[12]
     },
-    ...mapState("pool", ["lsiConstants"])
-  }
-})
+    // @vuese
+    ...mapState("pool", ["lsiConstants"]),
+  },
+}
 </script>
 
 <style></style>

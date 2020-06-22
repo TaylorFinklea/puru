@@ -5,19 +5,23 @@ import ParseService from "@/services/ParseService.ts"
 export const namespaced = true
 
 export const state = {
-  //currentUser: JSON.parse(localStorage.getItem("Parse/purucalc/currentUser"))
+  currentUser: JSON.parse(localStorage.getItem("Parse/purucalc/currentUser")),
 }
 
-//export const mutations = {
-//  SET_CURRENT_USER(state, user) {
-//    state.currentUser = user
-//  }
-//}
+export const mutations = {
+  SET_CURRENT_USER(state, user) {
+    state.currentUser = user
+  },
+}
 
 export const actions = {
   async login({ commit }, { username, password }) {
     try {
       const resp = await ParseService.loginUser(username, password)
+      commit(
+        "SET_CURRENT_USER",
+        JSON.parse(localStorage.getItem("Parse/purucalc/currentUser"))
+      )
       return null
     } catch (error) {
       return error
@@ -26,7 +30,7 @@ export const actions = {
   async logout({ commit }) {
     try {
       await ParseService.logoutUser()
-      //commit("SET_CURRENT_USER", ParseService.currentUser())
+      commit("SET_CURRENT_USER", null)
     } catch (error) {
       console.error(error)
     }
@@ -34,7 +38,10 @@ export const actions = {
   async register({ commit }, { username, password }) {
     try {
       await ParseService.registerUser(username, password)
-      //commit("SET_CURRENT_USER", null)
+      commit(
+        "SET_CURRENT_USER",
+        JSON.parse(localStorage.getItem("Parse/purucalc/currentUser"))
+      )
     } catch (error) {
       console.error(error)
     }
@@ -42,11 +49,14 @@ export const actions = {
   async update({ commit }, { userObject }) {
     try {
       await ParseService.updateUser(userObject)
-      //commit("SET_CURRENT_USER", null)
+      commit(
+        "SET_CURRENT_USER",
+        JSON.parse(localStorage.getItem("Parse/purucalc/currentUser"))
+      )
     } catch (error) {
       console.error(error)
     }
-  }
+  },
 }
 
 export const getters = {}

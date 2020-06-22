@@ -2,19 +2,23 @@
   <v-container>
     <!-- NEW MODE -->
     <v-card v-if="!editMode">
+      <!-- Title -->
       <v-card-title class="headline">Create New Reading</v-card-title>
+      <!-- New Reading Form -->
       <v-form
         ref="newReadingForm"
         v-if="!editMode"
         @submit.prevent="createReading"
         class="mx-4"
       >
+        <!-- Calculate LSI Switch -->
         <v-switch
           v-model="calculateLsi"
           label="Calculate LSI"
           @change="resetValidation"
         ></v-switch>
         <v-row>
+          <!-- Associated Pool Select -->
           <v-col cols="12" md="4">
             <v-select
               label="Selected Pool"
@@ -29,6 +33,8 @@
               @change="updateCurrentPool"
             ></v-select>
           </v-col>
+
+          <!-- Date Picker-->
           <v-col cols="12" md="4">
             <v-menu
               ref="menu"
@@ -59,6 +65,8 @@
               ></v-date-picker>
             </v-menu>
           </v-col>
+
+          <!-- Temperature -->
           <v-col cols="12" md="4">
             <v-text-field
               type="number"
@@ -72,8 +80,10 @@
             ></v-text-field>
           </v-col>
         </v-row>
+
         <v-row>
           <v-row>
+            <!-- Chlorine -->
             <v-col cols="12" md="3">
               <v-text-field
                 class="mx-4"
@@ -87,6 +97,8 @@
                 @change="chemicals.chlorine.recorded = true"
               ></v-text-field>
             </v-col>
+
+            <!-- Combined Chlorine -->
             <v-col cols="12" md="3">
               <v-text-field
                 class="mx-4"
@@ -100,6 +112,8 @@
                 @change="chemicals.combinedChlorine.recorded = true"
               ></v-text-field>
             </v-col>
+
+            <!-- PH -->
             <v-col cols="12" md="3">
               <v-text-field
                 class="mx-4"
@@ -115,6 +129,8 @@
                 @blur="$v.chemicals.ph.$touch()"
               ></v-text-field>
             </v-col>
+
+            <!-- PH Reagent -->
             <v-col cols="12" md="3">
               <v-text-field
                 class="mx-4"
@@ -127,7 +143,9 @@
               ></v-text-field>
             </v-col>
           </v-row>
+
           <v-row>
+            <!-- Cyanuric Acid -->
             <v-col cols="12" md="3">
               <v-text-field
                 class="mx-4"
@@ -143,6 +161,8 @@
                 @blur="$v.chemicals.cyanuric.$touch()"
               ></v-text-field>
             </v-col>
+
+            <!-- Alkalinity -->
             <v-col cols="12" md="3">
               <v-text-field
                 class="mx-4"
@@ -158,6 +178,8 @@
                 @blur="$v.chemicals.alkalinity.$touch()"
               ></v-text-field>
             </v-col>
+
+            <!-- Calcium Hardness -->
             <v-col cols="12" md="3">
               <v-text-field
                 class="mx-4"
@@ -173,6 +195,8 @@
                 @blur="$v.chemicals.calciumHardness.$touch()"
               ></v-text-field>
             </v-col>
+
+            <!-- Sodium -->
             <v-col cols="12" md="3">
               <v-text-field
                 class="mx-4"
@@ -187,7 +211,9 @@
               ></v-text-field>
             </v-col>
           </v-row>
+
           <v-row>
+            <!-- TDS -->
             <v-col cols="12" md="3">
               <v-text-field
                 class="mx-4"
@@ -205,9 +231,14 @@
             </v-col>
           </v-row>
         </v-row>
+
+        <!-- Card Actions -->
         <v-card-actions>
+          <!-- Cancel -->
           <v-btn color="error" to="/">Cancel</v-btn>
+
           <v-spacer></v-spacer>
+          <!-- Submit -->
           <v-btn :disabled="$v.invalid" type="submit" color="primary"
             >Submit</v-btn
           >
@@ -215,21 +246,28 @@
       </v-form>
     </v-card>
 
+    <!--  -->
     <!-- EDIT MODE -->
+    <!--  -->
     <v-card v-if="editMode">
+      <!-- Title -->
       <v-card-title class="headline">Edit Reading</v-card-title>
+      <!-- Edit Reading Form -->
       <v-form
         ref="newReadingForm"
         v-if="editMode"
         @submit.prevent="saveReading"
         class="mx-4"
       >
+        <!-- Calculate LSI Switch -->
         <v-switch
           v-model="calculateLsi"
           label="Calculate LSI"
           @change="resetValidation"
         ></v-switch>
+
         <v-row>
+          <!-- Associated Pool Select -->
           <v-col cols="12" md="4">
             <v-select
               label="Selected Pool"
@@ -244,6 +282,8 @@
               @change="updateCurrentPool"
             ></v-select>
           </v-col>
+
+          <!-- Date Picker -->
           <v-col cols="12" md="4">
             <v-menu
               ref="menu"
@@ -274,6 +314,8 @@
               ></v-date-picker>
             </v-menu>
           </v-col>
+
+          <!-- Temperature -->
           <v-col cols="12" md="4">
             <v-text-field
               type="number"
@@ -287,8 +329,10 @@
             ></v-text-field>
           </v-col>
         </v-row>
+
         <v-row>
           <v-row>
+            <!-- Chlorine -->
             <v-col cols="12" md="3">
               <v-text-field
                 class="mx-4"
@@ -302,6 +346,8 @@
                 @change="chemicals.chlorine.recorded = true"
               ></v-text-field>
             </v-col>
+
+            <!-- Combined Chlorine -->
             <v-col cols="12" md="3">
               <v-text-field
                 class="mx-4"
@@ -315,6 +361,8 @@
                 @change="chemicals.combinedChlorine.recorded = true"
               ></v-text-field>
             </v-col>
+
+            <!-- PH -->
             <v-col cols="12" md="3">
               <v-text-field
                 class="mx-4"
@@ -330,6 +378,8 @@
                 @blur="$v.chemicals.ph.$touch()"
               ></v-text-field>
             </v-col>
+
+            <!-- PH Reagent -->
             <v-col cols="12" md="3">
               <v-text-field
                 class="mx-4"
@@ -342,7 +392,9 @@
               ></v-text-field>
             </v-col>
           </v-row>
+
           <v-row>
+            <!-- Cyanuric Acid -->
             <v-col cols="12" md="3">
               <v-text-field
                 class="mx-4"
@@ -358,6 +410,8 @@
                 @blur="$v.chemicals.cyanuric.$touch()"
               ></v-text-field>
             </v-col>
+
+            <!-- Alkalinity -->
             <v-col cols="12" md="3">
               <v-text-field
                 class="mx-4"
@@ -373,6 +427,8 @@
                 @blur="$v.chemicals.alkalinity.$touch()"
               ></v-text-field>
             </v-col>
+
+            <!-- Calcium Hardness -->
             <v-col cols="12" md="3">
               <v-text-field
                 class="mx-4"
@@ -388,6 +444,8 @@
                 @blur="$v.chemicals.calciumHardness.$touch()"
               ></v-text-field>
             </v-col>
+
+            <!-- Sodium -->
             <v-col cols="12" md="3">
               <v-text-field
                 class="mx-4"
@@ -402,7 +460,9 @@
               ></v-text-field>
             </v-col>
           </v-row>
+
           <v-row>
+            <!-- TDS -->
             <v-col cols="12" md="3">
               <v-text-field
                 class="mx-4"
@@ -420,9 +480,15 @@
             </v-col>
           </v-row>
         </v-row>
+
+        <!-- Card Actions -->
         <v-card-actions>
+          <!-- Cancel -->
           <v-btn color="error" to="/">Cancel</v-btn>
+
           <v-spacer></v-spacer>
+
+          <!-- Submit -->
           <v-btn :disabled="$v.invalid" type="submit" color="primary"
             >Submit</v-btn
           >
@@ -432,10 +498,9 @@
   </v-container>
 </template>
 
-<script>
+<script lang="ts">
 // suppressing ts errors for now until vue 3
 //@ts-nocheck
-// @ is an alias to /src
 import Vue from "vue"
 import { required, requiredIf } from "vuelidate/lib/validators"
 import { mapState, mapGetters } from "vuex"
@@ -443,24 +508,316 @@ import lsi from "@/mixins/lsi.ts"
 import * as moment from "moment"
 import * as _ from "lodash"
 
-export default Vue.extend({
+// @group Views
+// Create a new Pool. Upon submit, pool object is saved to the backend
+// and assigned to the current user.
+// `Vuex Store - pool/lastPoolReading, pool/lsiConstants, pool/pools, pool/poolHistory, pool/getEmptyReadingObject`
+export default {
   name: "ReadingCreate",
   mixins: [lsi],
   props: {
+    // Set's whether the form is in edit mode or new mode.
     editMode: {
       type: Boolean,
-      default: false
-    }
+      default: false,
+    },
   },
   data() {
     return {
+      // @vuese
+      // Reading object for the forms
       reading: {},
+      // @vuese
+      // Date picker menu
       menu: false,
+      // @vuese
+      // Vmodel for storing chemical values
       chemicals: {},
+      // @vuese
+      // Vmodel for pH Reagent
       phReagent: null,
+      // @vuese
+      // Whether or not to calculate LSI
       calculateLsi: true,
-      poolId: null
+      // @vuese
+      // Pool id of the selected pool
+      poolId: null,
     }
+  },
+  created() {
+    // Fetch pool history so we can see if there is already a reading on the date selected.
+    // Fetch All Pools to be able to select a pool for the reading
+    this.$store.dispatch("pool/fetchAllPools")
+    this.$store.dispatch("pool/fetchPoolHistory")
+    if (this.editMode) {
+      // set reading to parameter in vue router
+      this.reading = this.$route.params.reading
+      // set to the reading values
+      this.chemicals = this.reading.values
+      // set to the ph reagent if it exists
+      this.phReagent = this.reading.values.ph.reagent
+      // set to the pool ID of the previously set pool, not to the current pool
+      this.poolId = this.reading.pool.objectId
+      // If LSI value is null, then don't enabled calculateLsi by default
+      if (!this.reading.lsi.value) this.calculateLsi = false
+    } else {
+      // set to blank object
+      this.reading = this.createFreshReadingObject()
+      // set to current date
+      this.reading.date = this.currentDate
+      // set to blank object
+      this.chemicals = _.cloneDeep(this.getEmptyReadingObject)
+      // if CurrentPool is set, set the pool to this
+      if (localStorage.getItem("currentPool"))
+        this.poolId = JSON.parse(localStorage.getItem("currentPool")).objectId
+    }
+  },
+  computed: {
+    // @vuese
+    // Returns current date, formated
+    currentDate() {
+      return moment().format("YYYY-MM-DD")
+    },
+
+    // @vuese
+    // Returns all chemicals that have been recorded
+    recordedChemicals() {
+      return _.pickBy(this.chemicals, "recorded")
+    },
+
+    // @vuese
+    // Returns an array of errors, if there are errors caught by Vuelidate
+    // otherwise, returns an empty array.
+    // @type Array
+    dateErrors() {
+      const errors = []
+      if (!this.$v.reading.date.$dirty) return errors
+      !this.$v.reading.date.isUnique &&
+        errors.push("There is already a reading on this date")
+      return errors
+    },
+
+    // @vuese
+    // Returns an array of errors, if there are errors caught by Vuelidate
+    // otherwise, returns an empty array.
+    // @type Array
+    temperatureErrors() {
+      const errors = []
+      if (!this.calculateLsi) return []
+      if (!this.$v.reading.temperature.$dirty) return errors
+      !this.$v.reading.temperature.required &&
+        errors.push("Required to calculate LSI")
+      return errors
+    },
+
+    // @vuese
+    // Returns an array of errors, if there are errors caught by Vuelidate
+    // otherwise, returns an empty array.
+    // @type Array
+    phErrors() {
+      const errors = []
+      if (!this.calculateLsi) return []
+      if (!this.$v.chemicals.ph.$dirty) return []
+      if (!this.$v.chemicals.ph.$invalid) return errors
+      !this.$v.chemicals.ph.required && errors.push("Required to calculate LSI")
+      return errors
+    },
+
+    // @vuese
+    // Returns an array of errors, if there are errors caught by Vuelidate
+    // otherwise, returns an empty array.
+    // @type Array
+    cyanuricErrors() {
+      const errors = []
+      if (!this.calculateLsi) return []
+      if (!this.$v.chemicals.cyanuric.$dirty) return []
+      if (!this.$v.chemicals.cyanuric.$invalid) return errors
+      !this.$v.chemicals.cyanuric.required &&
+        errors.push("Required to calculate LSI")
+      return errors
+    },
+
+    // @vuese
+    // Returns an array of errors, if there are errors caught by Vuelidate
+    // otherwise, returns an empty array.
+    // @type Array
+    alkalinityErrors() {
+      const errors = []
+      if (!this.calculateLsi) return []
+      if (!this.$v.chemicals.alkalinity.$dirty) return []
+      if (!this.$v.chemicals.alkalinity.$invalid) return errors
+      !this.$v.chemicals.alkalinity.required &&
+        errors.push("Required to calculate LSI")
+      return errors
+    },
+
+    // @vuese
+    // Returns an array of errors, if there are errors caught by Vuelidate
+    // otherwise, returns an empty array.
+    // @type Array
+    calciumHardnessErrors() {
+      const errors = []
+      if (!this.calculateLsi) return []
+      if (!this.$v.chemicals.calciumHardness.$dirty) return []
+      if (!this.$v.chemicals.calciumHardness.$invalid) return errors
+      !this.$v.chemicals.calciumHardness.required &&
+        errors.push("Required to calculate LSI")
+      return errors
+    },
+
+    // @vuese
+    // Returns an array of errors, if there are errors caught by Vuelidate
+    // otherwise, returns an empty array.
+    // @type Array
+    tdsErrors() {
+      const errors = []
+      if (!this.calculateLsi) return []
+      if (!this.$v.chemicals.tds.$dirty) return []
+      if (!this.$v.chemicals.tds.$invalid) return errors
+      !this.$v.chemicals.tds.required &&
+        errors.push("Required to calculate LSI")
+      return errors
+    },
+    // Vuex store
+    ...mapState("pool", [
+      "lastPoolReading",
+      "lsiConstants",
+      "pools",
+      "poolHistory",
+    ]),
+    ...mapGetters("pool", ["getEmptyReadingObject"]),
+  },
+  watch: {
+    // For date picker menu
+    menu(val) {
+      val && setTimeout(() => (this.$refs.picker.activePicker = "YEAR"))
+    },
+  },
+  methods: {
+    // @vuese
+    // Updates the current pool to the newly selected pool.
+    updateCurrentPool() {
+      this.$store.dispatch("pool/fetchPoolHistory", this.poolId)
+      //this.$store.dispatch("pool/fetchPool", this.poolId)
+    },
+
+    // @vuese
+    // Reset validation for Vuex
+    resetValidation() {
+      this.$v.$reset()
+    },
+
+    // @vuese
+    // Create a new reading if no validation errors.
+    // Builds the reading object and then calculates LSI if enabled.
+    // Saves the reading object to the backend and then forwards to home screen.
+    createReading() {
+      // touch all validation to find errors
+      this.$v.$touch()
+
+      if (!this.$v.$invalid) {
+        // strips all the contants from the chemicals object, and just saves value and recorded
+        const chems = {}
+        _.forOwn(this.chemicals, function (value, key) {
+          chems[key] = {
+            value: value.value,
+            recorded: value.recorded,
+          }
+        })
+        // set reading values to the stripped down chems object
+        this.reading.values = chems
+        // set ph reagent
+        this.reading.values.ph.reagent = this.phReagent
+        // find and set the pool object
+        this.reading.pool = this.pools.find(
+          (pool) => pool.objectId === this.poolId
+        )
+        // if LSI is to be calculated, perform the calculation.
+        // the method lsi(reading, chemicals) is provided by the lsi mixin.
+        if (this.calculateLsi) {
+          this.reading.lsi = {
+            value: Number(this.lsi(this.reading, this.chemicals)),
+          }
+        } else {
+          // otherwise set value to null
+          this.reading.lsi = { value: null }
+        }
+
+        // Save the reading object to the backend then forward to the home screen
+        this.$store
+          .dispatch("pool/addPoolReading", this.reading)
+          .then(() => this.$router.push({ name: "home" }))
+      }
+    },
+
+    // @vuese
+    // Saves the edited reading if no validation errors.
+    // Builds the reading object and then calculates LSI if enabled.
+    // Saves the reading object to the backend and then forwards to home screen.
+    saveReading() {
+      // touch all validation to find errors
+      this.$v.$touch()
+      if (!this.$v.$invalid) {
+        // strips all the contants from the chemicals object, and just saves value and recorded
+        const chems = {}
+        _.forOwn(this.chemicals, function (value, key) {
+          chems[key] = {
+            value: value.value,
+            recorded: value.recorded,
+          }
+        })
+        // set reading values to the stripped down chems object
+        this.reading.values = chems
+
+        // set pH reagent
+        this.reading.values.ph.reagent = this.phReagent
+
+        // find and set the pool object
+        this.reading.pool = this.pools.find(
+          (pool) => pool.objectId === this.poolId
+        )
+
+        // if LSI is to be calculated, perform the calculation.
+        // the method lsi(reading, chemicals) is provided by the lsi mixin.
+        if (this.calculateLsi) {
+          this.reading.lsi = {
+            value: Number(this.lsi(this.reading, this.chemicals)),
+          }
+        } else {
+          // otherwise set value to null
+          this.reading.lsi = { value: null }
+        }
+
+        // Save the reading object to the backend then forward to the Reading Show of the reading
+        this.$store.dispatch("pool/updatePoolReading", this.reading).then(() =>
+          this.$router.push({
+            name: "reading-show",
+            params: { objectId: String(this.reading.objectId) },
+          })
+        )
+      }
+    },
+
+    // @vuese
+    // Save the date from the date picker
+    save(date) {
+      this.$refs.menu.save(date)
+    },
+
+    // @vuese
+    // Creates a blank reading object and sets default values
+    createFreshReadingObject() {
+      const id = null
+      const date = null
+      const temperature = null
+
+      return {
+        id: id,
+        date: date,
+        temperature: temperature,
+        values: {},
+      }
+    },
   },
   validations: {
     reading: {
@@ -480,233 +837,51 @@ export default Vue.extend({
           return this.$store.getters["pool/getExistingReading"](value)
             ? false
             : true
-        }
+        },
       },
       temperature: {
-        required: requiredIf(function() {
+        required: requiredIf(function () {
           return this.calculateLsi
-        })
-      }
+        }),
+      },
     },
     chemicals: {
       ph: {
         value: {
-          required: requiredIf(function() {
+          required: requiredIf(function () {
             return this.calculateLsi
-          })
-        }
+          }),
+        },
       },
       cyanuric: {
         value: {
-          required: requiredIf(function() {
+          required: requiredIf(function () {
             return this.calculateLsi
-          })
-        }
+          }),
+        },
       },
       alkalinity: {
         value: {
-          required: requiredIf(function() {
+          required: requiredIf(function () {
             return this.calculateLsi
-          })
-        }
+          }),
+        },
       },
       calciumHardness: {
         value: {
-          required: requiredIf(function() {
+          required: requiredIf(function () {
             return this.calculateLsi
-          })
-        }
+          }),
+        },
       },
       tds: {
         value: {
-          required: requiredIf(function() {
+          required: requiredIf(function () {
             return this.calculateLsi
-          })
-        }
-      }
-    }
+          }),
+        },
+      },
+    },
   },
-  created() {
-    //this.$store.dispatch("pool/fetchLastPoolReading")
-    // Fetch pool history so we can see if there is already a reading on the date selected
-    this.$store.dispatch("pool/fetchAllPools")
-    this.$store.dispatch("pool/fetchPoolHistory")
-    if (this.editMode) {
-      this.reading = this.$route.params.reading
-      this.chemicals = this.reading.values
-      this.phReagent = this.reading.values.ph.reagent
-      this.poolId = this.reading.pool.objectId
-      if (!this.reading.lsi) this.calculateLsi = false
-    } else {
-      this.reading = this.createFreshReadingObject()
-      this.reading.date = this.currentDate
-      this.chemicals = _.cloneDeep(this.getEmptyReadingObject)
-      if (localStorage.getItem("currentPool"))
-        this.poolId = JSON.parse(localStorage.getItem("currentPool")).objectId
-    }
-  },
-  computed: {
-    currentDate() {
-      return moment().format("YYYY-MM-DD")
-    },
-    recordedChemicals() {
-      return _.pickBy(this.chemicals, "recorded")
-    },
-    dateErrors() {
-      const errors = []
-      if (!this.$v.reading.date.$dirty) return errors
-      !this.$v.reading.date.isUnique &&
-        errors.push("There is already a reading on this date")
-      return errors
-    },
-    temperatureErrors() {
-      const errors = []
-      if (!this.calculateLsi) return []
-      if (!this.$v.reading.temperature.$dirty) return errors
-      !this.$v.reading.temperature.required &&
-        errors.push("Required to calculate LSI")
-      return errors
-    },
-    phErrors() {
-      const errors = []
-      if (!this.calculateLsi) return []
-      if (!this.$v.chemicals.ph.$dirty) return []
-      if (!this.$v.chemicals.ph.$invalid) return errors
-      !this.$v.chemicals.ph.required && errors.push("Required to calculate LSI")
-      return errors
-    },
-    cyanuricErrors() {
-      const errors = []
-      if (!this.calculateLsi) return []
-      if (!this.$v.chemicals.cyanuric.$dirty) return []
-      if (!this.$v.chemicals.cyanuric.$invalid) return errors
-      !this.$v.chemicals.cyanuric.required &&
-        errors.push("Required to calculate LSI")
-      return errors
-    },
-    alkalinityErrors() {
-      const errors = []
-      if (!this.calculateLsi) return []
-      if (!this.$v.chemicals.alkalinity.$dirty) return []
-      if (!this.$v.chemicals.alkalinity.$invalid) return errors
-      !this.$v.chemicals.alkalinity.required &&
-        errors.push("Required to calculate LSI")
-      return errors
-    },
-    calciumHardnessErrors() {
-      const errors = []
-      if (!this.calculateLsi) return []
-      if (!this.$v.chemicals.calciumHardness.$dirty) return []
-      if (!this.$v.chemicals.calciumHardness.$invalid) return errors
-      !this.$v.chemicals.calciumHardness.required &&
-        errors.push("Required to calculate LSI")
-      return errors
-    },
-    tdsErrors() {
-      const errors = []
-      if (!this.calculateLsi) return []
-      if (!this.$v.chemicals.tds.$dirty) return []
-      if (!this.$v.chemicals.tds.$invalid) return errors
-      !this.$v.chemicals.tds.required &&
-        errors.push("Required to calculate LSI")
-      return errors
-    },
-    ...mapState("pool", [
-      "lastPoolReading",
-      "lsiConstants",
-      "pools",
-      "poolHistory"
-    ]),
-    ...mapGetters("pool", ["getEmptyReadingObject"])
-  },
-  watch: {
-    menu(val) {
-      val && setTimeout(() => (this.$refs.picker.activePicker = "YEAR"))
-    }
-  },
-  methods: {
-    updateCurrentPool() {
-      this.$store.dispatch("pool/fetchPoolHistory", this.poolId)
-      //this.$store.dispatch("pool/fetchPool", this.poolId)
-    },
-    resetValidation() {
-      this.$v.$reset()
-    },
-    createReading() {
-      //this.reading.values = _.cloneDeep(this.recordedChemicals);
-      this.$v.$touch()
-      if (!this.$v.$invalid) {
-        const chems = {}
-        _.forOwn(this.chemicals, function(value, key) {
-          chems[key] = {
-            value: value.value,
-            recorded: value.recorded
-          }
-        })
-        this.reading.values = chems
-        this.reading.values.ph.reagent = this.phReagent
-        this.reading.pool = this.pools.find(
-          pool => pool.objectId === this.poolId
-        )
-        if (this.calculateLsi) {
-          this.reading.lsi = {
-            value: Number(this.lsi(this.reading, this.chemicals))
-          }
-        } else {
-          this.reading.lsi = { value: null }
-        }
-
-        this.$store
-          .dispatch("pool/addPoolReading", this.reading)
-          .then(() => this.$router.push({ name: "home" }))
-      }
-    },
-    saveReading() {
-      this.$v.$touch()
-      if (!this.$v.$invalid) {
-        const chems = {}
-        _.forOwn(this.chemicals, function(value, key) {
-          chems[key] = {
-            value: value.value,
-            recorded: value.recorded
-          }
-        })
-        this.reading.values = chems
-        this.reading.values.ph.reagent = this.phReagent
-        this.reading.pool = this.pools.find(
-          pool => pool.objectId === this.poolId
-        )
-        if (this.calculateLsi) {
-          this.reading.lsi = {
-            value: Number(this.lsi(this.reading, this.chemicals))
-          }
-        } else {
-          this.reading.lsi = { value: null }
-        }
-
-        this.$store.dispatch("pool/updatePoolReading", this.reading).then(() =>
-          this.$router.push({
-            name: "reading-show",
-            params: { objectId: String(this.reading.objectId) }
-          })
-        )
-      }
-    },
-    save(date) {
-      this.$refs.menu.save(date)
-    },
-    createFreshReadingObject() {
-      const id = null
-      const date = null
-      const temperature = null
-
-      return {
-        id: id,
-        date: date,
-        temperature: temperature,
-        values: {}
-      }
-    }
-  }
-})
+}
 </script>
