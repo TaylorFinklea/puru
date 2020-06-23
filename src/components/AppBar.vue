@@ -68,7 +68,9 @@
           </template>
           <span>{{ labelLogInOut }}</span>
         </v-tooltip>
-
+      </v-list>
+      <v-spacer></v-spacer>
+      <v-list nav expand>
         <!-- Pool Show -->
         <v-tooltip bottom>
           <template v-slot:activator="{ on }">
