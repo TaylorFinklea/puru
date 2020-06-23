@@ -212,6 +212,19 @@ const routes: Array<RouteConfig> = [
       ),
   },
   {
+    path: "/admin",
+    name: "admin",
+    // route level code-splitting
+    // this generates a separate chunk (about.[hash].js) for this route
+    // which is lazy-loaded when the route is visited.
+    component: () =>
+      import(/* webpackChunkName: "pool-edit" */ "../views/Admin.vue"),
+    beforeEnter(routeTo, routeFrom, next) {
+      if (store.getters["user/isAdmin"]) next()
+      else next("/")
+    },
+  },
+  {
     path: "/login",
     name: "login",
     // route level code-splitting
