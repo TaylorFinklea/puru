@@ -6,11 +6,15 @@ export const namespaced = true
 
 export const state = {
   currentUser: JSON.parse(localStorage.getItem("Parse/purucalc/currentUser")),
+  allUsers: [],
 }
 
 export const mutations = {
   SET_CURRENT_USER(state, user) {
     state.currentUser = user
+  },
+  SET_ALL_USERS(state, users) {
+    state.allUsers = users
   },
 }
 
@@ -53,6 +57,19 @@ export const actions = {
         "SET_CURRENT_USER",
         JSON.parse(localStorage.getItem("Parse/purucalc/currentUser"))
       )
+    } catch (error) {
+      console.error(error)
+    }
+  },
+  async fetchAllUsers({ commit }) {
+    try {
+      const response = await ParseService.getAllUsers()
+      const allUsers = []
+      for (let i = 0; i < response.length; i++) {
+        allUsers.push(response[i].toJSON())
+      }
+      commit("SET_ALL_USERS", allUsers)
+      return allUsers
     } catch (error) {
       console.error(error)
     }

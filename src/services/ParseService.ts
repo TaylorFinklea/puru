@@ -225,4 +225,8 @@ export default {
     user.set("lastName", userObject.lastName)
     return true
   },
+  async getAllUsers() {
+    const query = new Parse.Query(Parse.User)
+    return await query.find()
+  },
 }
