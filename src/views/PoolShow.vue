@@ -82,37 +82,35 @@
               <!-- Tooltip text -->
               <span>Delete Pool</span>
             </v-tooltip>
-
-            <!-- Pool Delete Dialog Box -->
-            <v-dialog v-model="confirmDelete" max-width="300">
-              <v-card>
-                <v-card-title class="headline">
-                  Delete
-                  {{ pendingPoolDelete.name.toUpperCase() }}?
-                </v-card-title>
-                <v-card-text>
-                  Are you sure that you want to delete
-                  <b>{{ pendingPoolDelete.name.toUpperCase() }}</b
-                  >?
-                </v-card-text>
-                <!-- Actions -->
-                <v-card-actions>
-                  <!-- YES -->
-                  <v-btn
-                    color="error"
-                    @click="deletePool(pendingPoolDelete.objectId)"
-                    >YES</v-btn
-                  >
-                  <v-spacer></v-spacer>
-                  <!-- NO -->
-                  <v-btn color="info" @click="stopPendingDelete()">NO</v-btn>
-                </v-card-actions>
-              </v-card>
-            </v-dialog>
           </v-card-actions>
         </v-container>
       </v-card>
     </v-card>
+
+    <!-- Pool Delete Dialog Box -->
+    <v-dialog v-model="confirmDelete" max-width="300">
+      <v-card>
+        <v-card-title class="headline">
+          Delete
+          {{ pendingPoolDelete.name.toUpperCase() }}?
+        </v-card-title>
+        <v-card-text>
+          Are you sure that you want to delete
+          <b>{{ pendingPoolDelete.name.toUpperCase() }}</b
+          >?
+        </v-card-text>
+        <!-- Actions -->
+        <v-card-actions>
+          <!-- YES -->
+          <v-btn color="error" @click="deletePool(pendingPoolDelete.objectId)"
+            >YES</v-btn
+          >
+          <v-spacer></v-spacer>
+          <!-- NO -->
+          <v-btn color="info" @click="stopPendingDelete()">NO</v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
   </v-container>
 </template>
 
