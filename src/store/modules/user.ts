@@ -59,4 +59,8 @@ export const actions = {
   },
 }
 
-export const getters = {}
+export const getters = {
+  isAdmin: (state) => {
+    return state.currentUser.isAdmin
+  },
+}
