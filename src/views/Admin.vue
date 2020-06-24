@@ -72,8 +72,11 @@
 </template>
 
 <script lang="ts">
+// suppressing ts errors for now until vue 3
+//@ts-nocheck
 import Vue from "vue"
 import { mapState } from "vuex"
+import { required, email, sameAs, minLength } from "vuelidate/lib/validators"
 
 export default {
   name: "Admin",
@@ -100,7 +103,58 @@ export default {
     this.$store.dispatch("user/fetchAllUsers")
   },
   computed: {
+    // @vuese
+    // Returns an array of errors, if there are errors caught by Vuelidate
+    // otherwise, returns an empty array.
+    // @type Array
+    usernameErrors() {
+      const errors = []
+      if (!this.$v.username.$dirty) return errors
+      !this.$v.username.required && errors.push("Username Required")
+      !this.$v.username.minLength &&
+        errors.push("Username must be at least 2 characters")
+      return errors
+    },
+
+    // @vuese
+    // Returns an array of errors, if there are errors caught by Vuelidate
+    // otherwise, returns an empty array.
+    // @type Array
+    passwordErrors() {
+      const errors = []
+      if (!this.$v.password.$dirty) return errors
+      !this.$v.password.required && errors.push("Password Required")
+      !this.$v.password.minLength &&
+        errors.push("Password must be at least 12 characters")
+      return errors
+    },
+
+    // @vuese
+    // Returns an array of errors, if there are errors caught by Vuelidate
+    // otherwise, returns an empty array.
+    // @type Array
+    confirmPasswordErrors() {
+      const errors = []
+      if (!this.$v.confirmPassword.$dirty) return errors
+      !this.$v.confirmPassword.sameAsPassword &&
+        errors.push("Passwords do not match")
+      return errors
+    },
     ...mapState("user", ["allUsers"]),
+  },
+
+  validations: {
+    username: {
+      required,
+      minLength: minLength(2),
+    },
+    password: {
+      required,
+      minLength: minLength(12),
+    },
+    confirmPassword: {
+      sameAsPassword: sameAs("password"),
+    },
   },
   methods: {
     //@vuese
