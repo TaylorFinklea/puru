@@ -220,8 +220,9 @@ const routes: Array<RouteConfig> = [
     component: () =>
       import(/* webpackChunkName: "pool-edit" */ "../views/Admin.vue"),
     beforeEnter(routeTo, routeFrom, next) {
-      if (store.getters["user/isAdmin"]) next()
-      else next("/")
+      if (store.getters["user/isAdmin"]) {
+        store.dispatch("user/fetchAllUsers").then(() => next())
+      } else next("/")
     },
   },
   {

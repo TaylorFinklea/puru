@@ -50,13 +50,13 @@ export const actions = {
       console.error(error)
     }
   },
-  async update({ commit }, { userObject }) {
+  async update({ commit }, userObject) {
     try {
       await ParseService.updateUser(userObject)
-      commit(
-        "SET_CURRENT_USER",
-        JSON.parse(localStorage.getItem("Parse/purucalc/currentUser"))
-      )
+      //commit(
+      //  "SET_CURRENT_USER",
+      //  JSON.parse(localStorage.getItem("Parse/purucalc/currentUser"))
+      //)
     } catch (error) {
       console.error(error)
     }

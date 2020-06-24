@@ -216,14 +216,21 @@ export default {
     }
   },
   async updateUser(userObject) {
-    const user = new Parse.User()
-    console.error(userObject)
-    user.set("id", Parse.User.current().id)
-    user.set("darkTheme", userObject.darkTheme)
-    user.set("imperialUnits", userObject.imperialUnits)
-    user.set("firstName", userObject.firstName)
-    user.set("lastName", userObject.lastName)
-    return true
+    const query = new Parse.Query(Parse.User)
+    query.equalTo("id", userObject.objectId)
+    query.first({
+      userMasterKey: true,
+      success: function (user) {
+        user.set("id", userObject.objectId)
+        //user.set("darkTheme", userObject.darkTheme)
+        user.set("imperialUnits", userObject.imperialUnits)
+        user.set("firstName", userObject.firstName)
+        user.set("lastName", userObject.lastName)
+        user.set("isAdmin", userObject.isAdmin)
+        user.set("isDisabled", userObject.isDisabled)
+        return await user.save()
+      },
+    })
   },
   async getAllUsers() {
     const query = new Parse.Query(Parse.User)
