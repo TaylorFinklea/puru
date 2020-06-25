@@ -6,12 +6,16 @@ export const namespaced = true
 
 export const state = {
   currentUser: JSON.parse(localStorage.getItem("Parse/purucalc/currentUser")),
+  isAdmin: false,
   allUsers: [],
 }
 
 export const mutations = {
   SET_CURRENT_USER(state, user) {
     state.currentUser = user
+  },
+  SET_IS_ADMIN(state, isAdmin) {
+    state.isAdmin = isAdmin
   },
   SET_ALL_USERS(state, users) {
     state.allUsers = users
@@ -74,10 +78,22 @@ export const actions = {
       console.error(error)
     }
   },
+  async isAdmin({ commit, state }) {
+    try {
+      const resp = await ParseService.getUserPrivs(
+        state.currentUser.Privs.objectId
+      )
+      const isAdmin = resp?.toJSON().isAdmin
+      commit("SET_IS_ADMIN", isAdmin)
+      return isAdmin
+    } catch (error) {
+      console.error(error)
+    }
+  },
 }
 
 export const getters = {
-  isAdmin: (state) => {
-    return state.currentUser.isAdmin
+  getIsAdmin: (state) => {
+    return state.isAdmin
   },
 }

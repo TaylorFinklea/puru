@@ -220,9 +220,11 @@ const routes: Array<RouteConfig> = [
     component: () =>
       import(/* webpackChunkName: "admin" */ "../views/Admin.vue"),
     beforeEnter(routeTo, routeFrom, next) {
-      if (store.getters["user/isAdmin"]) {
-        store.dispatch("user/fetchAllUsers").then(() => next())
-      } else next("/")
+      store.dispatch("user/isAdmin").then((isAdmin) => {
+        if (isAdmin) {
+          store.dispatch("user/fetchAllUsers").then(() => next())
+        } else next("/")
+      })
     },
   },
   {
