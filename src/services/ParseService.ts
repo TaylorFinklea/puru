@@ -243,34 +243,30 @@ export default {
     }
   },
   async updateUser(userObject) {
-    const query = new Parse.Query(Parse.User)
-    query.equalTo("id", userObject.objectId)
-    const user = query.first()
+    const user = new Parse.User()
+    user.set("id", userObject.objectId)
 
     //return await user.save()
 
     const UserData = Parse.Object.extend("UserData")
-    const quserData = new Parse.Query(UserData)
-    quserData.equalTo("id", userObject.Data.objectId)
-    const userData = quserData.first()
+    const userData = new UserData()
+    userData.set("objectId", userObject.Data.objectId)
     userData.set("firstName", userObject.firstName)
     userData.set("lastName", userObject.lastName)
     const ud = await userData.save()
 
     const UserPrivs = Parse.Object.extend("UserPrivs")
-    const quserPrivs = new Parse.Query(UserPrivs)
-    quserPrivs.equalTo("id", userObject.Privs.objectId)
-    const userPrivs = quserPrivs.first()
+    const userPrivs = new UserPrivs()
+    userPrivs.set("objectId", userObject.Privs.objectId)
     userPrivs.set("isAdmin", userObject.isAdmin)
     userPrivs.set("isDisabled", userObject.isDisabled)
     const up = await userPrivs.save()
 
     const UserSettings = Parse.Object.extend("UserSettings")
-    const quserSettings = new Parse.Query(UserSettings)
-    quserSettings.equalTo("id", userObject.Settings.objectId)
-    const userSettings = quserSettings.first()
-    userSettings.set("darkTheme", false)
-    userSettings.set("imperialUnits", true)
+    const userSettings = new UserSettings()
+    userSettings.set("objectId", userObject.Settings.objectId)
+    userSettings.set("darkTheme", userObject.darkTheme)
+    userSettings.set("imperialUnits", userObject.imperialUnits)
     const us = await userSettings.save()
 
     user.set("Data", ud)
@@ -296,6 +292,24 @@ export default {
     user.set("username", userObject.username)
 
     return await user.save()
+  },
+  async getUserData(objectId) {
+    const UserData = Parse.Object.extend("UserData")
+    const query = new Parse.Query(UserData)
+    query.equalTo("objectId", objectId)
+    return await query.first()
+  },
+  async getUserPrivs(objectId) {
+    const UserPrivs = Parse.Object.extend("UserPrivs")
+    const query = new Parse.Query(UserPrivs)
+    query.equalTo("objectId", objectId)
+    return await query.first()
+  },
+  async getUserSettings(objectId) {
+    const UserSettings = Parse.Object.extend("UserSettings")
+    const query = new Parse.Query(UserSettings)
+    query.equalTo("objectId", objectId)
+    return await query.first()
   },
   async getAllUsers() {
     const query = new Parse.Query(Parse.User)

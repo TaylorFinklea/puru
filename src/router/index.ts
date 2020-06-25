@@ -218,7 +218,7 @@ const routes: Array<RouteConfig> = [
     // this generates a separate chunk (about.[hash].js) for this route
     // which is lazy-loaded when the route is visited.
     component: () =>
-      import(/* webpackChunkName: "pool-edit" */ "../views/Admin.vue"),
+      import(/* webpackChunkName: "admin" */ "../views/Admin.vue"),
     beforeEnter(routeTo, routeFrom, next) {
       if (store.getters["user/isAdmin"]) {
         store.dispatch("user/fetchAllUsers").then(() => next())
