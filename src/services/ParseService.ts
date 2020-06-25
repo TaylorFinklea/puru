@@ -246,14 +246,56 @@ export default {
     const query = new Parse.Query(Parse.User)
     query.equalTo("id", userObject.objectId)
     const user = query.first()
-    user.set("id", userObject.objectId)
-    //user.set("darkTheme", userObject.darkTheme)
-    user.set("imperialUnits", userObject.imperialUnits)
-    user.set("firstName", userObject.firstName)
-    user.set("lastName", userObject.lastName)
-    user.set("isAdmin", userObject.isAdmin)
-    user.set("isDisabled", userObject.isDisabled)
+
     //return await user.save()
+
+    const UserData = Parse.Object.extend("UserData")
+    const quserData = new Parse.Query(UserData)
+    quserData.equalTo("id", userObject.Data.objectId)
+    const userData = quserData.first()
+    userData.set("firstName", userObject.firstName)
+    userData.set("lastName", userObject.lastName)
+    const ud = await userData.save()
+
+    const UserPrivs = Parse.Object.extend("UserPrivs")
+    const quserPrivs = new Parse.Query(UserPrivs)
+    quserPrivs.equalTo("id", userObject.Privs.objectId)
+    const userPrivs = quserPrivs.first()
+    userPrivs.set("isAdmin", userObject.isAdmin)
+    userPrivs.set("isDisabled", userObject.isDisabled)
+    const up = await userPrivs.save()
+
+    const UserSettings = Parse.Object.extend("UserSettings")
+    const quserSettings = new Parse.Query(UserSettings)
+    quserSettings.equalTo("id", userObject.Settings.objectId)
+    const userSettings = quserSettings.first()
+    userSettings.set("darkTheme", false)
+    userSettings.set("imperialUnits", true)
+    const us = await userSettings.save()
+
+    user.set("Data", ud)
+    user.set("Privs", up)
+    user.set("Settings", us)
+
+    return await user.save()
+  },
+  async resetPassword(userObject) {
+    const query = new Parse.Query(Parse.User)
+    query.equalTo("id", userObject.objectId)
+    const user = query.first()
+
+    user.set("password", userObject.password)
+
+    return await user.save()
+  },
+  async resetUsername(userObject) {
+    const query = new Parse.Query(Parse.User)
+    query.equalTo("id", userObject.objectId)
+    const user = query.first()
+
+    user.set("username", userObject.username)
+
+    return await user.save()
   },
   async getAllUsers() {
     const query = new Parse.Query(Parse.User)
