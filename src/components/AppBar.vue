@@ -30,7 +30,6 @@
         class="mt-1 hidden-sm-and-down"
         >{{ link.label }}</v-btn
       >
-
       <!-- Right Drawer Button-->
       <v-btn icon @click="rightDrawer = !rightDrawer">
         <v-icon>mdi-dots-vertical</v-icon>
@@ -68,8 +67,29 @@
           </template>
           <span>{{ labelLogInOut }}</span>
         </v-tooltip>
+
+        <!-- Account -->
+        <v-tooltip bottom>
+          <template v-slot:activator="{ on }">
+            <v-btn v-on="on" :to="{ name: 'account' }" icon>
+              <v-icon>mdi-account</v-icon>
+            </v-btn>
+          </template>
+          <span>Account Settings</span>
+        </v-tooltip>
+
+        <!-- Admin -->
+        <v-tooltip bottom>
+          <template v-slot:activator="{ on }">
+            <v-btn v-on="on" :to="{ name: 'admin' }" icon>
+              <v-icon>mdi-cog</v-icon>
+            </v-btn>
+          </template>
+          <span>Admin Settings</span>
+        </v-tooltip>
       </v-list>
       <v-spacer></v-spacer>
+
       <v-list nav expand>
         <!-- Pool Show -->
         <v-tooltip bottom>
