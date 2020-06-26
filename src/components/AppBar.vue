@@ -79,9 +79,9 @@
         </v-tooltip>
 
         <!-- Admin -->
-        <v-tooltip bottom>
+        <v-tooltip :key="`showAdmin_${showAdmin}`" bottom>
           <template v-slot:activator="{ on }">
-            <v-btn v-on="on" :to="{ name: 'admin' }" icon>
+            <v-btn v-if="showAdmin" v-on="on" :to="{ name: 'admin' }" icon>
               <v-icon>mdi-cog</v-icon>
             </v-btn>
           </template>
@@ -134,7 +134,7 @@ import { mapState } from "vuex"
 
 // @group Components
 // App Bar for Application. Displays site name and navigation.
-// `Vuex Store - none`
+// `Vuex Store - "user/currentUser`
 export default {
   name: "AppBar",
   data() {
@@ -210,6 +210,10 @@ export default {
     // @type String
     labelLogInOut() {
       return this.currentUser ? "Logout" : "Login"
+    },
+    showAdmin() {
+      if (this.currentUser) return this.currentUser.Privs.isAdmin
+      else return false
     },
     ...mapState("user", ["currentUser"]),
   },
