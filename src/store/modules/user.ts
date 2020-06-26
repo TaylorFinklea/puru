@@ -65,12 +65,37 @@ export const actions = {
       console.error(error)
     }
   },
+  async updateOther({ commit }, userObject) {
+    try {
+      await ParseService.updateAnotherUser(userObject)
+      //commit(
+      //  "SET_CURRENT_USER",
+      //  JSON.parse(localStorage.getItem("Parse/purucalc/currentUser"))
+      //)
+    } catch (error) {
+      console.error(error)
+    }
+  },
+  async toggleAdmin({ commit }, userObject) {
+    try {
+      await ParseService.updateAdmin(userObject)
+      //commit(
+      //  "SET_CURRENT_USER",
+      //  JSON.parse(localStorage.getItem("Parse/purucalc/currentUser"))
+      //)
+    } catch (error) {
+      console.error(error)
+    }
+  },
   async fetchAllUsers({ commit }) {
     try {
       const response = await ParseService.getAllUsers()
       const allUsers = []
       for (let i = 0; i < response.length; i++) {
-        allUsers.push(response[i].toJSON())
+        const user = response[i].toJSON()
+        const privs = await ParseService.getUserPrivs(user.Privs.objectId)
+        user.isAdmin = privs?.toJSON().isAdmin
+        allUsers.push(user)
       }
       commit("SET_ALL_USERS", allUsers)
       return allUsers
@@ -78,14 +103,18 @@ export const actions = {
       console.error(error)
     }
   },
-  async isAdmin({ commit, state }) {
+  async isAdmin({ commit, state }, objectId) {
     try {
-      const resp = await ParseService.getUserPrivs(
-        state.currentUser.Privs.objectId
-      )
-      const isAdmin = resp?.toJSON().isAdmin
-      commit("SET_IS_ADMIN", isAdmin)
-      return isAdmin
+      let resp
+      if (objectId) {
+        resp = await ParseService.getUserPrivs(objectId)
+        return resp?.toJSON().isAdmin
+      } else {
+        resp = await ParseService.getUserPrivs(state.currentUser.Privs.objectId)
+        const isAdmin = resp?.toJSON().isAdmin
+        commit("SET_IS_ADMIN", isAdmin)
+        return isAdmin
+      }
     } catch (error) {
       console.error(error)
     }

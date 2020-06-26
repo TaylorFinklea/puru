@@ -275,6 +275,47 @@ export default {
 
     return await user.save()
   },
+  async updateAnotherUser(userObject) {
+    const UserData = Parse.Object.extend("UserData")
+    const userData = new UserData()
+    userData.set("objectId", userObject.Data.objectId)
+    userData.set("firstName", userObject.firstName)
+    userData.set("lastName", userObject.lastName)
+    await userData.save()
+
+    const UserPrivs = Parse.Object.extend("UserPrivs")
+    const userPrivs = new UserPrivs()
+    userPrivs.set("objectId", userObject.Privs.objectId)
+    //userPrivs.set("isAdmin", userObject.isAdmin)
+    userPrivs.set("isDisabled", userObject.isDisabled)
+    await userPrivs.save()
+
+    const UserSettings = Parse.Object.extend("UserSettings")
+    const userSettings = new UserSettings()
+    userSettings.set("objectId", userObject.Settings.objectId)
+    userSettings.set("darkTheme", userObject.darkTheme)
+    userSettings.set("imperialUnits", userObject.imperialUnits)
+    await userSettings.save()
+  },
+  async updateAdmin(userObject) {
+    const UserPrivs = Parse.Object.extend("UserPrivs")
+    const userPrivs = new UserPrivs()
+    userPrivs.set("objectId", userObject.Privs.objectId)
+    userPrivs.set("isAdmin", userObject.isAdmin)
+    await userPrivs.save()
+
+    const query = new Parse.Query(Parse.User)
+    query.equalTo("objectId", userObject.objectId)
+    const user = await query.first()
+
+    const roleQuery = new Parse.Query(Parse.Role)
+    roleQuery.equalTo("name", "admin")
+    await roleQuery.first().then((role) => {
+      if (!userObject.isAdmin) role?.getUsers().remove(user)
+      else role?.getUsers().add(user)
+      role.save()
+    })
+  },
   async resetPassword(userObject) {
     const query = new Parse.Query(Parse.User)
     query.equalTo("id", userObject.objectId)
