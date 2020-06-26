@@ -94,6 +94,13 @@ export const actions = {
       for (let i = 0; i < response.length; i++) {
         const user = response[i].toJSON()
         const privs = await ParseService.getUserPrivs(user.Privs.objectId)
+        const data = await ParseService.getUserData(user.Data.objectId)
+        const settings = await ParseService.getUserSettings(
+          user.Settings.objectId
+        )
+        user.Data = data?.toJSON()
+        user.Privs = privs?.toJSON()
+        user.Settings = settings?.toJSON()
         user.isAdmin = privs?.toJSON().isAdmin
         allUsers.push(user)
       }
