@@ -1,24 +1,57 @@
 <template>
   <v-container>
     <v-card>
-      <v-card-title class="title">
-        <v-icon left :color="pendingUserEdit.sessionToken ? 'green' : 'red'">
-          {{
-            user.sessionToken
-              ? "mdi-account-circle"
-              : "mdi-account-circle-outline"
-          }}
-        </v-icon>
-        {{ pendingUserEdit.username }}
-      </v-card-title>
-      <v-card-subtitle class="subtitle-1">
-        {{ pendingUserEdit.Privs.isAdmin ? "Admin User" : "Standard User" }}
-      </v-card-subtitle>
+      <v-container class="d-flex justify-space-between pa-0">
+        <v-card-title class="title py-0">
+          <v-icon left color="primary">mdi-account-circle</v-icon>
+          {{ pendingUserEdit.username }}
+        </v-card-title>
+
+        <v-card-actions class="d-flex justify-end">
+          <!-- Password -->
+          <v-tooltip bottom>
+            <template v-slot:activator="{ on }">
+              <v-btn v-on="on" class="ml-3" @click.stop="passwordDialog = true">
+                <v-icon>mdi-account-key</v-icon>
+              </v-btn>
+            </template>
+            <!-- Tooltip text -->
+            <span>Change Password</span>
+          </v-tooltip>
+
+          <!-- Username -->
+          <v-tooltip bottom>
+            <template v-slot:activator="{ on }">
+              <v-btn v-on="on" class="ml-3" @click.stop="usernameDialog = true">
+                <v-icon>mdi-account-edit</v-icon>
+              </v-btn>
+            </template>
+            <!-- Tooltip text -->
+            <span>Edit Username</span>
+          </v-tooltip>
+
+          <!-- Edit -->
+          <v-tooltip bottom>
+            <template v-slot:activator="{ on }">
+              <v-btn v-on="on" class="ml-3" @click.stop="editDialog = true">
+                <v-icon>mdi-account-cog</v-icon>
+              </v-btn>
+            </template>
+            <!-- Tooltip text -->
+            <span>Edit User</span>
+          </v-tooltip>
+        </v-card-actions>
+      </v-container>
+
+      <v-card-subtitle class="subtitle-1 py-0">{{
+        pendingUserEdit.Privs.isAdmin ? "Admin User" : "Standard User"
+      }}</v-card-subtitle>
       <v-card-text
         v-if="pendingUserEdit.Data.firstName || pendingUserEdit.Data.lastName"
-        >{{ pendingUserEdit.Data.firstName }}
-        {{ pendingUserEdit.Data.lastName }}</v-card-text
       >
+        {{ pendingUserEdit.Data.firstName }}
+        {{ pendingUserEdit.Data.lastName }}
+      </v-card-text>
       <v-card-text>
         {{
           pendingUserEdit.Settings.imperialUnits
@@ -26,51 +59,86 @@
             : "Metric Units"
         }}
       </v-card-text>
-      <!-- Edit -->
-      <v-tooltip bottom>
-        <template v-slot:activator="{ on }">
-          <v-btn v-on="on" class="mr-4" @click.stop="pendingEdit(user)">
-            <v-icon>mdi-pencil</v-icon>
-          </v-btn>
-        </template>
-        <!-- Tooltip text -->
-        <span>Edit User</span>
-      </v-tooltip>
-      <!-- Admin -->
-      <v-tooltip bottom>
-        <template v-slot:activator="{ on }">
-          <v-btn
-            :disabled="pendingUserEdit.objectId === currentUser.objectId"
-            v-on="on"
-            class="mr-4"
-            @click.stop="adminDialog = true"
-          >
-            <v-icon
-              :color="
-                pendingUserEdit.Privs.isAdmin
-                  ? 'green darken-1'
-                  : 'red darken-1'
-              "
-              >mdi-shield-key</v-icon
-            >
-          </v-btn>
-        </template>
-        <!-- Tooltip text -->
-        <span>
-          {{
-            pendingUserEdit.Privs.isAdmin
-              ? "Revoke Admin Privileges"
-              : "Grant Admin Privileges"
-          }}
-        </span>
-      </v-tooltip>
     </v-card>
-    <v-dialog persistent v-model="editDialog" max-width="300">
+
+    <!-- Password -->
+    <v-dialog persistent v-model="passwordDialog" max-width="300">
+      <v-card>
+        <v-card-title class="headline">
+          Change Password for
+          {{ pendingUserEdit.username.toUpperCase() }}
+        </v-card-title>
+        <v-form ref="editUserForm" @submit.prevent="updatePassword">
+          <!-- Password -->
+          <v-text-field
+            :type="showPassword ? 'text' : 'password'"
+            class="mx-4"
+            label="Password"
+            prepend-icon="mdi-lock"
+            :append-icon="showPassword ? 'mdi-eye' : 'mdi-eye-off'"
+            v-model="pendingUserEdit.password"
+            :error-messages="passwordErrors"
+            @click:append="showPassword = !showPassword"
+            @change="$v.pendingUserEdit.password.$touch"
+            @blur="$v.pendingUserEdit.password.$touch"
+          />
+          <!-- Confirm Password -->
+          <v-text-field
+            :type="showPassword ? 'text' : 'password'"
+            class="mx-4"
+            label="Confirm Password"
+            prepend-icon="mdi-lock"
+            v-model="pendingUserEdit.confirmPassword"
+            :error-messages="confirmPasswordErrors"
+            @click:append="showPassword = !showPassword"
+            @change="$v.pendingUserEdit.confirmPassword.$touch"
+            @blur="$v.pendingUserEdit.confirmPassword.$touch"
+          />
+          <v-card-actions>
+            <v-btn color="error" @click="stopPendingEdit()">CANCEL</v-btn>
+            <v-spacer></v-spacer>
+            <v-btn color="primary" type="submit">SUBMIT</v-btn>
+          </v-card-actions>
+        </v-form>
+      </v-card>
+    </v-dialog>
+
+    <!-- Username -->
+    <v-dialog persistent v-model="usernameDialog" max-width="300">
       <v-card>
         <v-card-title class="headline">
           Edit
           {{ pendingUserEdit.username.toUpperCase() }}
         </v-card-title>
+        <v-form ref="editUserForm" @submit.prevent="updateUsername">
+          <v-text-field
+            v-model="pendingUserEdit.username"
+            class="mx-4"
+            :error-messages="usernameErrors"
+            label="Username"
+            type="text"
+            placeholder="Username"
+            @blur="$v.pendingUserEdit.username.$touch()"
+          ></v-text-field>
+          <v-card-actions>
+            <v-btn color="error" @click="stopPendingEdit()">CANCEL</v-btn>
+            <v-spacer></v-spacer>
+            <v-btn color="primary" type="submit">SUBMIT</v-btn>
+          </v-card-actions>
+        </v-form>
+      </v-card>
+    </v-dialog>
+
+    <!-- Edit -->
+    <v-dialog persistent v-model="editDialog" max-width="300">
+      <v-card>
+        <v-card-title class="headline">
+          Edit
+          {{ pendingUserEdit.username.toUpperCase() }}?
+        </v-card-title>
+        <v-card-text class="red--text"
+          ><b>You will be logged out if changes are made</b></v-card-text
+        >
         <v-form ref="editUserForm" @submit.prevent="updateUser">
           <v-text-field
             v-model="pendingUserEdit.Data.firstName"
@@ -126,23 +194,8 @@ import {
 import * as _ from "lodash"
 
 export default {
-  props: {
-    user: {
-      type: Object,
-      required: true,
-    },
-  },
   data() {
     return {
-      //@vuese
-      // When true, the user will be deleted from the backend
-      confirmDelete: false,
-
-      //@vuese
-      // Defaults to blank object for user deletion,
-      // Replaced with user to be deleted when delete icon is clicked
-      pendingUserDelete: { username: "", objectId: "" },
-
       //@vuese
       // Defaults to blank object for user update,
       // Replaced with user to be edited when edit icon is clicked
@@ -150,87 +203,73 @@ export default {
 
       editDialog: false,
 
-      adminDialog: false,
+      passwordDialog: false,
 
-      // changedPassword: false,
+      usernameDialog: false,
+
+      changedPassword: false,
+
+      changedUsername: false,
+
+      showPassword: false,
     }
   },
   created() {
-    this.pendingUserEdit = _.cloneDeep(this.user)
+    this.pendingUserEdit = _.cloneDeep(this.currentUser)
   },
   computed: {
     // @vuese
     // Returns an array of errors, if there are errors caught by Vuelidate
     // otherwise, returns an empty array.
     // @type Array
-    // usernameErrors() {
-    //   const errors = []
-    //   if (!this.$v.pendingUserEdit.username.$dirty) return errors
-    //   !this.$v.pendingUserEdit.username.required &&
-    //     errors.push("Username Required")
-    //   !this.$v.pendingUserEdit.username.minLength &&
-    //     errors.push("Username must be at least 2 characters")
-    //   return errors
-    // },
+    usernameErrors() {
+      const errors = []
+      if (!this.$v.pendingUserEdit.username.$dirty) return errors
+      !this.$v.pendingUserEdit.username.required &&
+        errors.push("Username Required")
+      !this.$v.pendingUserEdit.username.minLength &&
+        errors.push("Username must be at least 2 characters")
+      return errors
+    },
 
     // @vuese
     // Returns an array of errors, if there are errors caught by Vuelidate
     // otherwise, returns an empty array.
     // @type Array
-    // passwordErrors() {
-    //   const errors = []
-    //   if (!this.$v.pendingUserEdit.password.$dirty) return errors
-    //   !this.$v.pendingUserEdit.password.required &&
-    //     errors.push("Password Required")
-    //   !this.$v.pendingUserEdit.password.minLength &&
-    //     errors.push("Password must be at least 12 characters")
-    //   return errors
-    // },
+    passwordErrors() {
+      const errors = []
+      if (!this.$v.pendingUserEdit.password.$dirty) return errors
+      !this.$v.pendingUserEdit.password.required &&
+        errors.push("Password Required")
+      !this.$v.pendingUserEdit.password.minLength &&
+        errors.push("Password must be at least 12 characters")
+      return errors
+    },
 
     // @vuese
     // Returns an array of errors, if there are errors caught by Vuelidate
     // otherwise, returns an empty array.
     // @type Array
-    // confirmPasswordErrors() {
-    //   const errors = []
-    //   if (!this.$v.pendingUserEdit.confirmPassword.$dirty) return errors
-    //   !this.$v.pendingUserEdit.confirmPassword.sameAsPassword &&
-    //     errors.push("Passwords do not match")
-    //   return errors
-    // },
+    confirmPasswordErrors() {
+      const errors = []
+      if (!this.$v.pendingUserEdit.confirmPassword.$dirty) return errors
+      !this.$v.pendingUserEdit.confirmPassword.sameAsPassword &&
+        errors.push("Passwords do not match")
+      return errors
+    },
     ...mapState("user", ["currentUser"]),
   },
 
   methods: {
-    //@vuese
-    // When a user clicks on button to make admin
-    // toggles the admin and saves to backend
-    // @arg User (`Object`) - user to toggle admin privileges
-    async toggleAdmin(user) {
-      this.pendingUserEdit.Privs.isAdmin = !this.pendingUserEdit.Privs.isAdmin
-      await this.$store
-        .dispatch("user/toggleAdmin", this.pendingUserEdit)
-        .then(() => (this.adminDialog = false))
-    },
-
-    //@vuese
-    // When a user clicks on button to delete a pool,
-    // sets the pendingPoolDelete
-    // variable and shows the confirmDelete dialog box.
-    // @arg Pool (`Object`) - pool pending deletion
-    pendingEdit(user) {
-      // this.pendingUserEdit = user
-      this.editDialog = true
-    },
-
     // @vuese
     // When a user clicks NO in the confirmDelete dialog box,
     // sets the pendingPoolDelete variable to a blank pool object
     // and removes the confirmDelete dialog box
     stopPendingEdit() {
-      // this.pendingUserEdit = { username: "", objectId: "" }
-      this.pendingUserEdit = _.cloneDeep(this.user)
+      this.pendingUserEdit = _.cloneDeep(this.currentUser)
       this.editDialog = false
+      this.usernameDialog = false
+      this.passwordDialog = false
     },
 
     // @vuese
@@ -238,47 +277,39 @@ export default {
     // sets the pendingPoolDelete variable to a blank pool object
     // and removes the confirmDelete dialog box
     async updateUser() {
-      // this.$v.$touch()
-      // if (!this.$v.$invalid) {
+      console.log(this.pendingUserEdit)
       await this.$store
-        .dispatch("user/updateOther", this.pendingUserEdit)
-        .then(() => (this.editDialog = false))
-      // }
-      //  this.$store.dispatch("user/deleteUser", objectId)
+        .dispatch("user/update", this.pendingUserEdit)
+        .then(
+          () => (this.editDialog = false),
+          this.$router.push({ name: "login" })
+        )
     },
-
-    //@vuese
-    // When a user clicks on button to delete a pool,
-    // sets the pendingPoolDelete
-    // variable and shows the confirmDelete dialog box.
-    // @arg Pool (`Object`) - pool pending deletion
-    //pendingDelete(user) {
-    //  this.pendingUserDelete = user
-    //  this.confirmDelete = true
-    //},
-
-    // @vuese
-    // When a user clicks NO in the confirmDelete dialog box,
-    // sets the pendingPoolDelete variable to a blank pool object
-    // and removes the confirmDelete dialog box
-    //stopPendingDelete() {
-    //  this.pendingUserDelete = { username: "", objectId: "" }
-    //  this.confirmDelete = false
-    //},
-
-    // @vuese
-    // Deletes a pool from the backend. Fetches the pool history for the selected pool
-    // and returns an error if there are readings associated with that pool.
-    // Otherwise, it requests to delete the pool from the backend.
-    // @arg ObjectId (`String`) - the object ID of the pool to be deleted
-    //deleteUser(objectId) {
-    //  this.$store.dispatch("user/deleteUser", objectId)
-    //},
+    async updateUsername() {
+      this.$v.$touch()
+      if (!this.$v.$invalid) {
+        // await this.$store
+        //   .dispatch("user/updateUsername", this.pendingUserEdit)
+        //   .then(() => (this.usernameDialog = false))
+        console.log(this.pendingUserEdit)
+      }
+    },
+    async updatePassword() {
+      this.$v.$touch()
+      if (!this.$v.$invalid) {
+        // await this.$store
+        //   .dispatch("user/updatePassword", this.pendingUserEdit)
+        //   .then(() => (this.passwordDialog = false))
+        console.log(this.pendingUserEdit)
+      }
+    },
   },
   validations: {
     pendingUserEdit: {
       username: {
-        required,
+        required: requiredIf(function () {
+          this.changedUsername
+        }),
         minLength: minLength(2),
       },
       password: {

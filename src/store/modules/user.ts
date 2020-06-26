@@ -65,6 +65,28 @@ export const actions = {
       console.error(error)
     }
   },
+  async updateUsername({ commit }, userObject) {
+    try {
+      await ParseService.updateUsername(userObject)
+      //commit(
+      //  "SET_CURRENT_USER",
+      //  JSON.parse(localStorage.getItem("Parse/purucalc/currentUser"))
+      //)
+    } catch (error) {
+      console.error(error)
+    }
+  },
+  async updatePassword({ commit }, userObject) {
+    try {
+      await ParseService.updatePassword(userObject)
+      //commit(
+      //  "SET_CURRENT_USER",
+      //  JSON.parse(localStorage.getItem("Parse/purucalc/currentUser"))
+      //)
+    } catch (error) {
+      console.error(error)
+    }
+  },
   async updateOther({ commit }, userObject) {
     try {
       await ParseService.updateAnotherUser(userObject)

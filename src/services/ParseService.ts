@@ -243,35 +243,34 @@ export default {
     }
   },
   async updateUser(userObject) {
-    const user = new Parse.User()
-    user.set("id", userObject.objectId)
-
-    //return await user.save()
-
+    console.log(userObject)
     const UserData = Parse.Object.extend("UserData")
     const userData = new UserData()
     userData.set("objectId", userObject.Data.objectId)
-    userData.set("firstName", userObject.firstName)
-    userData.set("lastName", userObject.lastName)
-    const ud = await userData.save()
-
-    const UserPrivs = Parse.Object.extend("UserPrivs")
-    const userPrivs = new UserPrivs()
-    userPrivs.set("objectId", userObject.Privs.objectId)
-    //userPrivs.set("isAdmin", userObject.isAdmin)
-    userPrivs.set("isDisabled", userObject.isDisabled)
-    const up = await userPrivs.save()
+    userData.set("firstName", userObject.Data.firstName)
+    userData.set("lastName", userObject.Data.lastName)
+    await userData.save()
 
     const UserSettings = Parse.Object.extend("UserSettings")
     const userSettings = new UserSettings()
     userSettings.set("objectId", userObject.Settings.objectId)
-    userSettings.set("darkTheme", userObject.darkTheme)
-    userSettings.set("imperialUnits", userObject.imperialUnits)
-    const us = await userSettings.save()
+    userSettings.set("darkTheme", userObject.Settings.darkTheme)
+    userSettings.set("imperialUnits", userObject.Settings.imperialUnits)
+    await userSettings.save()
 
-    user.set("Data", ud)
-    user.set("Privs", up)
-    user.set("Settings", us)
+    await Parse.User.logOut()
+  },
+  async updateUsername(userObject) {
+    const user = new Parse.User()
+    user.set("id", userObject.objectId)
+    user.set("username", userObject.username)
+
+    return await user.save()
+  },
+  async updatePassword(userObject) {
+    const user = new Parse.User()
+    user.set("id", userObject.objectId)
+    user.set("password", userObject.password)
 
     return await user.save()
   },
