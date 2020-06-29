@@ -243,7 +243,6 @@ export default {
     }
   },
   async updateUser(userObject) {
-    console.log(userObject)
     const UserData = Parse.Object.extend("UserData")
     const userData = new UserData()
     userData.set("objectId", userObject.Data.objectId)

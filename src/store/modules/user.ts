@@ -26,10 +26,21 @@ export const actions = {
   async login({ commit }, { username, password }) {
     try {
       const resp = await ParseService.loginUser(username, password)
-      commit(
-        "SET_CURRENT_USER",
-        JSON.parse(localStorage.getItem("Parse/purucalc/currentUser"))
+      const user = JSON.parse(
+        localStorage.getItem("Parse/purucalc/currentUser")
       )
+      const privs = await ParseService.getUserPrivs(user.Privs.objectId)
+      const data = await ParseService.getUserData(user.Data.objectId)
+      const settings = await ParseService.getUserSettings(
+        user.Settings.objectId
+      )
+      user.Data = data?.toJSON()
+      user.Privs = privs?.toJSON()
+      user.Settings = settings?.toJSON()
+
+      localStorage.setItem("Parse/purucalc/currentUser", JSON.stringify(user))
+
+      commit("SET_CURRENT_USER", user)
       return null
     } catch (error) {
       return error

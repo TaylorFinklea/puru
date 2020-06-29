@@ -43,9 +43,9 @@
         </v-card-actions>
       </v-container>
 
-      <v-card-subtitle class="subtitle-1 py-0">{{
-        pendingUserEdit.Privs.isAdmin ? "Admin User" : "Standard User"
-      }}</v-card-subtitle>
+      <v-card-subtitle class="subtitle-1 py-0">
+        {{ pendingUserEdit.Privs.isAdmin ? "Admin User" : "Standard User" }}
+      </v-card-subtitle>
       <v-card-text
         v-if="pendingUserEdit.Data.firstName || pendingUserEdit.Data.lastName"
       >
@@ -68,6 +68,9 @@
           Change Password for
           {{ pendingUserEdit.username.toUpperCase() }}
         </v-card-title>
+        <v-card-text class="red--text">
+          <b>You will be logged out if you click Submit</b>
+        </v-card-text>
         <v-form ref="editUserForm" @submit.prevent="updatePassword">
           <!-- Password -->
           <v-text-field
@@ -79,7 +82,6 @@
             v-model="pendingUserEdit.password"
             :error-messages="passwordErrors"
             @click:append="showPassword = !showPassword"
-            @change="$v.pendingUserEdit.password.$touch"
             @blur="$v.pendingUserEdit.password.$touch"
           />
           <!-- Confirm Password -->
@@ -91,7 +93,6 @@
             v-model="pendingUserEdit.confirmPassword"
             :error-messages="confirmPasswordErrors"
             @click:append="showPassword = !showPassword"
-            @change="$v.pendingUserEdit.confirmPassword.$touch"
             @blur="$v.pendingUserEdit.confirmPassword.$touch"
           />
           <v-card-actions>
@@ -110,6 +111,9 @@
           Edit
           {{ pendingUserEdit.username.toUpperCase() }}
         </v-card-title>
+        <v-card-text class="red--text">
+          <b>You will be logged out if you click Submit</b>
+        </v-card-text>
         <v-form ref="editUserForm" @submit.prevent="updateUsername">
           <v-text-field
             v-model="pendingUserEdit.username"
@@ -136,9 +140,9 @@
           Edit
           {{ pendingUserEdit.username.toUpperCase() }}?
         </v-card-title>
-        <v-card-text class="red--text"
-          ><b>You will be logged out if changes are made</b></v-card-text
-        >
+        <v-card-text class="red--text">
+          <b>You will be logged out if you click Submit</b>
+        </v-card-text>
         <v-form ref="editUserForm" @submit.prevent="updateUser">
           <v-text-field
             v-model="pendingUserEdit.Data.firstName"
@@ -175,6 +179,39 @@
         </v-form>
       </v-card>
     </v-dialog>
+
+    <!-- Password Snackbar -->
+    <v-snackbar
+      v-model="passwordSnackbar"
+      color="info"
+      multi-line
+      top
+      :timeout="5000"
+      >Password has been changed. Logging out in 5 seconds.</v-snackbar
+    >
+
+    <!-- Username Snackbar -->
+    <v-snackbar
+      v-model="usernameSnackbar"
+      color="info"
+      multi-line
+      top
+      :timeout="5000"
+    >
+      Username has been changed to -
+      <b>{{ pendingUserEdit.username }}</b
+      >. Logging out in 5 seconds.
+    </v-snackbar>
+
+    <!-- Edit Snackbar -->
+    <v-snackbar
+      v-model="editSnackbar"
+      color="info"
+      multi-line
+      top
+      :timeout="5000"
+      >User has been changed. Logging out in 5 seconds.</v-snackbar
+    >
   </v-container>
 </template>
 
@@ -203,13 +240,15 @@ export default {
 
       editDialog: false,
 
+      editSnackbar: false,
+
       passwordDialog: false,
+
+      passwordSnackbar: false,
 
       usernameDialog: false,
 
-      changedPassword: false,
-
-      changedUsername: false,
+      usernameSnackbar: false,
 
       showPassword: false,
     }
@@ -277,30 +316,48 @@ export default {
     // sets the pendingPoolDelete variable to a blank pool object
     // and removes the confirmDelete dialog box
     async updateUser() {
-      console.log(this.pendingUserEdit)
       await this.$store
         .dispatch("user/update", this.pendingUserEdit)
-        .then(
-          () => (this.editDialog = false),
-          this.$router.push({ name: "login" })
-        )
+        .then(() => {
+          this.editDialog = false
+          this.editSnackbar = true
+          setTimeout(() => {
+            localStorage.clear(),
+              this.$store.dispatch("user/logout"),
+              this.$router.push({ name: "login" })
+          }, 5000)
+        })
     },
     async updateUsername() {
       this.$v.$touch()
       if (!this.$v.$invalid) {
-        // await this.$store
-        //   .dispatch("user/updateUsername", this.pendingUserEdit)
-        //   .then(() => (this.usernameDialog = false))
-        console.log(this.pendingUserEdit)
+        await this.$store
+          .dispatch("user/updateUsername", this.pendingUserEdit)
+          .then(() => {
+            this.usernameDialog = false
+            this.usernameSnackbar = true
+            setTimeout(() => {
+              localStorage.clear(),
+                this.$store.dispatch("user/logout"),
+                this.$router.push({ name: "login" })
+            }, 5000)
+          })
       }
     },
     async updatePassword() {
       this.$v.$touch()
       if (!this.$v.$invalid) {
-        // await this.$store
-        //   .dispatch("user/updatePassword", this.pendingUserEdit)
-        //   .then(() => (this.passwordDialog = false))
-        console.log(this.pendingUserEdit)
+        await this.$store
+          .dispatch("user/updatePassword", this.pendingUserEdit)
+          .then(() => {
+            this.passwordDialog = false
+            this.passwordSnackbar = true
+            setTimeout(() => {
+              localStorage.clear(),
+                this.$store.dispatch("user/logout"),
+                this.$router.push({ name: "login" })
+            }, 5000)
+          })
       }
     },
   },
