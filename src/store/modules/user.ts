@@ -120,6 +120,17 @@ export const actions = {
       console.error(error)
     }
   },
+  async toggleDisabled({ commit }, userObject) {
+    try {
+      await ParseService.updateDisabled(userObject)
+      //commit(
+      //  "SET_CURRENT_USER",
+      //  JSON.parse(localStorage.getItem("Parse/purucalc/currentUser"))
+      //)
+    } catch (error) {
+      console.error(error)
+    }
+  },
   async fetchAllUsers({ commit }) {
     try {
       const response = await ParseService.getAllUsers()

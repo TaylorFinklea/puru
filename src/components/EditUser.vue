@@ -1,24 +1,92 @@
 <template>
   <v-container>
     <v-card>
-      <v-card-title class="title">
-        <v-icon left :color="pendingUserEdit.sessionToken ? 'green' : 'red'">
-          {{
-            user.sessionToken
-              ? "mdi-account-circle"
-              : "mdi-account-circle-outline"
-          }}
-        </v-icon>
-        {{ pendingUserEdit.username }}
-      </v-card-title>
-      <v-card-subtitle class="subtitle-1">
-        {{ pendingUserEdit.Privs.isAdmin ? "Admin User" : "Standard User" }}
-      </v-card-subtitle>
+      <v-container class="d-flex justify-space-between pa-0">
+        <v-card-title class="title py-0">
+          <v-icon left :color="pendingUserEdit.sessionToken ? 'green' : 'red'">
+            {{
+              user.sessionToken
+                ? "mdi-account-circle"
+                : "mdi-account-circle-outline"
+            }}
+          </v-icon>
+          {{ pendingUserEdit.username }}
+        </v-card-title>
+
+        <v-card-actions class="d-flex justify-end">
+          <!-- Disable -->
+          <v-tooltip bottom>
+            <template v-slot:activator="{ on }">
+              <v-btn
+                :disabled="pendingUserEdit.objectId === currentUser.objectId"
+                v-on="on"
+                class="ml-3"
+                @click.stop="disableDialog = true"
+              >
+                <v-icon>{{
+                  pendingUserEdit.Privs.isDisabled
+                    ? "mdi-account-cancel"
+                    : "mdi-account-check"
+                }}</v-icon>
+              </v-btn>
+            </template>
+            <!-- Tooltip text -->
+            <span>{{
+              pendingUserEdit.Privs.isDisabled ? "Enable User" : "Disable User"
+            }}</span>
+          </v-tooltip>
+
+          <!-- Admin -->
+          <v-tooltip bottom>
+            <template v-slot:activator="{ on }">
+              <v-btn
+                :disabled="pendingUserEdit.objectId === currentUser.objectId"
+                v-on="on"
+                class="ml-3"
+                @click.stop="adminDialog = true"
+              >
+                <v-icon
+                  :color="
+                    pendingUserEdit.Privs.isAdmin
+                      ? 'green darken-1'
+                      : 'red darken-1'
+                  "
+                  >mdi-shield-key</v-icon
+                >
+              </v-btn>
+            </template>
+            <!-- Tooltip text -->
+            <span>
+              {{
+                pendingUserEdit.Privs.isAdmin
+                  ? "Revoke Admin Privileges"
+                  : "Grant Admin Privileges"
+              }}
+            </span>
+          </v-tooltip>
+
+          <!-- Edit -->
+          <v-tooltip bottom>
+            <template v-slot:activator="{ on }">
+              <v-btn v-on="on" class="ml-3" @click.stop="pendingEdit(user)">
+                <v-icon>mdi-pencil</v-icon>
+              </v-btn>
+            </template>
+            <!-- Tooltip text -->
+            <span>Edit User</span>
+          </v-tooltip>
+        </v-card-actions>
+      </v-container>
+
+      <v-card-subtitle class="subtitle-1 py-0">{{
+        pendingUserEdit.Privs.isAdmin ? "Admin User" : "Standard User"
+      }}</v-card-subtitle>
       <v-card-text
         v-if="pendingUserEdit.Data.firstName || pendingUserEdit.Data.lastName"
-        >{{ pendingUserEdit.Data.firstName }}
-        {{ pendingUserEdit.Data.lastName }}</v-card-text
       >
+        {{ pendingUserEdit.Data.firstName }}
+        {{ pendingUserEdit.Data.lastName }}
+      </v-card-text>
       <v-card-text>
         {{
           pendingUserEdit.Settings.imperialUnits
@@ -26,44 +94,6 @@
             : "Metric Units"
         }}
       </v-card-text>
-      <!-- Edit -->
-      <v-tooltip bottom>
-        <template v-slot:activator="{ on }">
-          <v-btn v-on="on" class="mr-4" @click.stop="pendingEdit(user)">
-            <v-icon>mdi-pencil</v-icon>
-          </v-btn>
-        </template>
-        <!-- Tooltip text -->
-        <span>Edit User</span>
-      </v-tooltip>
-      <!-- Admin -->
-      <v-tooltip bottom>
-        <template v-slot:activator="{ on }">
-          <v-btn
-            :disabled="pendingUserEdit.objectId === currentUser.objectId"
-            v-on="on"
-            class="mr-4"
-            @click.stop="adminDialog = true"
-          >
-            <v-icon
-              :color="
-                pendingUserEdit.Privs.isAdmin
-                  ? 'green darken-1'
-                  : 'red darken-1'
-              "
-              >mdi-shield-key</v-icon
-            >
-          </v-btn>
-        </template>
-        <!-- Tooltip text -->
-        <span>
-          {{
-            pendingUserEdit.Privs.isAdmin
-              ? "Revoke Admin Privileges"
-              : "Grant Admin Privileges"
-          }}
-        </span>
-      </v-tooltip>
     </v-card>
 
     <v-dialog persistent v-model="editDialog" max-width="300">
@@ -109,11 +139,12 @@
       </v-card>
     </v-dialog>
 
+    <!-- Admin -->
     <v-dialog v-model="adminDialog" max-width="300">
       <v-card>
-        <v-card-title class="headline">{{
-          user.username.toUpperCase()
-        }}</v-card-title>
+        <v-card-title class="headline">
+          {{ user.username.toUpperCase() }}
+        </v-card-title>
         <v-card-text>
           {{
             pendingUserEdit.Privs.isAdmin
@@ -128,6 +159,30 @@
           <v-spacer></v-spacer>
           <!-- NO -->
           <v-btn color="info" @click="adminDialog = false">NO</v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
+
+    <!-- Disable -->
+    <v-dialog v-model="disableDialog" max-width="300">
+      <v-card>
+        <v-card-title class="headline">
+          {{ user.username.toUpperCase() }}
+        </v-card-title>
+        <v-card-text>
+          {{
+            pendingUserEdit.Privs.isDisabled
+              ? "Enable this user?"
+              : "Disable this user?"
+          }}
+        </v-card-text>
+        <!-- Actions -->
+        <v-card-actions>
+          <!-- YES -->
+          <v-btn color="error" @click="toggleDisabled(user)">YES</v-btn>
+          <v-spacer></v-spacer>
+          <!-- NO -->
+          <v-btn color="info" @click="disableDialog = false">NO</v-btn>
         </v-card-actions>
       </v-card>
     </v-dialog>
@@ -163,13 +218,6 @@
 //@ts-nocheck
 import Vue from "vue"
 import { mapState } from "vuex"
-// import {
-//   required,
-//   requiredIf,
-//   email,
-//   sameAs,
-//   minLength,
-// } from "vuelidate/lib/validators"
 
 import * as _ from "lodash"
 
@@ -183,15 +231,6 @@ export default {
   data() {
     return {
       //@vuese
-      // When true, the user will be deleted from the backend
-      confirmDelete: false,
-
-      //@vuese
-      // Defaults to blank object for user deletion,
-      // Replaced with user to be deleted when delete icon is clicked
-      pendingUserDelete: { username: "", objectId: "" },
-
-      //@vuese
       // Defaults to blank object for user update,
       // Replaced with user to be edited when edit icon is clicked
       pendingUserEdit: { username: "", objectId: "" },
@@ -200,52 +239,22 @@ export default {
 
       adminDialog: false,
 
-      // changedPassword: false,
+      disableDialog: false,
+
+      //@vuese
+      // When true, the user will be deleted from the backend
+      // confirmDelete: false,
+
+      //@vuese
+      // Defaults to blank object for user deletion,
+      // Replaced with user to be deleted when delete icon is clicked
+      // pendingUserDelete: { username: "", objectId: "" },
     }
   },
   created() {
     this.pendingUserEdit = _.cloneDeep(this.user)
   },
   computed: {
-    // @vuese
-    // Returns an array of errors, if there are errors caught by Vuelidate
-    // otherwise, returns an empty array.
-    // @type Array
-    // usernameErrors() {
-    //   const errors = []
-    //   if (!this.$v.pendingUserEdit.username.$dirty) return errors
-    //   !this.$v.pendingUserEdit.username.required &&
-    //     errors.push("Username Required")
-    //   !this.$v.pendingUserEdit.username.minLength &&
-    //     errors.push("Username must be at least 2 characters")
-    //   return errors
-    // },
-
-    // @vuese
-    // Returns an array of errors, if there are errors caught by Vuelidate
-    // otherwise, returns an empty array.
-    // @type Array
-    // passwordErrors() {
-    //   const errors = []
-    //   if (!this.$v.pendingUserEdit.password.$dirty) return errors
-    //   !this.$v.pendingUserEdit.password.required &&
-    //     errors.push("Password Required")
-    //   !this.$v.pendingUserEdit.password.minLength &&
-    //     errors.push("Password must be at least 12 characters")
-    //   return errors
-    // },
-
-    // @vuese
-    // Returns an array of errors, if there are errors caught by Vuelidate
-    // otherwise, returns an empty array.
-    // @type Array
-    // confirmPasswordErrors() {
-    //   const errors = []
-    //   if (!this.$v.pendingUserEdit.confirmPassword.$dirty) return errors
-    //   !this.$v.pendingUserEdit.confirmPassword.sameAsPassword &&
-    //     errors.push("Passwords do not match")
-    //   return errors
-    // },
     ...mapState("user", ["currentUser"]),
   },
 
@@ -259,6 +268,18 @@ export default {
       await this.$store
         .dispatch("user/toggleAdmin", this.pendingUserEdit)
         .then(() => (this.adminDialog = false))
+    },
+
+    //@vuese
+    // When a user clicks on button to make admin
+    // toggles the admin and saves to backend
+    // @arg User (`Object`) - user to toggle admin privileges
+    async toggleDisabled(user) {
+      this.pendingUserEdit.Privs.isDisabled = !this.pendingUserEdit.Privs
+        .isDisabled
+      await this.$store
+        .dispatch("user/toggleDisabled", this.pendingUserEdit)
+        .then(() => (this.disableDialog = false))
     },
 
     //@vuese
@@ -323,26 +344,6 @@ export default {
     //  this.$store.dispatch("user/deleteUser", objectId)
     //},
   },
-  // validations: {
-  //   pendingUserEdit: {
-  //     username: {
-  //       required,
-  //       minLength: minLength(2),
-  //     },
-  //     password: {
-  //       required: requiredIf(function () {
-  //         this.changedPassword
-  //       }),
-  //       minLength: minLength(12),
-  //     },
-  //     confirmPassword: {
-  //       required: requiredIf(function () {
-  //         this.changedPassword
-  //       }),
-  //       sameAsPassword: sameAs("password"),
-  //     },
-  //   },
-  // },
 }
 </script>
 

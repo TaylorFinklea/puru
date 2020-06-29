@@ -314,6 +314,13 @@ export default {
       role.save()
     })
   },
+  async updateDisabled(userObject) {
+    const UserPrivs = Parse.Object.extend("UserPrivs")
+    const userPrivs = new UserPrivs()
+    userPrivs.set("objectId", userObject.Privs.objectId)
+    userPrivs.set("isDisabled", userObject.Privs.isDisabled)
+    await userPrivs.save()
+  },
   async resetPassword(userObject) {
     const query = new Parse.Query(Parse.User)
     query.equalTo("id", userObject.objectId)
