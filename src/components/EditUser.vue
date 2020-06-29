@@ -1,9 +1,13 @@
 <template>
   <v-container>
     <v-card>
+      <!-- Row for title and card actions -->
       <v-row>
+        <!-- Username Column -->
         <v-col cols="12" sm="4">
+          <!-- Title -->
           <v-card-title class="title py-0">
+            <!-- Green when current user -->
             <v-icon
               left
               :color="pendingUserEdit.sessionToken ? 'green' : 'red'"
@@ -14,11 +18,14 @@
                   : "mdi-account-circle-outline"
               }}
             </v-icon>
+            <!-- Username -->
             {{ pendingUserEdit.username }}
           </v-card-title>
         </v-col>
 
+        <!-- Card Actions Column -->
         <v-col cols="12" sm="8">
+          <!-- Justify buttons to the end of the column -->
           <v-card-actions class="d-flex justify-end">
             <!-- Disable -->
             <v-tooltip bottom>
@@ -29,19 +36,23 @@
                   class="ml-3"
                   @click.stop="disableDialog = true"
                 >
-                  <v-icon>{{
-                    pendingUserEdit.Privs.isDisabled
-                      ? "mdi-account-cancel"
-                      : "mdi-account-check"
-                  }}</v-icon>
+                  <v-icon>
+                    {{
+                      pendingUserEdit.Privs.isDisabled
+                        ? "mdi-account-cancel"
+                        : "mdi-account-check"
+                    }}
+                  </v-icon>
                 </v-btn>
               </template>
               <!-- Tooltip text -->
-              <span>{{
-                pendingUserEdit.Privs.isDisabled
-                  ? "Enable User"
-                  : "Disable User"
-              }}</span>
+              <span>
+                {{
+                  pendingUserEdit.Privs.isDisabled
+                    ? "Enable User"
+                    : "Disable User"
+                }}
+              </span>
             </v-tooltip>
 
             <!-- Admin -->
@@ -76,7 +87,7 @@
             <!-- Edit -->
             <v-tooltip bottom>
               <template v-slot:activator="{ on }">
-                <v-btn v-on="on" class="ml-3" @click.stop="pendingEdit(user)">
+                <v-btn v-on="on" class="ml-3" @click.stop="editDialog = true">
                   <v-icon>mdi-pencil</v-icon>
                 </v-btn>
               </template>
@@ -87,9 +98,14 @@
         </v-col>
       </v-row>
 
-      <v-card-subtitle class="subtitle-1 py-0">{{
-        pendingUserEdit.Privs.isAdmin ? "Admin User" : "Standard User"
-      }}</v-card-subtitle>
+      <!-- User Details -->
+
+      <!-- User Type -->
+      <v-card-subtitle class="subtitle-1 py-0">
+        {{ pendingUserEdit.Privs.isAdmin ? "Admin User" : "Standard User" }}
+      </v-card-subtitle>
+
+      <!-- Name -->
       <v-card-text
         v-if="pendingUserEdit.Data.firstName || pendingUserEdit.Data.lastName"
         class="pt-0"
@@ -97,22 +113,27 @@
         {{ pendingUserEdit.Data.firstName }}
         {{ pendingUserEdit.Data.lastName }}
       </v-card-text>
-      <v-card-text v-if="pendingUserEdit.email" class="py-0">
-        <b>Email</b> - {{ pendingUserEdit.email }}
-      </v-card-text>
-      <v-card-text class="py-0">
-        <b>Units</b> -
+
+      <!-- Localization -->
+      <v-card-text class="pt-0">
+        <b>Units</b>
+        -
         {{ pendingUserEdit.Settings.imperialUnits ? "Imperial" : "Metric" }}
       </v-card-text>
     </v-card>
 
+    <!-- Dialog Windows for card actions-->
+
+    <!-- Edit Dialog -->
     <v-dialog persistent v-model="editDialog" max-width="300">
       <v-card>
+        <!-- Username Title -->
         <v-card-title class="headline">
           Edit
           {{ pendingUserEdit.username.toUpperCase() }}
         </v-card-title>
         <v-form ref="editUserForm" @submit.prevent="updateUser">
+          <!-- First Name -->
           <v-text-field
             v-model="pendingUserEdit.Data.firstName"
             class="mx-4"
@@ -120,6 +141,8 @@
             type="text"
             placeholder="First Name"
           ></v-text-field>
+
+          <!-- Last Name -->
           <v-text-field
             v-model="pendingUserEdit.Data.lastName"
             class="mx-4"
@@ -127,12 +150,16 @@
             type="text"
             placeholder="Last Name"
           ></v-text-field>
+
+          <!-- Imperial or Metric -->
           <v-switch
             v-model="pendingUserEdit.Settings.imperialUnits"
             inset
             label="Imperial Units"
             class="mx-4"
           ></v-switch>
+
+          <!-- Dark or Light Theme -->
           <v-switch
             v-model="pendingUserEdit.Settings.darkTheme"
             inset
@@ -140,21 +167,26 @@
             class="mx-4"
           ></v-switch>
 
+          <!-- Actions -->
           <v-card-actions>
+            <!-- Cancel -->
             <v-btn color="error" @click="stopPendingEdit()">CANCEL</v-btn>
             <v-spacer></v-spacer>
+            <!-- Submit -->
             <v-btn color="primary" type="submit">SUBMIT</v-btn>
           </v-card-actions>
         </v-form>
       </v-card>
     </v-dialog>
 
-    <!-- Admin -->
+    <!-- Admin Dialog -->
     <v-dialog v-model="adminDialog" max-width="300">
       <v-card>
-        <v-card-title class="headline">
-          {{ user.username.toUpperCase() }}
-        </v-card-title>
+        <!-- Username Title -->
+        <v-card-title class="headline">{{
+          user.username.toUpperCase()
+        }}</v-card-title>
+        <!-- Card Text -->
         <v-card-text>
           {{
             pendingUserEdit.Privs.isAdmin
@@ -166,7 +198,9 @@
         <v-card-actions>
           <!-- YES -->
           <v-btn color="error" @click="toggleAdmin(user)">YES</v-btn>
+
           <v-spacer></v-spacer>
+
           <!-- NO -->
           <v-btn color="info" @click="adminDialog = false">NO</v-btn>
         </v-card-actions>
@@ -176,9 +210,11 @@
     <!-- Disable -->
     <v-dialog v-model="disableDialog" max-width="300">
       <v-card>
-        <v-card-title class="headline">
-          {{ user.username.toUpperCase() }}
-        </v-card-title>
+        <!-- Username Title -->
+        <v-card-title class="headline">{{
+          user.username.toUpperCase()
+        }}</v-card-title>
+        <!-- Card Text -->
         <v-card-text>
           {{
             pendingUserEdit.Privs.isDisabled
@@ -190,7 +226,9 @@
         <v-card-actions>
           <!-- YES -->
           <v-btn color="error" @click="toggleDisabled(user)">YES</v-btn>
+
           <v-spacer></v-spacer>
+
           <!-- NO -->
           <v-btn color="info" @click="disableDialog = false">NO</v-btn>
         </v-card-actions>
@@ -231,7 +269,14 @@ import { mapState } from "vuex"
 
 import * as _ from "lodash"
 
+// @group Components
+// Displays settings for manager a user. Allows the user
+// to be made an admin, disabled and edit basic information.
+// Cannot perform sensitive actions such as password
+// resets, username or email changes.
+// `Vuex Store - "user/currentUser"`
 export default {
+  // User to be edited.
   props: {
     user: {
       type: Object,
@@ -245,23 +290,28 @@ export default {
       // Replaced with user to be edited when edit icon is clicked
       pendingUserEdit: { username: "", objectId: "" },
 
+      // @vuese
+      // Show the edit dialog box
       editDialog: false,
 
+      // @vuese
+      // Show the admin dialog box
       adminDialog: false,
 
+      // @vuese
+      // Show the disable dialog box
       disableDialog: false,
 
-      //@vuese
       // When true, the user will be deleted from the backend
       // confirmDelete: false,
 
-      //@vuese
       // Defaults to blank object for user deletion,
       // Replaced with user to be deleted when delete icon is clicked
       // pendingUserDelete: { username: "", objectId: "" },
     }
   },
   created() {
+    // set the temp object to the passed in user and edit that
     this.pendingUserEdit = _.cloneDeep(this.user)
   },
   computed: {
@@ -281,9 +331,9 @@ export default {
     },
 
     //@vuese
-    // When a user clicks on button to make admin
-    // toggles the admin and saves to backend
-    // @arg User (`Object`) - user to toggle admin privileges
+    // When a user clicks on button to disable user
+    // toggles the disabled state and saves to backend
+    // @arg User (`Object`) - user to toggle disabled state
     async toggleDisabled(user) {
       this.pendingUserEdit.Privs.isDisabled = !this.pendingUserEdit.Privs
         .isDisabled
@@ -292,41 +342,24 @@ export default {
         .then(() => (this.disableDialog = false))
     },
 
-    //@vuese
-    // When a user clicks on button to delete a pool,
-    // sets the pendingPoolDelete
-    // variable and shows the confirmDelete dialog box.
-    // @arg Pool (`Object`) - pool pending deletion
-    pendingEdit(user) {
-      // this.pendingUserEdit = user
-      this.editDialog = true
-    },
-
     // @vuese
-    // When a user clicks NO in the confirmDelete dialog box,
-    // sets the pendingPoolDelete variable to a blank pool object
-    // and removes the confirmDelete dialog box
+    // When a user clicks NO in any dialog box,
+    // sets the pendingUserEdit variable
+    // back to the original user
+    // and removes the edit dialog box
     stopPendingEdit() {
-      // this.pendingUserEdit = { username: "", objectId: "" }
       this.pendingUserEdit = _.cloneDeep(this.user)
       this.editDialog = false
     },
 
     // @vuese
-    // When a user clicks NO in the confirmDelete dialog box,
-    // sets the pendingPoolDelete variable to a blank pool object
-    // and removes the confirmDelete dialog box
+    // Saves any changes to the user on the backend.
     async updateUser() {
-      // this.$v.$touch()
-      // if (!this.$v.$invalid) {
       await this.$store
         .dispatch("user/updateOther", this.pendingUserEdit)
         .then(() => (this.editDialog = false))
-      // }
-      //  this.$store.dispatch("user/deleteUser", objectId)
     },
 
-    //@vuese
     // When a user clicks on button to delete a pool,
     // sets the pendingPoolDelete
     // variable and shows the confirmDelete dialog box.
@@ -336,7 +369,6 @@ export default {
     //  this.confirmDelete = true
     //},
 
-    // @vuese
     // When a user clicks NO in the confirmDelete dialog box,
     // sets the pendingPoolDelete variable to a blank pool object
     // and removes the confirmDelete dialog box
@@ -345,7 +377,6 @@ export default {
     //  this.confirmDelete = false
     //},
 
-    // @vuese
     // Deletes a pool from the backend. Fetches the pool history for the selected pool
     // and returns an error if there are readings associated with that pool.
     // Otherwise, it requests to delete the pool from the backend.
@@ -356,5 +387,3 @@ export default {
   },
 }
 </script>
-
-<style></style>

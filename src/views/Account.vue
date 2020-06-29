@@ -59,9 +59,13 @@
       </v-row>
 
       <!-- Account information -->
-      <v-card-subtitle class="subtitle-1 py-0">
-        {{ pendingUserEdit.Privs.isAdmin ? "Admin User" : "Standard User" }}
-      </v-card-subtitle>
+
+      <!-- User Type -->
+      <v-card-subtitle class="subtitle-1 py-0">{{
+        pendingUserEdit.Privs.isAdmin ? "Admin User" : "Standard User"
+      }}</v-card-subtitle>
+
+      <!-- Name -->
       <v-card-text
         v-if="pendingUserEdit.Data.firstName || pendingUserEdit.Data.lastName"
         class="pt-0"
@@ -69,11 +73,17 @@
         {{ pendingUserEdit.Data.firstName }}
         {{ pendingUserEdit.Data.lastName }}
       </v-card-text>
+
+      <!-- Email -->
       <v-card-text v-if="pendingUserEdit.email" class="py-0">
-        <b>Email</b> - {{ pendingUserEdit.email }}
+        <b>Email</b>
+        - {{ pendingUserEdit.email }}
       </v-card-text>
-      <v-card-text class="py-0">
-        <b>Units</b> -
+
+      <!-- Localization -->
+      <v-card-text class="pt-0">
+        <b>Units</b>
+        -
         {{ pendingUserEdit.Settings.imperialUnits ? "Imperial" : "Metric" }}
       </v-card-text>
     </v-card>
@@ -81,13 +91,16 @@
     <!-- Password -->
     <v-dialog persistent v-model="passwordDialog" max-width="300">
       <v-card>
+        <!-- Title -->
         <v-card-title class="headline">
           Change Password for
           {{ pendingUserEdit.username.toUpperCase() }}
         </v-card-title>
+        <!-- Warning Text -->
         <v-card-text class="red--text">
           <b>You will be logged out if you click Submit</b>
         </v-card-text>
+        <!-- Edit Password Form -->
         <v-form ref="editUserForm" @submit.prevent="updatePassword">
           <!-- Password -->
           <v-text-field
@@ -112,9 +125,14 @@
             @click:append="showPassword = !showPassword"
             @blur="$v.pendingUserEdit.confirmPassword.$touch"
           />
+          <!-- Actions -->
           <v-card-actions>
+            <!-- Cancel -->
             <v-btn color="error" @click="stopPendingEdit()">CANCEL</v-btn>
+
             <v-spacer></v-spacer>
+
+            <!-- Submit -->
             <v-btn color="primary" type="submit">SUBMIT</v-btn>
           </v-card-actions>
         </v-form>
@@ -124,13 +142,17 @@
     <!-- Username -->
     <v-dialog persistent v-model="usernameDialog" max-width="300">
       <v-card>
+        <!-- Title -->
         <v-card-title class="headline">
           Edit
           {{ pendingUserEdit.username.toUpperCase() }}
         </v-card-title>
+        <!-- Warning Text -->
         <v-card-text class="red--text">
           <b>You will be logged out if you click Submit</b>
         </v-card-text>
+
+        <!-- Username Edit Form -->
         <v-form ref="editUserForm" @submit.prevent="updateUsername">
           <v-text-field
             v-model="pendingUserEdit.username"
@@ -141,6 +163,8 @@
             placeholder="Username"
             @blur="$v.pendingUserEdit.username.$touch()"
           ></v-text-field>
+
+          <!-- Actions -->
           <v-card-actions>
             <v-btn color="error" @click="stopPendingEdit()">CANCEL</v-btn>
             <v-spacer></v-spacer>
@@ -153,14 +177,20 @@
     <!-- Edit -->
     <v-dialog persistent v-model="editDialog" max-width="300">
       <v-card>
+        <!-- Title -->
         <v-card-title class="headline">
           Edit
           {{ pendingUserEdit.username.toUpperCase() }}?
         </v-card-title>
+
+        <!-- Warning Text -->
         <v-card-text class="red--text">
           <b>You will be logged out if you click Submit</b>
         </v-card-text>
+
+        <!-- Edit User Form -->
         <v-form ref="editUserForm" @submit.prevent="updateUser">
+          <!-- Email -->
           <v-text-field
             v-model="pendingUserEdit.email"
             class="mx-4"
@@ -168,6 +198,8 @@
             type="text"
             placeholder="Email Address"
           ></v-text-field>
+
+          <!-- First Name -->
           <v-text-field
             v-model="pendingUserEdit.Data.firstName"
             class="mx-4"
@@ -175,6 +207,8 @@
             type="text"
             placeholder="First Name"
           ></v-text-field>
+
+          <!-- Last Name -->
           <v-text-field
             v-model="pendingUserEdit.Data.lastName"
             class="mx-4"
@@ -182,12 +216,16 @@
             type="text"
             placeholder="Last Name"
           ></v-text-field>
+
+          <!-- Imperial or Metric -->
           <v-switch
             v-model="pendingUserEdit.Settings.imperialUnits"
             inset
             label="Imperial Units"
             class="mx-4"
           ></v-switch>
+
+          <!-- Dark or Light Theme -->
           <v-switch
             v-model="pendingUserEdit.Settings.darkTheme"
             inset
@@ -195,6 +233,7 @@
             class="mx-4"
           ></v-switch>
 
+          <!-- Actions -->
           <v-card-actions>
             <v-btn color="error" @click="stopPendingEdit()">CANCEL</v-btn>
             <v-spacer></v-spacer>
@@ -254,6 +293,10 @@ import {
 
 import * as _ from "lodash"
 
+// @group Views
+// Edit account details, reset password, change username or email.
+// Perform all of the secure actions that an admin can't perform
+// on an account.
 export default {
   data() {
     return {
@@ -262,22 +305,37 @@ export default {
       // Replaced with user to be edited when edit icon is clicked
       pendingUserEdit: { username: "", objectId: "" },
 
+      // @vuese
+      // show the edit dialog
       editDialog: false,
 
+      // @vuese
+      // show the edit snackbar
       editSnackbar: false,
 
+      // @vuese
+      // show the password reset dialog
       passwordDialog: false,
 
+      // @vuese
+      // show the password reset snackbar
       passwordSnackbar: false,
 
+      // @vuese
+      // show the username change dialog
       usernameDialog: false,
 
+      // @vuese
+      // show the username change snackbar
       usernameSnackbar: false,
 
+      // @vuese
+      // show the password
       showPassword: false,
     }
   },
   created() {
+    // set the temp object to the passed in user and edit that
     this.pendingUserEdit = _.cloneDeep(this.currentUser)
   },
   computed: {
@@ -325,9 +383,10 @@ export default {
 
   methods: {
     // @vuese
-    // When a user clicks NO in the confirmDelete dialog box,
-    // sets the pendingPoolDelete variable to a blank pool object
-    // and removes the confirmDelete dialog box
+    // When a user clicks NO in any dialog box,
+    // sets the pendingUserEdit variable
+    // back to the original user
+    // and removes the edit dialog box
     stopPendingEdit() {
       this.pendingUserEdit = _.cloneDeep(this.currentUser)
       this.editDialog = false
@@ -336,9 +395,8 @@ export default {
     },
 
     // @vuese
-    // When a user clicks NO in the confirmDelete dialog box,
-    // sets the pendingPoolDelete variable to a blank pool object
-    // and removes the confirmDelete dialog box
+    // Saves any changes to the user on the backend.
+    // Displays a snackbar before logging the user out.
     async updateUser() {
       await this.$store
         .dispatch("user/update", this.pendingUserEdit)
@@ -352,6 +410,10 @@ export default {
           }, 5000)
         })
     },
+
+    // @vuese
+    // Saves any changes to the username on the backend.
+    // Displays a snackbar before logging the user out, showing the new username.
     async updateUsername() {
       this.$v.$touch()
       if (!this.$v.$invalid) {
@@ -368,6 +430,10 @@ export default {
           })
       }
     },
+
+    // @vuese
+    // Saves any changes to the password on the backend.
+    // Displays a snackbar before logging the user out.
     async updatePassword() {
       this.$v.$touch()
       if (!this.$v.$invalid) {
@@ -409,5 +475,3 @@ export default {
   },
 }
 </script>
-
-<style></style>

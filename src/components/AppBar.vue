@@ -211,6 +211,8 @@ export default {
     labelLogInOut() {
       return this.currentUser ? "Logout" : "Login"
     },
+    // @vuese
+    // Whether or not to show the admin link
     showAdmin() {
       if (this.currentUser) return this.currentUser.Privs.isAdmin
       else return false

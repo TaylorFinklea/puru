@@ -53,6 +53,7 @@
           <v-card-title class="d-flex headline">
             <b>{{ pool.name }}</b>
           </v-card-title>
+
           <!-- Card actions -->
           <v-card-actions class="d-flex">
             <!-- Edit -->
