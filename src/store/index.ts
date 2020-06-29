@@ -17,6 +17,7 @@ export default new Vuex.Store({
   },
   state: {
     perPage: 3,
+    version: "0.1.3",
   },
   mutations: {},
   actions: {},

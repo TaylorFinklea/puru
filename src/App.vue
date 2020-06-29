@@ -5,6 +5,11 @@
       <LoadingBar />
       <router-view></router-view>
     </v-content>
+    <v-footer padless>
+      <v-col class="text-center pa-0" cols="12">
+        <v-card-subtitle>v{{ version }}</v-card-subtitle>
+      </v-col>
+    </v-footer>
   </v-app>
 </template>
 
@@ -12,6 +17,7 @@
 import Vue from "vue"
 import AppBar from "@/components/AppBar.vue"
 import LoadingBar from "@/components/LoadingBar.vue"
+import { mapState } from "vuex"
 
 export default Vue.extend({
   name: "App",
@@ -19,6 +25,9 @@ export default Vue.extend({
   components: {
     AppBar,
     LoadingBar,
+  },
+  computed: {
+    ...mapState(["version"]),
   },
 })
 </script>

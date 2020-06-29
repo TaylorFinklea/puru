@@ -1,6 +1,6 @@
 # AppBar
 
-App Bar for Application. Displays site name and navigation. `Vuex Store - none`
+App Bar for Application. Displays site name and navigation. `Vuex Store - "user/currentUser`
 
 ## Methods
 
@@ -20,6 +20,7 @@ App Bar for Application. Displays site name and navigation. `Vuex Store - none`
 |---|---|---|---|
 |iconLogInOut|`String`|Change logout icon depending on whether or not the user is logged in|No|
 |labelLogInOut|`String`|Change logout label depending on whether or not the user is logged in|No|
+|showAdmin|-|Whether or not to show the admin link|No|
 
 <!-- @vuese:AppBar:computed:end -->
 
