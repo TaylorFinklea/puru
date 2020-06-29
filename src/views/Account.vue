@@ -12,7 +12,7 @@
           <v-tooltip bottom>
             <template v-slot:activator="{ on }">
               <v-btn v-on="on" class="ml-3" @click.stop="passwordDialog = true">
-                <v-icon>mdi-account-key</v-icon>
+                <v-icon>mdi-account-lock</v-icon>
               </v-btn>
             </template>
             <!-- Tooltip text -->
