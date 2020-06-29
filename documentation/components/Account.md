@@ -1,6 +1,6 @@
 # Account
 
-Edit account details, reset password, change username or email. Perform all of the secure actions that an admin can't perform on an account.
+Edit account details, reset password, change username or email. Perform all of the secure actions that an admin can't perform on an account. `Vuex Store - "user/CurrentUser"`
 
 ## Methods
 

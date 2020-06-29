@@ -297,6 +297,7 @@ import * as _ from "lodash"
 // Edit account details, reset password, change username or email.
 // Perform all of the secure actions that an admin can't perform
 // on an account.
+// `Vuex Store - "user/CurrentUser"`
 export default {
   data() {
     return {
