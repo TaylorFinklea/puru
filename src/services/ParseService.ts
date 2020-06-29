@@ -257,7 +257,11 @@ export default {
     userSettings.set("imperialUnits", userObject.Settings.imperialUnits)
     await userSettings.save()
 
-    await Parse.User.logOut()
+    const user = new Parse.User()
+    user.set("id", userObject.objectId)
+    user.set("email", userObject.email)
+
+    return await user.save()
   },
   async updateUsername(userObject) {
     const user = new Parse.User()

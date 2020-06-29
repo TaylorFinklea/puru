@@ -1,63 +1,80 @@
 <template>
   <v-container>
     <v-card>
-      <v-container class="d-flex justify-space-between pa-0">
-        <v-card-title class="title py-0">
-          <v-icon left color="primary">mdi-account-circle</v-icon>
-          {{ pendingUserEdit.username }}
-        </v-card-title>
+      <!-- Flexbox for title and buttons -->
+      <v-row>
+        <v-col cols="12" sm="4">
+          <!-- Title -->
+          <v-card-title class="title py-0">
+            <v-icon left color="primary">mdi-account-circle</v-icon>
+            {{ pendingUserEdit.username }}
+          </v-card-title>
+        </v-col>
 
-        <v-card-actions class="d-flex justify-end">
-          <!-- Password -->
-          <v-tooltip bottom>
-            <template v-slot:activator="{ on }">
-              <v-btn v-on="on" class="ml-3" @click.stop="passwordDialog = true">
-                <v-icon>mdi-account-lock</v-icon>
-              </v-btn>
-            </template>
-            <!-- Tooltip text -->
-            <span>Change Password</span>
-          </v-tooltip>
+        <v-col cols="12" sm="8">
+          <!-- Buttons -->
+          <v-card-actions class="d-flex justify-end">
+            <!-- Password -->
+            <v-tooltip bottom>
+              <template v-slot:activator="{ on }">
+                <v-btn
+                  v-on="on"
+                  class="ml-3"
+                  @click.stop="passwordDialog = true"
+                >
+                  <v-icon>mdi-account-lock</v-icon>
+                </v-btn>
+              </template>
+              <!-- Tooltip text -->
+              <span>Change Password</span>
+            </v-tooltip>
 
-          <!-- Username -->
-          <v-tooltip bottom>
-            <template v-slot:activator="{ on }">
-              <v-btn v-on="on" class="ml-3" @click.stop="usernameDialog = true">
-                <v-icon>mdi-account-edit</v-icon>
-              </v-btn>
-            </template>
-            <!-- Tooltip text -->
-            <span>Edit Username</span>
-          </v-tooltip>
+            <!-- Username -->
+            <v-tooltip bottom>
+              <template v-slot:activator="{ on }">
+                <v-btn
+                  v-on="on"
+                  class="ml-3"
+                  @click.stop="usernameDialog = true"
+                >
+                  <v-icon>mdi-account-edit</v-icon>
+                </v-btn>
+              </template>
+              <!-- Tooltip text -->
+              <span>Edit Username</span>
+            </v-tooltip>
 
-          <!-- Edit -->
-          <v-tooltip bottom>
-            <template v-slot:activator="{ on }">
-              <v-btn v-on="on" class="ml-3" @click.stop="editDialog = true">
-                <v-icon>mdi-account-cog</v-icon>
-              </v-btn>
-            </template>
-            <!-- Tooltip text -->
-            <span>Edit User</span>
-          </v-tooltip>
-        </v-card-actions>
-      </v-container>
+            <!-- Edit -->
+            <v-tooltip bottom>
+              <template v-slot:activator="{ on }">
+                <v-btn v-on="on" class="ml-3" @click.stop="editDialog = true">
+                  <v-icon>mdi-account-cog</v-icon>
+                </v-btn>
+              </template>
+              <!-- Tooltip text -->
+              <span>Edit User</span>
+            </v-tooltip>
+          </v-card-actions>
+        </v-col>
+      </v-row>
 
+      <!-- Account information -->
       <v-card-subtitle class="subtitle-1 py-0">
         {{ pendingUserEdit.Privs.isAdmin ? "Admin User" : "Standard User" }}
       </v-card-subtitle>
       <v-card-text
         v-if="pendingUserEdit.Data.firstName || pendingUserEdit.Data.lastName"
+        class="pt-0"
       >
         {{ pendingUserEdit.Data.firstName }}
         {{ pendingUserEdit.Data.lastName }}
       </v-card-text>
-      <v-card-text>
-        {{
-          pendingUserEdit.Settings.imperialUnits
-            ? "Imperial Units"
-            : "Metric Units"
-        }}
+      <v-card-text v-if="pendingUserEdit.email" class="py-0">
+        <b>Email</b> - {{ pendingUserEdit.email }}
+      </v-card-text>
+      <v-card-text class="py-0">
+        <b>Units</b> -
+        {{ pendingUserEdit.Settings.imperialUnits ? "Imperial" : "Metric" }}
       </v-card-text>
     </v-card>
 
@@ -144,6 +161,13 @@
           <b>You will be logged out if you click Submit</b>
         </v-card-text>
         <v-form ref="editUserForm" @submit.prevent="updateUser">
+          <v-text-field
+            v-model="pendingUserEdit.email"
+            class="mx-4"
+            label="Email Address"
+            type="text"
+            placeholder="Email Address"
+          ></v-text-field>
           <v-text-field
             v-model="pendingUserEdit.Data.firstName"
             class="mx-4"

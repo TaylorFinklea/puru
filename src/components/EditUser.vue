@@ -1,98 +1,108 @@
 <template>
   <v-container>
     <v-card>
-      <v-container class="d-flex justify-space-between pa-0">
-        <v-card-title class="title py-0">
-          <v-icon left :color="pendingUserEdit.sessionToken ? 'green' : 'red'">
-            {{
-              user.sessionToken
-                ? "mdi-account-circle"
-                : "mdi-account-circle-outline"
-            }}
-          </v-icon>
-          {{ pendingUserEdit.username }}
-        </v-card-title>
-
-        <v-card-actions class="d-flex justify-end">
-          <!-- Disable -->
-          <v-tooltip bottom>
-            <template v-slot:activator="{ on }">
-              <v-btn
-                :disabled="pendingUserEdit.objectId === currentUser.objectId"
-                v-on="on"
-                class="ml-3"
-                @click.stop="disableDialog = true"
-              >
-                <v-icon>{{
-                  pendingUserEdit.Privs.isDisabled
-                    ? "mdi-account-cancel"
-                    : "mdi-account-check"
-                }}</v-icon>
-              </v-btn>
-            </template>
-            <!-- Tooltip text -->
-            <span>{{
-              pendingUserEdit.Privs.isDisabled ? "Enable User" : "Disable User"
-            }}</span>
-          </v-tooltip>
-
-          <!-- Admin -->
-          <v-tooltip bottom>
-            <template v-slot:activator="{ on }">
-              <v-btn
-                :disabled="pendingUserEdit.objectId === currentUser.objectId"
-                v-on="on"
-                class="ml-3"
-                @click.stop="adminDialog = true"
-              >
-                <v-icon
-                  :color="
-                    pendingUserEdit.Privs.isAdmin
-                      ? 'green darken-1'
-                      : 'red darken-1'
-                  "
-                  >mdi-shield-key</v-icon
-                >
-              </v-btn>
-            </template>
-            <!-- Tooltip text -->
-            <span>
+      <v-row>
+        <v-col cols="12" sm="4">
+          <v-card-title class="title py-0">
+            <v-icon
+              left
+              :color="pendingUserEdit.sessionToken ? 'green' : 'red'"
+            >
               {{
-                pendingUserEdit.Privs.isAdmin
-                  ? "Revoke Admin Privileges"
-                  : "Grant Admin Privileges"
+                user.sessionToken
+                  ? "mdi-account-circle"
+                  : "mdi-account-circle-outline"
               }}
-            </span>
-          </v-tooltip>
+            </v-icon>
+            {{ pendingUserEdit.username }}
+          </v-card-title>
+        </v-col>
 
-          <!-- Edit -->
-          <v-tooltip bottom>
-            <template v-slot:activator="{ on }">
-              <v-btn v-on="on" class="ml-3" @click.stop="pendingEdit(user)">
-                <v-icon>mdi-pencil</v-icon>
-              </v-btn>
-            </template>
-            <!-- Tooltip text -->
-            <span>Edit User</span>
-          </v-tooltip>
-        </v-card-actions>
-      </v-container>
+        <v-col cols="12" sm="8">
+          <v-card-actions class="d-flex justify-end">
+            <!-- Disable -->
+            <v-tooltip bottom>
+              <template v-slot:activator="{ on }">
+                <v-btn
+                  :disabled="pendingUserEdit.objectId === currentUser.objectId"
+                  v-on="on"
+                  class="ml-3"
+                  @click.stop="disableDialog = true"
+                >
+                  <v-icon>{{
+                    pendingUserEdit.Privs.isDisabled
+                      ? "mdi-account-cancel"
+                      : "mdi-account-check"
+                  }}</v-icon>
+                </v-btn>
+              </template>
+              <!-- Tooltip text -->
+              <span>{{
+                pendingUserEdit.Privs.isDisabled
+                  ? "Enable User"
+                  : "Disable User"
+              }}</span>
+            </v-tooltip>
+
+            <!-- Admin -->
+            <v-tooltip bottom>
+              <template v-slot:activator="{ on }">
+                <v-btn
+                  :disabled="pendingUserEdit.objectId === currentUser.objectId"
+                  v-on="on"
+                  class="ml-3"
+                  @click.stop="adminDialog = true"
+                >
+                  <v-icon
+                    :color="
+                      pendingUserEdit.Privs.isAdmin
+                        ? 'green darken-1'
+                        : 'red darken-1'
+                    "
+                    >mdi-shield-key</v-icon
+                  >
+                </v-btn>
+              </template>
+              <!-- Tooltip text -->
+              <span>
+                {{
+                  pendingUserEdit.Privs.isAdmin
+                    ? "Revoke Admin Privileges"
+                    : "Grant Admin Privileges"
+                }}
+              </span>
+            </v-tooltip>
+
+            <!-- Edit -->
+            <v-tooltip bottom>
+              <template v-slot:activator="{ on }">
+                <v-btn v-on="on" class="ml-3" @click.stop="pendingEdit(user)">
+                  <v-icon>mdi-pencil</v-icon>
+                </v-btn>
+              </template>
+              <!-- Tooltip text -->
+              <span>Edit User</span>
+            </v-tooltip>
+          </v-card-actions>
+        </v-col>
+      </v-row>
 
       <v-card-subtitle class="subtitle-1 py-0">{{
         pendingUserEdit.Privs.isAdmin ? "Admin User" : "Standard User"
       }}</v-card-subtitle>
       <v-card-text
         v-if="pendingUserEdit.Data.firstName || pendingUserEdit.Data.lastName"
+        class="pt-0"
       >
         {{ pendingUserEdit.Data.firstName }}
         {{ pendingUserEdit.Data.lastName }}
       </v-card-text>
-      <v-card-text>
-        {{
-          pendingUserEdit.Settings.imperialUnits
-            ? "Imperial Units"
-            : "Metric Units"
-        }}
+      <v-card-text v-if="pendingUserEdit.email" class="py-0">
+        <b>Email</b> - {{ pendingUserEdit.email }}
+      </v-card-text>
+      <v-card-text class="py-0">
+        <b>Units</b> -
+        {{ pendingUserEdit.Settings.imperialUnits ? "Imperial" : "Metric" }}
       </v-card-text>
     </v-card>
 
