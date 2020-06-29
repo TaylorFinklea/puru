@@ -201,14 +201,41 @@ export default {
     const user = new Parse.User()
     user.set("username", username)
     user.set("password", password)
-    user.set("isAdmin", false)
-    user.set("isDisabled", false)
-    user.set("darkTheme", false)
-    user.set("imperialUnits", true)
-    user.set("firstName", "")
-    user.set("lastName", "")
+    const newUser = await user.signUp()
+
+    const acl = new Parse.ACL()
+    acl.setRoleReadAccess("admin", true)
+    acl.setRoleWriteAccess("admin", true)
+    acl.setReadAccess(newUser.id, true)
+    acl.setWriteAccess(newUser.id, true)
+
+    const UserData = Parse.Object.extend("UserData")
+    const userData = new UserData()
+    userData.set("firstName", "")
+    userData.set("lastName", "")
+    userData.setACL(acl)
+    const ud = await userData.save()
+
+    const UserPrivs = Parse.Object.extend("UserPrivs")
+    const userPrivs = new UserPrivs()
+    userPrivs.set("isAdmin", false)
+    userPrivs.set("isDisabled", false)
+    userPrivs.setACL(acl)
+    const up = await userPrivs.save()
+
+    const UserSettings = Parse.Object.extend("UserSettings")
+    const userSettings = new UserSettings()
+    userSettings.set("darkTheme", false)
+    userSettings.set("imperialUnits", true)
+    userSettings.setACL(acl)
+    const us = await userSettings.save()
+
+    newUser.set("Data", ud)
+    newUser.set("Privs", up)
+    newUser.set("Settings", us)
+
     try {
-      await user.signUp()
+      await user.save()
       return await Parse.User.logIn(username, password)
     } catch (error) {
       console.error(error)
@@ -216,13 +243,126 @@ export default {
     }
   },
   async updateUser(userObject) {
+    const UserData = Parse.Object.extend("UserData")
+    const userData = new UserData()
+    userData.set("objectId", userObject.Data.objectId)
+    userData.set("firstName", userObject.Data.firstName)
+    userData.set("lastName", userObject.Data.lastName)
+    await userData.save()
+
+    const UserSettings = Parse.Object.extend("UserSettings")
+    const userSettings = new UserSettings()
+    userSettings.set("objectId", userObject.Settings.objectId)
+    userSettings.set("darkTheme", userObject.Settings.darkTheme)
+    userSettings.set("imperialUnits", userObject.Settings.imperialUnits)
+    await userSettings.save()
+
     const user = new Parse.User()
-    console.error(userObject)
-    user.set("id", Parse.User.current().id)
-    user.set("darkTheme", userObject.darkTheme)
-    user.set("imperialUnits", userObject.imperialUnits)
-    user.set("firstName", userObject.firstName)
-    user.set("lastName", userObject.lastName)
-    return true
+    user.set("id", userObject.objectId)
+    user.set("email", userObject.email)
+
+    return await user.save()
+  },
+  async updateUsername(userObject) {
+    const user = new Parse.User()
+    user.set("id", userObject.objectId)
+    user.set("username", userObject.username)
+
+    return await user.save()
+  },
+  async updatePassword(userObject) {
+    const user = new Parse.User()
+    user.set("id", userObject.objectId)
+    user.set("password", userObject.password)
+
+    return await user.save()
+  },
+  async updateAnotherUser(userObject) {
+    const UserData = Parse.Object.extend("UserData")
+    const userData = new UserData()
+    userData.set("objectId", userObject.Data.objectId)
+    userData.set("firstName", userObject.Data.firstName)
+    userData.set("lastName", userObject.Data.lastName)
+    await userData.save()
+
+    const UserPrivs = Parse.Object.extend("UserPrivs")
+    const userPrivs = new UserPrivs()
+    userPrivs.set("objectId", userObject.Privs.objectId)
+    //userPrivs.set("isAdmin", userObject.isAdmin)
+    userPrivs.set("isDisabled", userObject.Privs.isDisabled)
+    await userPrivs.save()
+
+    const UserSettings = Parse.Object.extend("UserSettings")
+    const userSettings = new UserSettings()
+    userSettings.set("objectId", userObject.Settings.objectId)
+    userSettings.set("darkTheme", userObject.Settings.darkTheme)
+    userSettings.set("imperialUnits", userObject.Settings.imperialUnits)
+    await userSettings.save()
+  },
+  async updateAdmin(userObject) {
+    const UserPrivs = Parse.Object.extend("UserPrivs")
+    const userPrivs = new UserPrivs()
+    userPrivs.set("objectId", userObject.Privs.objectId)
+    userPrivs.set("isAdmin", userObject.Privs.isAdmin)
+    await userPrivs.save()
+
+    const query = new Parse.Query(Parse.User)
+    query.equalTo("objectId", userObject.objectId)
+    const user = await query.first()
+
+    const roleQuery = new Parse.Query(Parse.Role)
+    roleQuery.equalTo("name", "admin")
+    await roleQuery.first().then((role) => {
+      if (!userObject.Privs.isAdmin) role?.getUsers().remove(user)
+      else role?.getUsers().add(user)
+      role.save()
+    })
+  },
+  async updateDisabled(userObject) {
+    const UserPrivs = Parse.Object.extend("UserPrivs")
+    const userPrivs = new UserPrivs()
+    userPrivs.set("objectId", userObject.Privs.objectId)
+    userPrivs.set("isDisabled", userObject.Privs.isDisabled)
+    await userPrivs.save()
+  },
+  async resetPassword(userObject) {
+    const query = new Parse.Query(Parse.User)
+    query.equalTo("id", userObject.objectId)
+    const user = query.first()
+
+    user.set("password", userObject.password)
+
+    return await user.save()
+  },
+  async resetUsername(userObject) {
+    const query = new Parse.Query(Parse.User)
+    query.equalTo("id", userObject.objectId)
+    const user = query.first()
+
+    user.set("username", userObject.username)
+
+    return await user.save()
+  },
+  async getUserData(objectId) {
+    const UserData = Parse.Object.extend("UserData")
+    const query = new Parse.Query(UserData)
+    query.equalTo("objectId", objectId)
+    return await query.first()
+  },
+  async getUserPrivs(objectId) {
+    const UserPrivs = Parse.Object.extend("UserPrivs")
+    const query = new Parse.Query(UserPrivs)
+    query.equalTo("objectId", objectId)
+    return await query.first()
+  },
+  async getUserSettings(objectId) {
+    const UserSettings = Parse.Object.extend("UserSettings")
+    const query = new Parse.Query(UserSettings)
+    query.equalTo("objectId", objectId)
+    return await query.first()
+  },
+  async getAllUsers() {
+    const query = new Parse.Query(Parse.User)
+    return await query.find()
   },
 }

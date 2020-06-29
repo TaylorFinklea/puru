@@ -30,7 +30,6 @@
         class="mt-1 hidden-sm-and-down"
         >{{ link.label }}</v-btn
       >
-
       <!-- Right Drawer Button-->
       <v-btn icon @click="rightDrawer = !rightDrawer">
         <v-icon>mdi-dots-vertical</v-icon>
@@ -69,6 +68,29 @@
           <span>{{ labelLogInOut }}</span>
         </v-tooltip>
 
+        <!-- Account -->
+        <v-tooltip bottom>
+          <template v-slot:activator="{ on }">
+            <v-btn v-on="on" :to="{ name: 'account' }" icon>
+              <v-icon>mdi-account</v-icon>
+            </v-btn>
+          </template>
+          <span>Account Settings</span>
+        </v-tooltip>
+
+        <!-- Admin -->
+        <v-tooltip :key="`showAdmin_${showAdmin}`" bottom>
+          <template v-slot:activator="{ on }">
+            <v-btn v-if="showAdmin" v-on="on" :to="{ name: 'admin' }" icon>
+              <v-icon>mdi-cog</v-icon>
+            </v-btn>
+          </template>
+          <span>Admin Settings</span>
+        </v-tooltip>
+      </v-list>
+      <v-spacer></v-spacer>
+
+      <v-list nav expand>
         <!-- Pool Show -->
         <v-tooltip bottom>
           <template v-slot:activator="{ on }">
@@ -112,7 +134,7 @@ import { mapState } from "vuex"
 
 // @group Components
 // App Bar for Application. Displays site name and navigation.
-// `Vuex Store - none`
+// `Vuex Store - "user/currentUser`
 export default {
   name: "AppBar",
   data() {
@@ -188,6 +210,12 @@ export default {
     // @type String
     labelLogInOut() {
       return this.currentUser ? "Logout" : "Login"
+    },
+    // @vuese
+    // Whether or not to show the admin link
+    showAdmin() {
+      if (this.currentUser) return this.currentUser.Privs.isAdmin
+      else return false
     },
     ...mapState("user", ["currentUser"]),
   },
