@@ -5,12 +5,12 @@
       <v-card-title class="headline"
         >{{ reading.pool.name }} - Reading Report</v-card-title
       >
-      <v-card-subtitle class="title pb-0">{{ formattedDate }}</v-card-subtitle>
-      <v-card-subtitle class="subtitle-2 py-0"
-        >Pool Temperature - {{ reading.temperature }}°F</v-card-subtitle
+      <v-card-text class="title pb-0">{{ formattedDate }}</v-card-text>
+      <v-card-text class="subtitle-2 py-0"
+        >Pool Temperature - {{ reading.temperature }}°F</v-card-text
       >
-      <v-card-subtitle class="subtitle-2 py-0"
-        >Volume - {{ reading.pool.gallons }} Gallons</v-card-subtitle
+      <v-card-text class="subtitle-2 py-0"
+        >Volume - {{ reading.pool.gallons }} Gallons</v-card-text
       >
       <v-container class="px-5 pb-5">
         <ChemicalReportCard

@@ -101,21 +101,21 @@
       <!-- User Details -->
 
       <!-- User Type -->
-      <v-card-subtitle class="subtitle-1 py-0">
-        {{ pendingUserEdit.Privs.isAdmin ? "Admin User" : "Standard User" }}
-      </v-card-subtitle>
+      <v-card-text class="subtitle-1 py-0 text--primary">{{
+        pendingUserEdit.Privs.isAdmin ? "Admin User" : "Standard User"
+      }}</v-card-text>
 
       <!-- Name -->
       <v-card-text
         v-if="pendingUserEdit.Data.firstName || pendingUserEdit.Data.lastName"
-        class="pt-0"
+        class="pt-0 text--primary"
       >
         {{ pendingUserEdit.Data.firstName }}
         {{ pendingUserEdit.Data.lastName }}
       </v-card-text>
 
       <!-- Localization -->
-      <v-card-text class="pt-0">
+      <v-card-text class="pt-0 text--primary">
         <b>Units</b>
         -
         {{ pendingUserEdit.Settings.imperialUnits ? "Imperial" : "Metric" }}
@@ -183,9 +183,9 @@
     <v-dialog v-model="adminDialog" max-width="300">
       <v-card>
         <!-- Username Title -->
-        <v-card-title class="headline">{{
-          user.username.toUpperCase()
-        }}</v-card-title>
+        <v-card-title class="headline">
+          {{ user.username.toUpperCase() }}
+        </v-card-title>
         <!-- Card Text -->
         <v-card-text>
           {{
@@ -211,9 +211,9 @@
     <v-dialog v-model="disableDialog" max-width="300">
       <v-card>
         <!-- Username Title -->
-        <v-card-title class="headline">{{
-          user.username.toUpperCase()
-        }}</v-card-title>
+        <v-card-title class="headline">
+          {{ user.username.toUpperCase() }}
+        </v-card-title>
         <!-- Card Text -->
         <v-card-text>
           {{

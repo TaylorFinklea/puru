@@ -7,7 +7,7 @@
     </v-content>
     <v-footer padless>
       <v-col class="text-center pa-0" cols="12">
-        <v-card-subtitle>v{{ version }}</v-card-subtitle>
+        <v-card-text>v{{ version }}</v-card-text>
       </v-col>
     </v-footer>
   </v-app>

@@ -18,7 +18,7 @@
       <v-container class="d-flex justify-space-between pa-0">
         <!-- Display the user's name -->
         <v-card-title class="d-flex headline pb-0">
-          <b>{{ currentUser.username.toUpperCase() }}</b> - Latest Reading
+          {{ currentUser.username.toUpperCase() }} - Latest Reading
         </v-card-title>
         <!-- Buttons for Edit and Report -->
         <v-card-actions class="d-flex">
@@ -61,11 +61,13 @@
         </v-card-actions>
       </v-container>
       <!-- Pool name and date -->
-      <v-card-subtitle class="title py-0" v-if="lastPoolReading"
-        >{{ lastPoolReading.pool.name }} | {{ formattedDate }}</v-card-subtitle
+      <v-card-text class="title py-0 text--primary" v-if="lastPoolReading"
+        >{{ lastPoolReading.pool.name }} | {{ formattedDate }}</v-card-text
       >
       <!-- Reading temperature -->
-      <v-card-text class="subtitle-1" v-if="lastPoolReading.temperature"
+      <v-card-text
+        class="subtitle-1 text--primary"
+        v-if="lastPoolReading.temperature"
         >Temperature {{ lastPoolReading.temperature }}°F</v-card-text
       >
       <!-- Lsi Report -->

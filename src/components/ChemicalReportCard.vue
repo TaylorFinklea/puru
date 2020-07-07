@@ -6,11 +6,11 @@
         <!-- Chemical Name -->
         <v-card-title class="headline">{{ reading.name }}</v-card-title>
         <!-- Chemical Abbreviation -->
-        <v-card-subtitle class="py-0 black--text">{{
-          reading.abb
-        }}</v-card-subtitle>
+        <v-card-text class="py-0 black--text text--primary">
+          {{ reading.abb }}
+        </v-card-text>
         <!-- Show Chemical's value and the recommended range -->
-        <v-card-text class="subtitle-1 pt-0">
+        <v-card-text class="subtitle-1 pt-0 text--primary">
           <b>{{ reading.value }}</b>
           (Min: {{ reading.targetRange[0] }} Max: {{ reading.targetRange[1] }})
         </v-card-text>
