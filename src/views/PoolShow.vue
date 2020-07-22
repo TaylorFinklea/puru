@@ -102,13 +102,15 @@
         </v-card-text>
         <!-- Actions -->
         <v-card-actions>
+          <!-- NO -->
+          <v-btn color="info" @click="stopPendingDelete()">NO</v-btn>
+
+          <v-spacer></v-spacer>
+
           <!-- YES -->
           <v-btn color="error" @click="deletePool(pendingPoolDelete.objectId)"
             >YES</v-btn
           >
-          <v-spacer></v-spacer>
-          <!-- NO -->
-          <v-btn color="info" @click="stopPendingDelete()">NO</v-btn>
         </v-card-actions>
       </v-card>
     </v-dialog>

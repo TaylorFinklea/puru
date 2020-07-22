@@ -196,13 +196,13 @@
         </v-card-text>
         <!-- Actions -->
         <v-card-actions>
-          <!-- YES -->
-          <v-btn color="error" @click="toggleAdmin(user)">YES</v-btn>
+          <!-- NO -->
+          <v-btn color="info" @click="adminDialog = false">NO</v-btn>
 
           <v-spacer></v-spacer>
 
-          <!-- NO -->
-          <v-btn color="info" @click="adminDialog = false">NO</v-btn>
+          <!-- YES -->
+          <v-btn color="error" @click="toggleAdmin(user)">YES</v-btn>
         </v-card-actions>
       </v-card>
     </v-dialog>
@@ -224,13 +224,13 @@
         </v-card-text>
         <!-- Actions -->
         <v-card-actions>
-          <!-- YES -->
-          <v-btn color="error" @click="toggleDisabled(user)">YES</v-btn>
+          <!-- NO -->
+          <v-btn color="info" @click="disableDialog = false">NO</v-btn>
 
           <v-spacer></v-spacer>
 
-          <!-- NO -->
-          <v-btn color="info" @click="disableDialog = false">NO</v-btn>
+          <!-- YES -->
+          <v-btn color="error" @click="toggleDisabled(user)">YES</v-btn>
         </v-card-actions>
       </v-card>
     </v-dialog>
