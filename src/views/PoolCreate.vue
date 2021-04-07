@@ -15,7 +15,6 @@
               label="Name"
               type="text"
               :error-messages="nameErrors"
-              placeholder="Pool Name"
               @blur="$v.pool.name.$touch()"
               class="mx-4"
               counter
@@ -28,7 +27,6 @@
               required
               label="Gallons"
               type="number"
-              placeholder="Gallons"
               @blur="$v.pool.gallons.$touch()"
               class="mx-4"
               counter
@@ -38,7 +36,6 @@
             <v-select
               :items="finishes"
               label="Finish"
-              placeholder="Pool Finish"
               :error-messages="finishErrors"
               @blur="$v.pool.finish.$touch()"
               class="mx-4"

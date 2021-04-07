@@ -26,8 +26,11 @@
             @click:append="showPassword = !showPassword"
           />
           <!-- If there is an error, it will display here underneath the password field -->
-          <v-card-text class="error" v-if="hasError">
-            <b>{{ loginError }}</b>
+          <v-card-text
+            class="d-flex error black--text justify-center"
+            v-if="hasError"
+          >
+            {{ loginError }}
           </v-card-text>
           <v-divider></v-divider>
           <!-- Form Actions -->

@@ -12,14 +12,10 @@
           <!-- Allows user to select how many results to display on the graphs -->
           <v-select
             v-model.number="perPage"
+            class="mx-4"
             :items="perPageItems"
             @input="setPerPage"
-            outlined
-            dense
-            filled
-            class="pa-6 pt-0"
             label="Number of Results"
-            placeholder="Number of Results"
             type="number"
           ></v-select>
         </v-col>

@@ -2,28 +2,29 @@
   <v-card class="px-6 py-0" flat>
     <!-- Top level card -->
     <v-card color="grey lighten-3">
-      <!-- Display LSI name from contants -->
-      <v-card-title class="d-flex title black--text" width="150">{{
-        lsi.name
-      }}</v-card-title>
       <v-row>
-        <v-col cols="3">
-          <!-- Card to show the LSI value with the colored background -->
-          <v-card data-testid="card-lsi" flat :color="gradient" width="120">
+        <!-- Display LSI name from contants -->
+        <v-col cols="12" md="9">
+          <v-card-title class="headline text--primary">{{
+            lsi.name
+          }}</v-card-title>
+        </v-col>
+        <v-col cols="12" md="3" class="pt-0">
+          <v-card data-testid="card-lsi" flat :color="gradient" class="">
             <!-- Shows LSI value -->
             <v-card-text
               data-testid="card-lsi-text01"
               label="card-lsi-text01"
-              class="d-flex align-center justify-center title black--text"
+              class="d-flex align-center justify-center title text--primary"
               >{{ lsi.value }}</v-card-text
             >
           </v-card>
         </v-col>
-        <v-col>
-          <!-- Text showing the status of the LSI value -->
-          <v-card-text class="title black--text">{{ status }}</v-card-text>
-        </v-col>
       </v-row>
+      <!-- Text showing the status of the LSI value -->
+      <v-card-text class="title text--primary pt-0"
+        >Pool Status: {{ status }}</v-card-text
+      >
     </v-card>
   </v-card>
 </template>
@@ -52,19 +53,19 @@ export default {
       //@vuese
       // Colors used for the background behind the LSI value.
       gradients: [
-        "deep-orange darken-1",
-        "orange darken-1",
-        "amber darken-1",
-        "yellow darken-1",
-        "lime darken-1",
-        "light-green darken-1",
-        "green darken-1",
-        "teal darken-1",
-        "cyan darken-1",
-        "light-blue darken-1",
-        "blue darken-1",
-        "indigo darken-1",
-        "deep-purple darken-1",
+        "deep-orange",
+        "orange",
+        "amber",
+        "yellow",
+        "lime",
+        "light-green",
+        "green",
+        "teal",
+        "cyan",
+        "light-blue",
+        "blue",
+        "indigo",
+        "deep-purple",
       ],
     }
   },
