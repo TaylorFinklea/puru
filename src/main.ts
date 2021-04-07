@@ -9,7 +9,7 @@ import Parse from "parse"
 import Vuelidate from "vuelidate"
 
 Parse.initialize("purucalc")
-Parse.serverURL = "http://10.15.1.199:1337/parse"
+Parse.serverURL = "http://10.0.0.108:1337/parse"
 
 Vue.use(Vuelidate)
 
