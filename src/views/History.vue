@@ -11,12 +11,9 @@
       <v-col cols="12" md="3">
         <v-select
           v-model.number="perPage"
+          class="mx-4"
           :items="perPageItems"
           @input="setPerPage"
-          outlined
-          dense
-          filled
-          class="pa-6 pt-0"
           label="Items per page"
           type="number"
         ></v-select>
@@ -222,19 +219,19 @@ export default {
       // @vuese
       // Colors used for LSI chit
       gradients: [
-        "deep-orange darken-1",
-        "orange darken-1",
-        "amber darken-1",
-        "yellow darken-1",
-        "lime darken-1",
-        "light-green darken-1",
-        "green darken-1",
-        "teal darken-1",
-        "cyan darken-1",
-        "light-blue darken-1",
-        "blue darken-1",
-        "indigo darken-1",
-        "deep-purple darken-1",
+        "deep-orange",
+        "orange",
+        "amber",
+        "yellow",
+        "lime",
+        "light-green",
+        "green",
+        "teal",
+        "cyan",
+        "light-blue",
+        "blue",
+        "indigo",
+        "deep-purple",
       ],
     }
   },

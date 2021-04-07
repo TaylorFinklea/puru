@@ -3,9 +3,9 @@
     <v-card>
       <div class="d-flex justify-space-between">
         <!-- Title -->
-        <v-card-title class="d-flex headline">{{
-          reading.pool.name
-        }}</v-card-title>
+        <v-card-title class="d-flex headline">
+          {{ reading.pool.name }}
+        </v-card-title>
         <!-- Card Actions -->
         <v-card-actions class="d-flex">
           <!-- Delete -->
@@ -27,11 +27,13 @@
                 {{ reading.date }}?
               </v-card-text>
               <v-card-actions>
-                <!-- YES -->
-                <v-btn color="error" @click="deleteReading">YES</v-btn>
-                <v-spacer></v-spacer>
                 <!-- NO -->
                 <v-btn color="info" @click="confirmDelete = false">NO</v-btn>
+
+                <v-spacer></v-spacer>
+
+                <!-- YES -->
+                <v-btn color="error" @click="deleteReading">YES</v-btn>
               </v-card-actions>
             </v-card>
           </v-dialog>

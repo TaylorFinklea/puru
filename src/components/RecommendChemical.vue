@@ -2,7 +2,9 @@
   <v-container class="pa-0">
     <v-row>
       <v-col class="pt-0" cols="12" md="9">
-        <v-card-text class="headline py-0">Recommendation</v-card-text>
+        <v-card-text class="headline py-0 text--primary"
+          >Recommendation</v-card-text
+        >
         <v-divider></v-divider>
         <v-container class="px-5">
           <!-- Show recommendations -->
@@ -10,12 +12,12 @@
             <v-card-text
               v-for="(rec, index) in recommendation"
               :key="`recommend-${rec}-${index}`"
-              class="title py-2 font-weight-bold black--text"
+              class="title py-2 font-weight-bold text--primary"
               >{{ rec }}</v-card-text
             >
             <!-- Show any notes -->
             <v-card-text
-              class="subtitle-2 py-0"
+              class="subtitle-2 py-0 text--primary"
               v-for="(note, index) in notes"
               :key="`note-${index}`"
               >{{ note }}</v-card-text
