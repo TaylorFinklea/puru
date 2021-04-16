@@ -31,3 +31,6 @@ export default Vue.extend({
   },
 })
 </script>
+<style>
+@import "https://cdn.jsdelivr.net/chartist.js/latest/chartist.min.css";
+</style>

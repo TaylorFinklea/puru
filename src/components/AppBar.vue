@@ -154,6 +154,11 @@ export default {
           icon: "mdi-view-dashboard-variant",
         },
         {
+          label: "New Dash",
+          url: { name: "newdashboard" },
+          icon: "mdi-view-dashboard-variant",
+        },
+        {
           label: "History",
           url: { name: "history" },
           icon: "mdi-chart-areaspline",
