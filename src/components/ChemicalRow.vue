@@ -1,8 +1,9 @@
 <template>
   <!-- Set background to the chemical's color -->
-  <v-card :color="chemical.colorSecondary">
+  <!-- <v-card :color="chemical.colorSecondary"> -->
+  <v-card>
     <v-row class="flex-child">
-      <v-col cols="3" class="d-flex py-0">
+      <v-col cols="2" sm="3" class="d-flex py-0">
         <!-- Card with the abbreviation of the chemical -->
         <v-card
           :color="chemical.colorPrimary"
@@ -14,7 +15,7 @@
           }}</v-card-text>
         </v-card>
       </v-col>
-      <v-col cols="9" class="py-0">
+      <v-col cols="10" sm="9" class="py-0">
         <!-- I couldn't get the slilder to position correctly without this image tag, for some reason this works -->
         <!-- Should probably fix this so it's no longer needed -->
         <v-img height="55">
