@@ -1,6 +1,7 @@
 <template>
   <v-container>
-    <v-app-bar color="primary" dark app src="../assets/background.png">
+    <!-- <v-app-bar color="primary" dark app src="../assets/background.png"> -->
+    <v-app-bar color="primary" dark app>
       <!-- Load background image -->
       <template v-slot:img="{ props }">
         <v-img
