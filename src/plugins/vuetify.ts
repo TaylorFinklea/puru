@@ -12,7 +12,8 @@ export default new Vuetify({
     },
     themes: {
       light: {
-        primary: colors.teal.lighten1,
+        // primary: colors.teal.lighten1,
+        primary: colors.teal.darken1,
         secondary: colors.amber.darken3,
         accent: colors.teal.darken4,
         anchor: colors.teal.darken4,
