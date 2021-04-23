@@ -22,9 +22,6 @@
 // `Vuex Store - none`
 export default {
   name: "GraphLineChemical",
-  // components: {
-  //   apexchart: VueApexCharts,
-  // },
   data() {
     return {
       chartOptions: {
