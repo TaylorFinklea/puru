@@ -231,6 +231,17 @@
             </v-col>
           </v-row>
         </v-row>
+        <v-row>
+          <!-- Notes -->
+          <v-col cols="12">
+            <v-text-field
+              v-model="notes"
+              type="text"
+              label="Notes"
+              prepend-icon="mdi-pencil"
+            ></v-text-field>
+          </v-col>
+        </v-row>
 
         <!-- Card Actions -->
         <v-card-actions>
@@ -480,6 +491,17 @@
             </v-col>
           </v-row>
         </v-row>
+        <v-row>
+          <!-- Notes -->
+          <v-col cols="12">
+            <v-text-field
+              v-model="notes"
+              type="text"
+              label="Notes"
+              prepend-icon="mdi-pencil"
+            ></v-text-field>
+          </v-col>
+        </v-row>
 
         <!-- Card Actions -->
         <v-card-actions>
@@ -537,6 +559,9 @@ export default {
       // Vmodel for pH Reagent
       phReagent: null,
       // @vuese
+      // Vmodel for Notes
+      notes: null,
+      // @vuese
       // Whether or not to calculate LSI
       calculateLsi: true,
       // @vuese
@@ -556,6 +581,8 @@ export default {
       this.chemicals = this.reading.values
       // set to the ph reagent if it exists
       this.phReagent = this.reading.values.ph.reagent
+      // set to the notes if it exists
+      this.notes = this.reading.notes
       // set to the pool ID of the previously set pool, not to the current pool
       this.poolId = this.reading.pool.objectId
       // If LSI value is null, then don't enabled calculateLsi by default
@@ -726,8 +753,13 @@ export default {
         })
         // set reading values to the stripped down chems object
         this.reading.values = chems
+
         // set ph reagent
         this.reading.values.ph.reagent = this.phReagent
+
+        // set notes
+        this.reading.notes = this.notes
+
         // find and set the pool object
         this.reading.pool = this.pools.find(
           (pool) => pool.objectId === this.poolId
@@ -766,11 +798,15 @@ export default {
             recorded: value.recorded,
           }
         })
+
         // set reading values to the stripped down chems object
         this.reading.values = chems
 
         // set pH reagent
         this.reading.values.ph.reagent = this.phReagent
+
+        // set notes
+        this.reading.notes = this.notes
 
         // find and set the pool object
         this.reading.pool = this.pools.find(
@@ -810,12 +846,14 @@ export default {
       const id = null
       const date = null
       const temperature = null
+      const notes = null
 
       return {
         id: id,
         date: date,
         temperature: temperature,
         values: {},
+        notes: notes,
       }
     },
   },

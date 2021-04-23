@@ -77,6 +77,11 @@
       />
       <!-- Chemical Table -->
       <ChemicalsTable :chemicals="getLatestReading" :readonly="true" />
+
+      <v-card-text class="mx-4" v-if="lastPoolReading.notes">
+        <v-icon>mdi-pencil</v-icon>
+        {{ lastPoolReading.notes }}
+      </v-card-text>
     </v-card>
   </v-container>
 </template>

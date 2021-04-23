@@ -14,11 +14,11 @@ export default {
     const PoolHistory = Parse.Object.extend("PoolHistory")
     const poolHistory = new PoolHistory()
     poolHistory.set("date", poolReading.date)
-    // this is a hard coded pool for now
     poolHistory.set("pool", pointerToPool)
     poolHistory.set("temperature", poolReading.temperature)
     poolHistory.set("lsi", poolReading.lsi)
     poolHistory.set("values", poolReading.values)
+    poolHistory.set("notes", poolReading.notes)
 
     const acl = new Parse.ACL()
     acl.setRoleReadAccess("admin", true)
@@ -42,6 +42,7 @@ export default {
     poolHistory.set("temperature", poolReading.temperature)
     poolHistory.set("lsi", poolReading.lsi)
     poolHistory.set("values", poolReading.values)
+    poolHistory.set("notes", poolReading.notes)
 
     const acl = new Parse.ACL()
     acl.setRoleReadAccess("admin", true)

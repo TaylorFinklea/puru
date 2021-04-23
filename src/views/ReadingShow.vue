@@ -86,6 +86,11 @@
 
       <!-- ChemicalsTable -->
       <ChemicalsTable :chemicals="reading.values" :readonly="true" />
+
+      <v-card-text class="mx-4" v-if="reading.notes">
+        <v-icon>mdi-pencil</v-icon>
+        {{ reading.notes }}
+      </v-card-text>
     </v-card>
   </v-container>
 </template>
