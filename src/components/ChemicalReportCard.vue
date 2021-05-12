@@ -1,6 +1,7 @@
 <template>
   <!-- Set background to the chemical's color -->
-  <v-card light :color="reading.colorSecondary" class="mb-5">
+  <v-card color="grey lighten-3" class="mb-8 mt-3">
+    <!-- <v-card light :color="reading.colorSecondary" class="mb-5"> -->
     <v-row>
       <v-col cols="12" sm="9" class="pt-0">
         <!-- Chemical Name -->
