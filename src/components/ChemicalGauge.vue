@@ -29,18 +29,11 @@ export default {
   data() {
     return {
       chartOptions: {
-        donut: true,
-        donutWidth: 60,
-        startAngle: 270,
+        // donut: true,
+        // donutWidth: 60,
+        // startAngle: 270,
         total: 200,
-        showLabel: true,
-
-        // fullWidth: true,
-        // axisY: {
-        //   onlyInteger: true
-        // },
-        // height: 200
-        // showArea: true
+        // showLabel: true,
       },
     }
   },

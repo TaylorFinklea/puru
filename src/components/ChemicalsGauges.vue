@@ -27,11 +27,6 @@ export default {
       type: Object,
       required: true,
     },
-    // Whether or not it should be read only, so the slider can't change the value
-    readonly: {
-      type: Boolean,
-      required: true,
-    },
   },
   computed: {
     //@vuese

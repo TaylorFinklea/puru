@@ -82,6 +82,9 @@
         <v-icon>mdi-pencil</v-icon>
         {{ lastPoolReading.notes }}
       </v-card-text>
+
+      <!-- NEW GAUGES -->
+      <!-- <ChemicalsGauges :chemicals="getLatestReading" /> -->
     </v-card>
   </v-container>
 </template>
@@ -91,6 +94,7 @@
 //@ts-nocheck
 import { mapState, mapGetters } from "vuex"
 import ChemicalsTable from "@/components/ChemicalsTable.vue"
+// import ChemicalsGauges from "@/components/ChemicalsGauges.vue"
 import LsiReport from "@/components/LsiReport.vue"
 import moment from "moment"
 
@@ -101,6 +105,7 @@ export default {
   name: "Home",
   components: {
     ChemicalsTable,
+    // ChemicalsGauges,
     LsiReport,
   },
   props: {
