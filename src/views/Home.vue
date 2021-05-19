@@ -18,7 +18,8 @@
       <v-container class="d-flex justify-space-between pa-0">
         <!-- Display the user's name -->
         <v-card-title class="d-flex headline pb-0">
-          {{ currentUser.username.toUpperCase() }} - Latest Reading
+          <!-- {{ currentUser.username.toUpperCase() }} - Latest Reading -->
+          {{ currentUser.username.toUpperCase() }}
         </v-card-title>
         <!-- Buttons for Edit and Report -->
         <v-card-actions class="d-flex">
