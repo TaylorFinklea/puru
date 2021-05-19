@@ -335,7 +335,7 @@ export default {
     getChemicalColor(value, range) {
       if (value < range[0]) return "red lighten-1"
       else if (value > range[1]) return "red lighten-1"
-      else return "green accent-3"
+      else return "green lighten-2"
     },
   },
 }

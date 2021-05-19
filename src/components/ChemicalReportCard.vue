@@ -1,6 +1,7 @@
 <template>
   <!-- Set background to the chemical's color -->
-  <v-card color="grey lighten-3" class="mb-8 mt-3">
+  <!-- <v-card color="grey lighten-4" class="mb-8 mt-3"> -->
+  <v-card class="mb-8 mt-3">
     <!-- <v-card light :color="reading.colorSecondary" class="mb-5"> -->
     <v-row>
       <v-col cols="12" sm="9" class="pt-0">
@@ -24,7 +25,7 @@
           flat
           :color="
             chemicalInRange(reading.value, reading.targetRange)
-              ? 'green accent-3'
+              ? 'green lighten-2'
               : 'red lighten-1'
           "
         >

@@ -6,24 +6,20 @@
           >Recommendation</v-card-text
         >
         <v-divider></v-divider>
-        <v-container class="px-5">
-          <!-- Show recommendations -->
-          <v-card light :color="reading.colorLight">
-            <v-card-text
-              v-for="(rec, index) in recommendation"
-              :key="`recommend-${rec}-${index}`"
-              class="title py-2 font-weight-bold text--primary"
-              >{{ rec }}</v-card-text
-            >
-            <!-- Show any notes -->
-            <v-card-text
-              class="subtitle-2 py-0 text--primary"
-              v-for="(note, index) in notes"
-              :key="`note-${index}`"
-              >{{ note }}</v-card-text
-            >
-          </v-card>
-        </v-container>
+        <!-- Show recommendations -->
+        <v-card-text
+          v-for="(rec, index) in recommendation"
+          :key="`recommend-${rec}-${index}`"
+          class="title py-2 font-weight-bold text--primary"
+          >{{ rec }}</v-card-text
+        >
+        <!-- Show any notes -->
+        <v-card-text
+          class="subtitle-2 py-0 text--primary"
+          v-for="(note, index) in notes"
+          :key="`note-${index}`"
+          >{{ note }}</v-card-text
+        >
       </v-col>
 
       <!-- Extra Input Depending on Chemical -->
