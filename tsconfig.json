@@ -33,7 +33,7 @@
     "src/**/*.tsx",
     "src/**/*.vue",
     "tests/**/*.ts",
-    "tests/**/*.tsx", "tests/unit/ReadingCreate.spec.js", "tests/unit/ReadingCreate.spec.ts.bak"
+    "tests/**/*.tsx"
   ],
   "exclude": [
     "node_modules"
