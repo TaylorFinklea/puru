@@ -99,44 +99,9 @@ This was a single-user home project, and the operations were simple:
 - **Config-driven UI pays off, when you go all the way.** The constants table made range and color changes cheap. The parts I hard-coded per chemical are the parts that stayed expensive.
 - **Types and tests are cheaper early.** Turning off type checking to move fast left debt I never paid down, and thin tests meant every change was checked by hand.
 
-## Run it yourself
+## Code tour
 
-> **Note:** this is an archived 2020–2021 project. It uses Vue CLI 4, TypeScript 3.9 and ESLint 6, and it hasn't been rebuilt on current versions of Node. Use an older Node release, such as Node 14 or 16, if a modern one fails.
-
-**Backend.** Puru needs a running [Parse Server](https://github.com/parse-community/parse-server):
-
-- Use the app ID `purucalc`.
-- Leave schema auto-creation on, which is Parse Server's default. Parse then creates the classes Puru uses on the first write: `_User`, `UserData`, `UserPrivs`, `UserSettings`, `Pool` and `PoolHistory`.
-- Create accounts through the app's Register page.
-- To use the admin panel, create a role named `admin` in Parse and add your user to it.
-
-The server address is hard-coded in [`src/main.ts`](src/main.ts) as a local-network address from the original setup. Change it to point at your own server:
-
-```ts
-Parse.initialize("purucalc")
-Parse.serverURL = "http://<your-parse-server>:1337/parse"
-```
-
-**Frontend.**
-
-```bash
-npm install
-npm run serve        # development server with hot reload
-npm run build        # production build, written to dist/
-npm run lint         # ESLint + Prettier
-npm run test:unit    # Jest
-npm run test:e2e     # Cypress
-```
-
-Or with Docker:
-
-```bash
-docker compose up --build                            # production build on http://localhost:8888
-docker compose -f docker-compose-dev.yml up --build  # dev server on http://localhost:8082
-```
-
-<details>
-<summary>Project structure</summary>
+This repository is an archive of the code as I wrote it, not a project to set up and run. The places worth reading:
 
 ```
 src/
@@ -151,9 +116,7 @@ nginx/              # nginx config for the production container
 tests/              # Jest unit tests and Cypress end-to-end tests
 ```
 
-Stack: Vue 2.6 + TypeScript, Vuetify 2, Vuex, vue-router, Vuelidate, ApexCharts, Parse JS SDK, Jest + Vue Test Utils, Cypress, and component docs generated with [vuese](https://vuese.org/) (not in `package.json`; install it separately).
-
-</details>
+Stack: Vue 2.6 + TypeScript, Vuetify 2, Vuex, vue-router, Vuelidate, ApexCharts, Parse JS SDK, Jest + Vue Test Utils, Cypress, and component docs generated with [vuese](https://vuese.org/).
 
 ## License and status
 
